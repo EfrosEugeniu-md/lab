@@ -6,7 +6,7 @@ import org.openxmlformats.schemas.wordprocessingml.x2006.main.*;
 
 import java.math.BigInteger;
 
-public class TableBuilder {
+public class TableBuilderFazaNull {
 
     public static XWPFTable createMeasurementTable(
             XWPFDocument document, int dataRows) {

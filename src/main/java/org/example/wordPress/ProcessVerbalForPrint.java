@@ -24,7 +24,7 @@ public class ProcessVerbalForPrint {
 
             doc.createParagraph().createRun().addBreak(BreakType.PAGE);
 
-            steps.zapolnenie_titulinoi_strsniti(technicalReport);
+            steps.zapolnenie_protokola_faza_noli(technicalReport);
 
             Path output = steps.sozdatiISohranitiFail(outputFolder, fileName);
 

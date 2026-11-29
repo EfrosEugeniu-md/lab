@@ -2,17 +2,18 @@ package org.example.wordPress;
 
 import org.apache.poi.xwpf.usermodel.*;
 import org.example.model.baza.TechnicalReport;
+import org.openxmlformats.schemas.wordprocessingml.x2006.main.*;
 
 import java.io.IOException;
 import java.io.OutputStream;
+import java.math.BigInteger;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
 import java.util.Locale;
 
-import static java.awt.SystemColor.text;
-import static org.example.wordPress.TableBuilder.createMeasurementTable;
+import static org.example.wordPress.TableBuilderFazaNull.createMeasurementTable;
 
 public class Steps {
 
@@ -114,13 +115,12 @@ public class Steps {
         sozdanie_stroki_s_tekstom("denumirea agentului economic şi/sau proprietarul instalației electrice;"
                 + "adresa; tel;", ParagraphAlignment.CENTER, false, false, false, 7);
 
-        sozdanie_stroki_s_tekstom(technicalReport.getAdministratorName() +" - " +
+        sozdanie_stroki_s_tekstom(technicalReport.getAdministratorName() + " - " +
                         technicalReport.getAdministratorPosition()
                 , ParagraphAlignment.CENTER, false, false, true, 12);
         sozdanie_stroki_s_tekstom("numele administratorului, funcția", ParagraphAlignment.CENTER, false, false, false, 7);
 
         /*                 ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++                                                                           */
-
 
 
 //
@@ -353,6 +353,22 @@ public class Steps {
 
     }
 
+    public void zapolnenie_protokola_faza_noli(TechnicalReport technicalReport) {
+
+        TableBuilderHeder.createHeader(doc);
+
+
+        sozdanie_stroki_s_tekstom("LABORATORUL ELECTROTEHNIC", ParagraphAlignment.CENTER,
+                true, false, false, 16);
+
+        XWPFParagraph xwpfParagraph = sozdanie_stroki_v_document(ParagraphAlignment.CENTER);
+        sozdati_ciasti_stroki_v_stroke(xwpfParagraph, "Autorizația cu privire la laboratorul electrotehnic nr.    ", false, false, false, 12);
+        sozdati_ciasti_stroki_v_stroke(xwpfParagraph, technicalReport.getLaboratoryNumber(), true, false, true, 12);
+
+        createMeasurementTable(doc, 30) ;
+
+
+        }
 
     public Path sozdatiISohranitiFail(String outputFolder, String fileName) throws IOException {
         Path folder = Path.of(outputFolder);
@@ -369,15 +385,7 @@ public class Steps {
         return output;
     }
 
-    private void sozdanie_stroki_s_tekstom(
-
-            String text,
-            ParagraphAlignment paragraphAlignment,
-            boolean bold,
-            boolean italic,
-            boolean underline,
-            int fontSize
-    ) {
+    private void sozdanie_stroki_s_tekstom(String text, ParagraphAlignment paragraphAlignment, boolean bold, boolean italic, boolean underline, int fontSize) {
         XWPFParagraph paragraph = doc.createParagraph();
 
         paragraph.setAlignment(paragraphAlignment);
@@ -398,23 +406,13 @@ public class Steps {
         run.setText(text == null ? "" : text);
     }
 
-    private static boolean notEmpty(String value) {
-        return value != null && !value.isBlank();
-    }
-
-    private XWPFParagraph sozdanie_stroki_v_document(
-            ParagraphAlignment paragraphAlignment
-    ) {
+    private XWPFParagraph sozdanie_stroki_v_document(ParagraphAlignment paragraphAlignment) {
         return sozdanie_stroki_v_document(
                 paragraphAlignment, 0, 0
         );
     }
 
-    private XWPFParagraph sozdanie_stroki_v_document(
-            ParagraphAlignment paragraphAlignment,
-            int probel_vperedi,
-            int probel_szadi
-    ) {
+    private XWPFParagraph sozdanie_stroki_v_document(ParagraphAlignment paragraphAlignment, int probel_vperedi, int probel_szadi) {
         XWPFParagraph paragraph = doc.createParagraph();
 
         paragraph.setAlignment(paragraphAlignment);
@@ -426,14 +424,7 @@ public class Steps {
         return paragraph;
     }
 
-    private static XWPFRun sozdati_ciasti_stroki_v_stroke(
-            XWPFParagraph stroka,
-            String text_podstroki,
-            boolean bold_jirnii,
-            boolean italic_naklonii,
-            boolean underline_podcerkivanie,
-            int fontSize_razmer
-    ) {
+    private static XWPFRun sozdati_ciasti_stroki_v_stroke(XWPFParagraph stroka, String text_podstroki, boolean bold_jirnii, boolean italic_naklonii, boolean underline_podcerkivanie, int fontSize_razmer) {
         XWPFRun pod_stroka = stroka.createRun();
 
         pod_stroka.setFontFamily("Times New Roman");
