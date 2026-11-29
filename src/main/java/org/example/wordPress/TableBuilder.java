@@ -15,7 +15,8 @@ public class TableBuilder {
 
         // 3 строки заголовка + строки данных
         XWPFTable table = document.createTable(3 + dataRows, columns);
-
+        setColumnWidths(table);
+        table.getRow(1).setHeight(1134);
         // Шапка таблицы
         setText(table, 0, 0, "№ d/o");
         setText(table, 0, 1,
@@ -64,6 +65,18 @@ public class TableBuilder {
         mergeHorizontal(table, 0, 2, 5);
         mergeHorizontal(table, 0, 3, 5);
         mergeHorizontal(table, 0, 5, 6);
+
+        int[] verticalColumnsFirstRows = {0,4};
+
+        for (int col : verticalColumnsFirstRows) {
+            setVerticalText(table.getRow(0).getCell(col));
+        }
+
+        int[] verticalColumnsSecondRows = {3,4,5,6,7,8,11};
+
+        for (int col : verticalColumnsSecondRows) {
+            setVerticalText(table.getRow(1).getCell(col));
+        }
 
         // Форматирование заголовка
         for (int r = 0; r < 3; r++) {
@@ -195,6 +208,20 @@ public class TableBuilder {
                 tcW.setType(STTblWidth.DXA);
             }
         }
+    }
+
+    private static void setVerticalText(
+            XWPFTableCell cell) {
+
+        CTTcPr tcPr = cell.getCTTc().isSetTcPr()
+                ? cell.getCTTc().getTcPr()
+                : cell.getCTTc().addNewTcPr();
+
+        tcPr.addNewTextDirection()
+                .setVal(STTextDirection.BT_LR);
+
+        cell.setVerticalAlignment(
+                XWPFTableCell.XWPFVertAlign.CENTER);
     }
 
 }
