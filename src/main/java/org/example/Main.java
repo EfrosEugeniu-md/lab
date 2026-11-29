@@ -11,6 +11,8 @@ import org.example.model.prib.MeasuringInstrument;
 import org.example.model.prib.MeasuringInstrumentMapper;
 import org.example.model.priz.GroundingMeasurement;
 import org.example.model.priz.GroundingMeasurementMapper;
+import org.example.proces_verbal.pv01.BuilderPV01;
+import org.example.proces_verbal.pv01.PV01;
 import org.example.proces_verbal.z5.BuilderZ5;
 import org.example.proces_verbal.z5.ModelZ5;
 import org.example.wordPress.TechnicalReportGeneratorMy;
@@ -44,6 +46,7 @@ public class Main {
 
         List<ModelZ5> z5 = BuilderZ5.build(root);
 
+        PV01 pv01 = BuilderPV01.build(root);
 
         TechnicalReportGeneratorMy.generate(
                 osnovnieDanie,
