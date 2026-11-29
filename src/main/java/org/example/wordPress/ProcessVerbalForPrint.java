@@ -16,9 +16,13 @@ public class ProcessVerbalForPrint {
 
         try (XWPFDocument doc = new XWPFDocument()) {
 
-            Steps steps=new Steps(doc);
+            Steps steps = new Steps(doc);
 
             steps.nastroikaWordDokumenta();
+
+            steps.zapolnenie_titulinoi_strsniti(technicalReport);
+
+            doc.createParagraph().createRun().addBreak(BreakType.PAGE);
 
             steps.zapolnenie_titulinoi_strsniti(technicalReport);
 
@@ -27,5 +31,9 @@ public class ProcessVerbalForPrint {
             System.out.println(
                     "Word document created: " + output.toAbsolutePath());
         }
+    }
+
+    private void sozdati_razriv_stranit() {
+
     }
 }

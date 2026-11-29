@@ -77,7 +77,7 @@ public class Steps {
         sozdati_ciasti_stroki_v_stroke(xwpfParagraph, "Director    ", true, false, false, 12);
         sozdati_ciasti_stroki_v_stroke(xwpfParagraph, technicalReport.getDirector(), false, false, true, 12);
 
-        sozdanie_stroki_s_tekstom(null, ParagraphAlignment.CENTER, false, false, false, 5);
+        sozdanie_stroki_s_tekstom(null, ParagraphAlignment.CENTER, false, false, false, 12);
 
         xwpfParagraph = sozdanie_stroki_v_document(ParagraphAlignment.END);
         sozdati_ciasti_stroki_v_stroke(xwpfParagraph, " ______________________/ ", false, false, false, 12);
@@ -85,31 +85,44 @@ public class Steps {
                 .format(DateTimeFormatter.ofPattern("dd.MM.yyyy")), false, false, true, 12);
 
         /*                 ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++                                                                           */
-
+        sozdanie_stroki_s_tekstom("               ", ParagraphAlignment.CENTER, false, false, false, 36);
 
         xwpfParagraph = sozdanie_stroki_v_document(ParagraphAlignment.CENTER);
-        sozdati_ciasti_stroki_v_stroke(xwpfParagraph, " RAPORT TEHNIC ", true, false, false, 16);
-        sozdati_ciasti_stroki_v_stroke(xwpfParagraph, " nr.  ", true, false, false, 12);
-        sozdati_ciasti_stroki_v_stroke(xwpfParagraph, technicalReport.getEconomicAgentName(), true, false, true, 12);
-        sozdati_ciasti_stroki_v_stroke(xwpfParagraph, " din  ", true, false, false, 12);
-        sozdati_ciasti_stroki_v_stroke(xwpfParagraph, LocalDate.parse(technicalReport.getApprovalDate().toString()).format(DateTimeFormatter.ofPattern("d MMMM yyyy", new Locale("ro", "RO"))), false, false, true, 12);
+        sozdati_ciasti_stroki_v_stroke(xwpfParagraph, " RAPORT TEHNIC ", true, false, false, 22);
+        sozdati_ciasti_stroki_v_stroke(xwpfParagraph, " nr.  ", true, false, false, 16);
+        sozdati_ciasti_stroki_v_stroke(xwpfParagraph, technicalReport.getReportNumber(), true, false, true, 16);
+        sozdati_ciasti_stroki_v_stroke(xwpfParagraph, " din  ", true, false, false, 16);
+        sozdati_ciasti_stroki_v_stroke(xwpfParagraph, LocalDate.parse(technicalReport.getApprovalDate().toString())
+                        .format(DateTimeFormatter.ofPattern("d MMMM yyyy", new Locale("ro", "RO"))),
+                true, false, true, 16);
 
-//
-//            addCenteredBold(doc,
-//                    "RAPORT TEHNIC nr. " + data.reportNumber()
-//                            + " din " + data.reportDate(), 13);
-//
-//            addCenteredBold(doc,
-//                    "cu privire la efectuarea măsurărilor și încercărilor", 11);
-//
-//            addCenteredBold(doc,
-//                    "de reglare-recepție și profilactice", 11);
-//
-//            addBlank(doc, 1);
-//
-//            // =================================================
-//            // CUSTOMER
-//            // =================================================
+
+        sozdanie_stroki_s_tekstom("cu privire la efectuarea măsurărilor și încercărilor", ParagraphAlignment.CENTER, true, false, false, 16);
+
+        sozdanie_stroki_s_tekstom("de reglare-recepție și profilactice", ParagraphAlignment.CENTER, true, false, false, 16);
+
+        /*                 ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++                                                                           */
+
+        sozdanie_stroki_s_tekstom("PROPRIETAR:", ParagraphAlignment.LEFT, true, false, false, 12);
+
+        sozdanie_stroki_s_tekstom("               ", ParagraphAlignment.CENTER, false, false, false, 12);
+
+        sozdanie_stroki_s_tekstom(technicalReport.getEconomicAgentName() + ", " +
+                        technicalReport.getOwnerAddress() + ", " +
+                        technicalReport.getOwnerPhone()
+                , ParagraphAlignment.CENTER, true, false, true, 16);
+        sozdanie_stroki_s_tekstom("denumirea agentului economic şi/sau proprietarul instalației electrice;"
+                + "adresa; tel;", ParagraphAlignment.CENTER, false, false, false, 7);
+
+        sozdanie_stroki_s_tekstom(technicalReport.getAdministratorName() +" - " +
+                        technicalReport.getAdministratorPosition()
+                , ParagraphAlignment.CENTER, false, false, true, 12);
+        sozdanie_stroki_s_tekstom("numele administratorului, funcția", ParagraphAlignment.CENTER, false, false, false, 7);
+
+        /*                 ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++                                                                           */
+
+
+
 //
 //            addBold(doc, "PROPRIETAR:");
 //
@@ -356,74 +369,6 @@ public class Steps {
         return output;
     }
 
-
-    private static void addCenteredBold(
-            XWPFDocument doc,
-            String text,
-            int size
-    ) {
-
-        XWPFParagraph paragraph = doc.createParagraph();
-
-        paragraph.setAlignment(ParagraphAlignment.CENTER);
-
-        addRun(paragraph, text, true, false, size);
-    }
-
-    private static void addSmall(
-            XWPFDocument doc,
-            String text
-    ) {
-
-        XWPFParagraph paragraph = doc.createParagraph();
-
-        paragraph.setAlignment(ParagraphAlignment.LEFT);
-
-        paragraph.setSpacingAfter(40);
-
-        addRun(paragraph, text, false, true, 8);
-    }
-
-    private static void addItalicParagraph(
-            XWPFDocument doc,
-            String text
-    ) {
-
-        XWPFParagraph paragraph = doc.createParagraph();
-
-        paragraph.setAlignment(ParagraphAlignment.BOTH);
-
-        addRun(paragraph, text, false, true, 11);
-    }
-
-    private static void addBlank(
-            XWPFDocument doc,
-            int count
-    ) {
-
-        for (int i = 0; i < count; i++) {
-            doc.createParagraph();
-        }
-    }
-
-    private static void addRun(
-            XWPFParagraph paragraph,
-            String text,
-            boolean bold,
-            boolean italic,
-            int fontSize
-    ) {
-
-        XWPFRun run = paragraph.createRun();
-
-        run.setFontFamily("Times New Roman");
-        run.setFontSize(fontSize);
-        run.setBold(bold);
-        run.setItalic(italic);
-        run.setText(text == null ? "" : text);
-    }
-
-
     private void sozdanie_stroki_s_tekstom(
 
             String text,
@@ -436,6 +381,11 @@ public class Steps {
         XWPFParagraph paragraph = doc.createParagraph();
 
         paragraph.setAlignment(paragraphAlignment);
+        paragraph.setSpacingBefore(0);
+        paragraph.setSpacingAfter(0);
+        paragraph.setSpacingBetween(1.0);
+        paragraph.setSpacingLineRule(LineSpacingRule.AUTO);
+
         XWPFRun run = paragraph.createRun();
 
         run.setFontFamily("Times New Roman");
@@ -470,6 +420,8 @@ public class Steps {
         paragraph.setAlignment(paragraphAlignment);
         paragraph.setSpacingBefore(probel_vperedi);
         paragraph.setSpacingAfter(probel_szadi);
+        paragraph.setSpacingBetween(1.0);
+        paragraph.setSpacingLineRule(LineSpacingRule.AUTO);
 
         return paragraph;
     }
