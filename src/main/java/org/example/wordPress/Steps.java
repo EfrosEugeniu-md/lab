@@ -355,7 +355,7 @@ public class Steps {
 
     public void zapolnenie_protokola_faza_noli(TechnicalReport technicalReport) {
 
-        TableBuilderHeder.createHeader(doc);
+        TableBuilderHeder.createHeader(doc,technicalReport);
 
 
         sozdanie_stroki_s_tekstom("LABORATORUL ELECTROTEHNIC", ParagraphAlignment.CENTER,

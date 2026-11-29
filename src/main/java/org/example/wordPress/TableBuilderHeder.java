@@ -2,13 +2,14 @@ package org.example.wordPress;
 
 
 import org.apache.poi.xwpf.usermodel.*;
+import org.example.model.baza.TechnicalReport;
 import org.openxmlformats.schemas.wordprocessingml.x2006.main.*;
 
 import java.math.BigInteger;
 
-public class  TableBuilderHeder{
+public class TableBuilderHeder {
 
-    public static void createHeader(XWPFDocument doc) {
+    public static void createHeader(XWPFDocument doc, TechnicalReport technicalReport) {
 
         // Таблица 2 x 2
         XWPFTable table = doc.createTable(2, 2);
@@ -23,14 +24,19 @@ public class  TableBuilderHeder{
         XWPFTableCell left = table.getRow(0).getCell(0);
         left.removeParagraph(0);
 
-        addText(left, "LABORATORUL ELECTROTEHNIC",
-                14, true, true, ParagraphAlignment.LEFT);
+        XWPFParagraph xwpfParagraph = sozdanie_stroki_v_iaceice(left, ParagraphAlignment.CENTER, 0, 0);
+        sozdati_ciasti_stroki_v_stroke(xwpfParagraph, technicalReport.getLaboratoryName(), true, true, true, 12);
 
-        addText(left, "Nr. 112 din 22.04.2026",
-                14, true, true, ParagraphAlignment.CENTER);
+        xwpfParagraph = sozdanie_stroki_v_iaceice(left, ParagraphAlignment.CENTER, 0, 0);
+        sozdati_ciasti_stroki_v_stroke(xwpfParagraph, "LABORATORUL ELECTROTEHNIC", true, true, true, 12);
 
-        addText(left, "Valabil până la «21» aprilie 2031.",
-                14, false, false, ParagraphAlignment.LEFT);
+        xwpfParagraph = sozdanie_stroki_v_iaceice(left, ParagraphAlignment.CENTER, 0, 0);
+        sozdati_ciasti_stroki_v_stroke(xwpfParagraph, "Nr. 112 din 22.04.2026", true, true, true, 12);
+
+        xwpfParagraph = sozdanie_stroki_v_iaceice(left, ParagraphAlignment.LEFT, 0, 0);
+        sozdati_ciasti_stroki_v_stroke(xwpfParagraph, "valabilă până la    ", false, false, false, 12);
+        sozdati_ciasti_stroki_v_stroke(xwpfParagraph, technicalReport.getLaboratoryValidUntil(), true, false, true, 12);
+
 
         // Правая часть
         XWPFTableCell right = table.getRow(0).getCell(1);
@@ -104,6 +110,33 @@ public class  TableBuilderHeder{
         run.setItalic(italic);
         run.setText(text);
     }
+
+
+    private static XWPFParagraph sozdanie_stroki_v_iaceice(XWPFTableCell cell, ParagraphAlignment paragraphAlignment, int probel_vperedi, int probel_szadi) {
+        XWPFParagraph paragraph = cell.addParagraph();
+
+        paragraph.setAlignment(paragraphAlignment);
+        paragraph.setSpacingBefore(probel_vperedi);
+        paragraph.setSpacingAfter(probel_szadi);
+        paragraph.setSpacingBetween(1.0);
+        paragraph.setSpacingLineRule(LineSpacingRule.AUTO);
+        return paragraph;
+    }
+
+    private static XWPFRun sozdati_ciasti_stroki_v_stroke(XWPFParagraph stroka, String text_podstroki, boolean bold_jirnii, boolean italic_naklonii, boolean underline_podcerkivanie, int fontSize_razmer) {
+        XWPFRun pod_stroka = stroka.createRun();
+
+        pod_stroka.setFontFamily("Times New Roman");
+        pod_stroka.setFontSize(fontSize_razmer);
+        pod_stroka.setBold(bold_jirnii);
+        pod_stroka.setItalic(italic_naklonii);
+        pod_stroka.setUnderline(underline_podcerkivanie
+                ? UnderlinePatterns.SINGLE
+                : UnderlinePatterns.NONE);
+        pod_stroka.setText(text_podstroki == null ? "" : text_podstroki);
+        return pod_stroka;
+    }
+
 
     private static void setCellWidth(
             XWPFTableCell cell, int width) {
