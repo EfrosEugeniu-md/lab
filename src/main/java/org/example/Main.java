@@ -15,7 +15,7 @@ import org.example.proces_verbal.pv01.BuilderPV01;
 import org.example.proces_verbal.pv01.PV01;
 import org.example.proces_verbal.z5.BuilderZ5;
 import org.example.proces_verbal.z5.ModelZ5;
-import org.example.wordPress.TechnicalReportGeneratorMy;
+import org.example.wordPress.ProcessVerbalForPrint;
 
 import java.util.List;
 
@@ -48,7 +48,7 @@ public class Main {
 
         PV01 pv01 = BuilderPV01.build(root);
 
-        TechnicalReportGeneratorMy.generate(
+        ProcessVerbalForPrint.generatiaFailaWordDleaPeciati(
                 osnovnieDanie,
                 "C:/ELCOM-LUX/Protocols",
                 "Protocol_02_2"

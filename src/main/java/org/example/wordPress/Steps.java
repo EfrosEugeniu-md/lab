@@ -1,121 +1,99 @@
 package org.example.wordPress;
 
-
 import org.apache.poi.xwpf.usermodel.*;
 import org.example.model.baza.TechnicalReport;
 
+import java.io.IOException;
 import java.io.OutputStream;
-import java.math.BigInteger;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
+import java.util.Locale;
 
+import static java.awt.SystemColor.text;
 import static org.example.wordPress.TableBuilder.createMeasurementTable;
 
-public class TechnicalReportGeneratorMy {
+public class Steps {
+
+    private final XWPFDocument doc;
+
+    public Steps(XWPFDocument doc) {
+        this.doc = doc;
+    }
+
+    public void nastroikaWordDokumenta() {
+        // Page settings
+        var settings = doc.getDocument().getBody().addNewSectPr();
+        var pageSize = settings.addNewPgSz();
+
+        pageSize.setW(11906);
+        pageSize.setH(16838);
+
+        var margins = settings.addNewPgMar();
+        margins.setTop(650);
+        margins.setBottom(650);
+        margins.setLeft(850);
+        margins.setRight(850);
+
+        // Default font
+        doc.createStyles();
+    }
+
+    public void zapolnenie_titulinoi_strsniti(TechnicalReport technicalReport) {
+
+        sozdanie_stroki_s_tekstom("LABORATORUL ELECTROTEHNIC", ParagraphAlignment.CENTER,
+                true, false, false, 16);
+        sozdanie_stroki_s_tekstom("de măsurări și încercări electrice", ParagraphAlignment.CENTER,
+                true, false, false, 16);
+        sozdanie_stroki_s_tekstom(technicalReport.getLaboratoryName(), ParagraphAlignment.CENTER,
+                true, false, true, 16);
+        sozdanie_stroki_s_tekstom("denumirea laboratorului electrotehnic", ParagraphAlignment.CENTER,
+                false, false, false, 7);
+        sozdanie_stroki_s_tekstom(technicalReport.getLaboratoryAddress(), ParagraphAlignment.CENTER,
+                false, false, true, 12);
+        sozdanie_stroki_s_tekstom("adresa, telefon", ParagraphAlignment.CENTER,
+                false, false, false, 7);
+
+        sozdanie_stroki_s_tekstom(null, ParagraphAlignment.CENTER,
+                false, false, false, 12);
+
+        XWPFParagraph xwpfParagraph = sozdanie_stroki_v_document(ParagraphAlignment.CENTER);
+        sozdati_ciasti_stroki_v_stroke(xwpfParagraph, "Autorizația cu privire la laboratorul electrotehnic nr.    ", false, false, false, 12);
+        sozdati_ciasti_stroki_v_stroke(xwpfParagraph, technicalReport.getLaboratoryNumber(), true, false, true, 12);
+
+        xwpfParagraph = sozdanie_stroki_v_document(ParagraphAlignment.CENTER);
+        sozdati_ciasti_stroki_v_stroke(xwpfParagraph, "valabilă până la    ", false, false, false, 12);
+        sozdati_ciasti_stroki_v_stroke(xwpfParagraph, technicalReport.getLaboratoryValidUntil(), true, false, true, 12);
+
+        /*                 ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++                                                                           */
+
+        sozdanie_stroki_s_tekstom("A P R O B   ", ParagraphAlignment.END,
+                true, false, false, 12);
+
+        sozdanie_stroki_s_tekstom(null, ParagraphAlignment.CENTER, false, false, false, 5);
+
+        xwpfParagraph = sozdanie_stroki_v_document(ParagraphAlignment.END);
+        sozdati_ciasti_stroki_v_stroke(xwpfParagraph, "Director    ", true, false, false, 12);
+        sozdati_ciasti_stroki_v_stroke(xwpfParagraph, technicalReport.getDirector(), false, false, true, 12);
+
+        sozdanie_stroki_s_tekstom(null, ParagraphAlignment.CENTER, false, false, false, 5);
+
+        xwpfParagraph = sozdanie_stroki_v_document(ParagraphAlignment.END);
+        sozdati_ciasti_stroki_v_stroke(xwpfParagraph, " ______________________/ ", false, false, false, 12);
+        sozdati_ciasti_stroki_v_stroke(xwpfParagraph, LocalDate.parse(technicalReport.getApprovalDate().toString())
+                .format(DateTimeFormatter.ofPattern("dd.MM.yyyy")), false, false, true, 12);
+
+        /*                 ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++                                                                           */
 
 
-    public static void generate(
-            TechnicalReport technicalReport,
-            String outputFolder,
-            String fileName
-    ) throws Exception {
+        xwpfParagraph = sozdanie_stroki_v_document(ParagraphAlignment.CENTER);
+        sozdati_ciasti_stroki_v_stroke(xwpfParagraph, " RAPORT TEHNIC ", true, false, false, 16);
+        sozdati_ciasti_stroki_v_stroke(xwpfParagraph, " nr.  ", true, false, false, 12);
+        sozdati_ciasti_stroki_v_stroke(xwpfParagraph, technicalReport.getEconomicAgentName(), true, false, true, 12);
+        sozdati_ciasti_stroki_v_stroke(xwpfParagraph, " din  ", true, false, false, 12);
+        sozdati_ciasti_stroki_v_stroke(xwpfParagraph, LocalDate.parse(technicalReport.getApprovalDate().toString()).format(DateTimeFormatter.ofPattern("d MMMM yyyy", new Locale("ro", "RO"))), false, false, true, 12);
 
-        Path folder = Path.of(outputFolder);
-        Files.createDirectories(folder);
-
-        if (!fileName.toLowerCase().endsWith(".docx")) {
-            fileName += ".docx";
-        }
-
-        Path output = folder.resolve(fileName);
-
-        try (XWPFDocument doc = new XWPFDocument()) {
-
-            // Page settings
-            var settings = doc.getDocument().getBody().addNewSectPr();
-            var pageSize = settings.addNewPgSz();
-
-            pageSize.setW(11906);
-            pageSize.setH(16838);
-
-            var margins = settings.addNewPgMar();
-            margins.setTop(650);
-            margins.setBottom(650);
-            margins.setLeft(850);
-            margins.setRight(850);
-
-            // Default font
-            doc.createStyles();
-
-            // =================================================
-            // LABORATORY HEADER
-            // =================================================
-
-            addText(doc, "LABORATORUL ELECTROTEHNIC", ParagraphAlignment.CENTER,
-                    true,false,false,16);
-            addText(doc, "de măsurări și încercări electrice", ParagraphAlignment.CENTER,
-                    true,false,false,16);
-            addText(doc, technicalReport.getLaboratoryName(), ParagraphAlignment.CENTER,
-                    true,false,true,16);
-            addText(doc, "denumirea laboratorului electrotehnic", ParagraphAlignment.CENTER,
-                    false,false,false,7);
-            addText(doc, technicalReport.getLaboratoryAddress(), ParagraphAlignment.CENTER,
-                    false,false,true,12);
-            addText(doc, "adresa, telefon", ParagraphAlignment.CENTER,
-                    false,false,false,7);
-
-           addBlank(doc, 1);
-
-            doc.createParagraph()
-                    .createRun()
-                    .addBreak(BreakType.PAGE);
-
-            createMeasurementTable(doc, 12);
-            //XWPFTable table = doc.createTable(30, 7);
-
-//// Объединяем первую и вторую ячейки первой строки
-//            XWPFTableCell cell = table.getRow(0).getCell(0);
-//
-//            cell.getCTTc().addNewTcPr()
-//                    .addNewGridSpan()
-//                    .setVal(BigInteger.valueOf(2));
-//
-//// Удаляем вторую ячейку из XML
-//            table.getRow(0).removeCell(1);
-//
-//// Заполняем объединённую ячейку
-//            cell.setText("Объединённая ячейка");
-
-            addText(doc, "Autorizația cu privire la laboratorul electrotehnic nr. "
-                            +technicalReport.getLaboratoryNumber(), ParagraphAlignment.CENTER,
-                    false,false,false,12);
-            addText(doc, "valabilă până la "
-                            +technicalReport.getLaboratoryValidUntil(), ParagraphAlignment.CENTER,
-                    false,false,false,12);
-
-//
-//            addCenteredBold(doc,
-//                    "Autorizația cu privire la laboratorul electrotehnic nr. "
-//                            + data.authorizationNumber(), 11);
-//
-//            addCenteredBold(doc,
-//                    "valabilă până la " + data.authorizationValidUntil(), 11);
-//
-//            addBlank(doc, 1);
-//
-//            addCenteredBold(doc, "A P R O B", 12);
-//
-//            addCentered(doc,
-//                    "Director " + data.directorName(), 11);
-//
-//            addCentered(doc,
-//                    "________________ / " + data.approvalDate() + " /", 10);
-//
-//            addBlank(doc, 1);
-//
-//            // =================================================
-//            // REPORT TITLE
-//            // =================================================
 //
 //            addCenteredBold(doc,
 //                    "RAPORT TEHNIC nr. " + data.reportNumber()
@@ -360,78 +338,23 @@ public class TechnicalReportGeneratorMy {
 //                            + "numele, prenumele şi funcția reprezentantului proprietarului"
 //                            + "                 semnătura");
 
-            // =================================================
-            // SAVE DOCUMENT
-            // =================================================
+    }
 
-            try (OutputStream out = Files.newOutputStream(output)) {
-                doc.write(out);
-            }
+
+    public Path sozdatiISohranitiFail(String outputFolder, String fileName) throws IOException {
+        Path folder = Path.of(outputFolder);
+        Files.createDirectories(folder);
+
+        if (!fileName.toLowerCase().endsWith(".docx")) {
+            fileName += ".docx";
         }
 
-        System.out.println(
-                "Word document created: " + output.toAbsolutePath());
+        Path output = folder.resolve(fileName);
+        try (OutputStream out = Files.newOutputStream(output)) {
+            doc.write(out);
+        }
+        return output;
     }
-
-
-
-    // =====================================================
-    // TEXT FORMATTING METHODS
-    // =====================================================
-
-
-    private static void addParagraph(
-            XWPFDocument doc,
-            String text
-    ) {
-
-        XWPFParagraph paragraph = doc.createParagraph();
-
-        paragraph.setAlignment(ParagraphAlignment.BOTH);
-        paragraph.setSpacingAfter(30);
-
-        addRun(paragraph, text, false, false, 11);
-    }
-
-    private static void addBold(
-            XWPFDocument doc,
-            String text
-    ) {
-
-        XWPFParagraph paragraph = doc.createParagraph();
-
-        paragraph.setSpacingBefore(50);
-        paragraph.setSpacingAfter(40);
-
-        addRun(paragraph, text, true, false, 11);
-    }
-
-    private static void addTitle(
-            XWPFDocument doc,
-            String text,
-            int size
-    ) {
-
-        XWPFParagraph paragraph = doc.createParagraph();
-
-        paragraph.setAlignment(ParagraphAlignment.CENTER);
-
-        addRun(paragraph, text, true, false, size);
-    }
-
-    private static void addCentered(
-            XWPFDocument doc,
-            String text,
-            int size
-    ) {
-
-        XWPFParagraph paragraph = doc.createParagraph();
-
-        paragraph.setAlignment(ParagraphAlignment.CENTER);
-
-        addRun(paragraph, text, false, false, size);
-    }
-
 
 
     private static void addCenteredBold(
@@ -500,8 +423,9 @@ public class TechnicalReportGeneratorMy {
         run.setText(text == null ? "" : text);
     }
 
-    private static void addText(
-            XWPFDocument doc,
+
+    private void sozdanie_stroki_s_tekstom(
+
             String text,
             ParagraphAlignment paragraphAlignment,
             boolean bold,
@@ -527,4 +451,55 @@ public class TechnicalReportGeneratorMy {
     private static boolean notEmpty(String value) {
         return value != null && !value.isBlank();
     }
+
+    private XWPFParagraph sozdanie_stroki_v_document(
+            ParagraphAlignment paragraphAlignment
+    ) {
+        return sozdanie_stroki_v_document(
+                paragraphAlignment, 0, 0
+        );
+    }
+
+    private XWPFParagraph sozdanie_stroki_v_document(
+            ParagraphAlignment paragraphAlignment,
+            int probel_vperedi,
+            int probel_szadi
+    ) {
+        XWPFParagraph paragraph = doc.createParagraph();
+
+        paragraph.setAlignment(paragraphAlignment);
+        paragraph.setSpacingBefore(probel_vperedi);
+        paragraph.setSpacingAfter(probel_szadi);
+
+        return paragraph;
+    }
+
+    private static XWPFRun sozdati_ciasti_stroki_v_stroke(
+            XWPFParagraph stroka,
+            String text_podstroki,
+            boolean bold_jirnii,
+            boolean italic_naklonii,
+            boolean underline_podcerkivanie,
+            int fontSize_razmer
+    ) {
+        XWPFRun pod_stroka = stroka.createRun();
+
+        pod_stroka.setFontFamily("Times New Roman");
+        pod_stroka.setFontSize(fontSize_razmer);
+        pod_stroka.setBold(bold_jirnii);
+        pod_stroka.setItalic(italic_naklonii);
+        pod_stroka.setUnderline(underline_podcerkivanie
+                ? UnderlinePatterns.SINGLE
+                : UnderlinePatterns.NONE);
+        pod_stroka.setText(text_podstroki == null ? "" : text_podstroki);
+        return pod_stroka;
+    }
+
+    private void sozdati_razriv_stranit() {
+        doc.createParagraph()
+                .createRun()
+                .addBreak(BreakType.PAGE);
+    }
 }
+
+
