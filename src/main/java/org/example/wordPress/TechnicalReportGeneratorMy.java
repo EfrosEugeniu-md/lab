@@ -5,8 +5,11 @@ import org.apache.poi.xwpf.usermodel.*;
 import org.example.model.baza.TechnicalReport;
 
 import java.io.OutputStream;
+import java.math.BigInteger;
 import java.nio.file.Files;
 import java.nio.file.Path;
+
+import static org.example.wordPress.TableBuilder.createMeasurementTable;
 
 public class TechnicalReportGeneratorMy {
 
@@ -62,6 +65,26 @@ public class TechnicalReportGeneratorMy {
                     false,false,false,7);
 
            addBlank(doc, 1);
+
+            doc.createParagraph()
+                    .createRun()
+                    .addBreak(BreakType.PAGE);
+
+            createMeasurementTable(doc, 12);
+            //XWPFTable table = doc.createTable(30, 7);
+
+//// Объединяем первую и вторую ячейки первой строки
+//            XWPFTableCell cell = table.getRow(0).getCell(0);
+//
+//            cell.getCTTc().addNewTcPr()
+//                    .addNewGridSpan()
+//                    .setVal(BigInteger.valueOf(2));
+//
+//// Удаляем вторую ячейку из XML
+//            table.getRow(0).removeCell(1);
+//
+//// Заполняем объединённую ячейку
+//            cell.setText("Объединённая ячейка");
 
             addText(doc, "Autorizația cu privire la laboratorul electrotehnic nr. "
                             +technicalReport.getLaboratoryNumber(), ParagraphAlignment.CENTER,
