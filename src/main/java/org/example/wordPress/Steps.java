@@ -381,6 +381,43 @@ public class Steps {
                                     "QF1 32A",
                                     "ВВГнг 3x2.5",
                                     "25 м"
+                            ), new ElectricalDiagramInserter.Feeder(
+                                    "QF1 32A",
+                                    "ВВГнг 3x2.5",
+                                    "25 м"
+                            ), new ElectricalDiagramInserter.Feeder(
+                                    "QF1 32A",
+                                    "ВВГнг 3x2.5",
+                                    "25 м"
+                            ), new ElectricalDiagramInserter.Feeder(
+                                    "QF1 32A",
+                                    "ВВГнг 3x2.5",
+                                    "25 м"
+                            ), new ElectricalDiagramInserter.Feeder(
+                                    "QF1 32A",
+                                    "ВВГнг 3x2.5",
+                                    "25 м"
+                            ), new ElectricalDiagramInserter.Feeder(
+                                    "QF1 32A",
+                                    "ВВГнг 3x2.5",
+                                    "25 м"
+                            ), new ElectricalDiagramInserter.Feeder(
+                                    "QF1 32A",
+                                    "ВВГнг 3x2.5",
+                                    "25 м"
+                            ), new ElectricalDiagramInserter.Feeder(
+                                    "QF1 32A",
+                                    "ВВГнг 3x2.5",
+                                    "25 м"
+                            ), new ElectricalDiagramInserter.Feeder(
+                                    "QF1 32A",
+                                    "ВВГнг 3x2.5",
+                                    "25 м"
+                            ),
+                            new ElectricalDiagramInserter.Feeder(
+                                    "QF1 32A",
+                                    "ВВГнг 3x2.5",
+                                    "25 м"
                             )
 
 

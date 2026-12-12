@@ -29,6 +29,7 @@ public class ProcessVerbalForPrint {
             doc.createParagraph().createRun().addBreak(BreakType.PAGE);
 
             steps.ggggg();
+            steps.ggggg(); steps.ggggg(); steps.ggggg(); steps.ggggg();
 
             Path output = steps.sozdatiISohranitiFail(outputFolder, fileName);
 
