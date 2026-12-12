@@ -308,12 +308,17 @@ public class ElectricalDiagramInserter {
             int x,
             Feeder feeder
     ) {
+        // Top conductor
+        appendLine(svg, x, TOP_Y, x+150, TOP_Y);
+        appendLine(svg, x, TOP_Y+5, x+150, TOP_Y+5);
+
+         // Top terminal
+        appendCircle(svg, x, TOP_Y, 3);
 
         // Top conductor
         appendLine(svg, x, TOP_Y, x, 150);
 
-        // Top terminal
-        appendCircle(svg, x, TOP_Y, 3);
+
 
         // Breaker symbol
         drawBreakerSymbol(svg, x, 150);
@@ -326,7 +331,7 @@ public class ElectricalDiagramInserter {
                 svg,
                 feeder.breaker(),
                 x - 28,
-                295,
+                160,
                 LABEL_FONT_SIZE
         );
 
@@ -376,30 +381,49 @@ public class ElectricalDiagramInserter {
         // Fixed contact
         appendLine(
                 svg,
-                x - 8, y,
-                x + 3, y - 5
+                x , y+40,
+                x -10, y
         );
 
-        // Moving contact
+
         appendLine(
                 svg,
-                x - 8, y + 2,
-                x + 10, y + 36
+                x-12 , y+30,
+                x -17, y+10
         );
 
-        // Lower conductor
         appendLine(
                 svg,
-                x, y + 40,
-                x, y + 40
+                x-12 , y+30,
+                x -2, y+27
         );
 
-        // Small contact mark
         appendLine(
                 svg,
-                x + 3, y + 34,
-                x + 12, y + 30
+                x-17 , y+10,
+                x -7, y+7
         );
+
+//        // Moving contact
+//        appendLine(
+//                svg,
+//                x - 8, y + 2,
+//                x + 10, y + 36
+//        );
+//
+//        // Lower conductor
+//        appendLine(
+//                svg,
+//                x, y + 40,
+//                x, y + 40
+//        );
+//
+//        // Small contact mark
+//        appendLine(
+//                svg,
+//                x + 3, y + 34,
+//                x + 12, y + 30
+//        );
     }
 
 

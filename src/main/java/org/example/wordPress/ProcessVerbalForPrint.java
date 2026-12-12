@@ -3,7 +3,10 @@ package org.example.wordPress;
 
 import org.apache.poi.xwpf.usermodel.*;
 import org.example.model.baza.TechnicalReport;
+import org.example.proces_verbal.draw.WordSectionFooter;
+import org.openxmlformats.schemas.wordprocessingml.x2006.main.CTSectPr;
 
+import java.math.BigInteger;
 import java.nio.file.Path;
 
 public class ProcessVerbalForPrint {
@@ -28,8 +31,21 @@ public class ProcessVerbalForPrint {
 
             doc.createParagraph().createRun().addBreak(BreakType.PAGE);
 
-            steps.ggggg();
-            steps.ggggg(); steps.ggggg(); steps.ggggg(); steps.ggggg();
+            CTSectPr sectPr = doc.getDocument()
+                    .getBody()
+                    .getSectPr();
+
+            sectPr.addNewPgNumType()
+                    .setStart(BigInteger.ONE);
+            WordSectionFooter.addFooter(
+                    doc,
+                    "Laboratorul electrotehnic ELCOM-LUX"
+            );
+            steps.createFeeders(10);
+            steps.createFeeders(9);
+            steps.createFeeders(8);
+            steps.createFeeders(7);
+            steps.createFeeders(6);
 
             Path output = steps.sozdatiISohranitiFail(outputFolder, fileName);
 

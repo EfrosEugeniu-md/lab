@@ -4,6 +4,7 @@ import org.apache.poi.openxml4j.exceptions.InvalidFormatException;
 import org.apache.poi.xwpf.usermodel.*;
 import org.example.model.baza.TechnicalReport;
 import org.example.proces_verbal.draw.ElectricalDiagramInserter;
+import org.example.proces_verbal.draw.WordSectionFooter;
 import org.openxmlformats.schemas.wordprocessingml.x2006.main.*;
 
 import java.io.IOException;
@@ -13,6 +14,7 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
 
@@ -373,6 +375,27 @@ public class Steps {
 
         }
 
+
+
+    public void createFeeders(int count) throws IOException, InvalidFormatException {
+
+        List<ElectricalDiagramInserter.Feeder> feeders = new ArrayList<>();
+
+        for (int i = 0; i < count; i++) {
+
+            feeders.add(new ElectricalDiagramInserter.Feeder(
+                    "QF1 32A",
+                    "ВВГнг 3x2.5",
+                    "25 м"
+            ));
+        }
+// Вставка схемы в существующий документ
+        ElectricalDiagramInserter.insertDiagram(
+                doc,
+                feeders
+        );
+        return ;
+    }
         public void ggggg() throws IOException, InvalidFormatException {
             List<ElectricalDiagramInserter.Feeder> feeders =
                     List.of(
