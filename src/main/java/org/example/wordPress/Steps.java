@@ -1,7 +1,9 @@
 package org.example.wordPress;
 
+import org.apache.poi.openxml4j.exceptions.InvalidFormatException;
 import org.apache.poi.xwpf.usermodel.*;
 import org.example.model.baza.TechnicalReport;
+import org.example.proces_verbal.draw.ElectricalDiagramInserter;
 import org.openxmlformats.schemas.wordprocessingml.x2006.main.*;
 
 import java.io.IOException;
@@ -11,6 +13,7 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
+import java.util.List;
 import java.util.Locale;
 
 import static org.example.wordPress.TableBuilderFazaNull.createMeasurementTable;
@@ -368,6 +371,26 @@ public class Steps {
         createMeasurementTable(doc, 30) ;
 
 
+        }
+
+        public void ggggg() throws IOException, InvalidFormatException {
+            List<ElectricalDiagramInserter.Feeder> feeders =
+                    List.of(
+
+                            new ElectricalDiagramInserter.Feeder(
+                                    "QF1 32A",
+                                    "ВВГнг 3x2.5",
+                                    "25 м"
+                            )
+
+
+                    );
+
+// Вставка схемы в существующий документ
+            ElectricalDiagramInserter.insertDiagram(
+                    doc,
+                    feeders
+            );
         }
 
     public Path sozdatiISohranitiFail(String outputFolder, String fileName) throws IOException {
