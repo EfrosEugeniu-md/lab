@@ -1,22 +1,19 @@
+
 package org.example.proces_verbal.draw;
+
+import org.apache.batik.transcoder.TranscoderInput;
+import org.apache.batik.transcoder.TranscoderOutput;
+import org.apache.batik.transcoder.image.PNGTranscoder;
 
 import org.apache.poi.common.usermodel.PictureType;
 import org.apache.poi.openxml4j.exceptions.InvalidFormatException;
 import org.apache.poi.util.Units;
 import org.apache.poi.xwpf.usermodel.*;
 
-import javax.imageio.ImageIO;
-import java.awt.BasicStroke;
-import java.awt.Color;
-import java.awt.Font;
-import java.awt.FontMetrics;
-import java.awt.Graphics2D;
-import java.awt.RenderingHints;
-import java.awt.geom.AffineTransform;
-import java.awt.image.BufferedImage;
 import java.io.ByteArrayInputStream;
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;
+import java.nio.charset.StandardCharsets;
 import java.util.List;
 
 public class ElectricalDiagramInserter {
@@ -25,7 +22,7 @@ public class ElectricalDiagramInserter {
     // 1. CONFIGURATION
     // =====================================================
 
-    private static final int MARGIN = 60;
+    private static final int MARGIN = 80;
 
     private static final int FEEDER_SPACING = 180;
 
@@ -37,13 +34,21 @@ public class ElectricalDiagramInserter {
 
     private static final int IMAGE_HEIGHT = 720;
 
-    private static final Font LABEL_FONT =
-            new Font("Arial", Font.PLAIN, 25);
+    // Black line thickness in SVG units
+    private static final double LINE_WIDTH = 1.5;
 
-    private static final Font SMALL_FONT =
-            new Font("Arial", Font.PLAIN, 19);
+    private static final int LABEL_FONT_SIZE = 25;
 
-    private static final Color LINE_COLOR = Color.BLACK;
+    private static final int SMALL_FONT_SIZE = 19;
+
+    // A4 portrait, margins 2 cm
+    private static final double MAX_WIDTH_POINTS = 482;
+
+    // Maximum height for one diagram
+    private static final double MAX_HEIGHT_POINTS = 350;
+
+    // PNG quality: 4x
+    private static final float PNG_SCALE = 4.0f;
 
 
     // =====================================================
@@ -76,7 +81,7 @@ public class ElectricalDiagramInserter {
 
 
     // =====================================================
-    // 3. INSERT DIAGRAM INTO EXISTING WORD DOCUMENT
+    // 3. INSERT DIAGRAM INTO WORD
     // =====================================================
 
     public static void insertDiagram(
@@ -94,61 +99,112 @@ public class ElectricalDiagramInserter {
                     "At least one feeder is required");
         }
 
-        // Create diagram
-        BufferedImage image = drawDiagram(feeders);
+        // Generate SVG
+        String svg = drawDiagram(feeders);
 
-        // Convert image to PNG
-        try (ByteArrayOutputStream imageStream =
-                     new ByteArrayOutputStream()) {
+        int imageWidth = getImageWidth(feeders.size());
 
-            ImageIO.write(image, "png", imageStream);
+        // Convert SVG to high-resolution PNG
+        byte[] pngBytes = convertSvgToPng(
+                svg,
+                imageWidth,
+                IMAGE_HEIGHT,
+                PNG_SCALE
+        );
 
-            byte[] imageBytes = imageStream.toByteArray();
+        // Calculate image dimensions in Word
+        double scale = Math.min(
+                MAX_WIDTH_POINTS / imageWidth,
+                MAX_HEIGHT_POINTS / IMAGE_HEIGHT
+        );
 
-            // Create paragraph
-            XWPFParagraph paragraph =
-                    document.createParagraph();
+        double widthPoints = imageWidth * scale;
+        double heightPoints = IMAGE_HEIGHT * scale;
 
-            paragraph.setAlignment(
-                    ParagraphAlignment.CENTER);
+        int widthEMU = Units.toEMU(widthPoints);
+        int heightEMU = Units.toEMU(heightPoints);
 
-            paragraph.setSpacingBefore(0);
-            paragraph.setSpacingAfter(0);
+        // Create paragraph
+        XWPFParagraph paragraph = document.createParagraph();
 
-            XWPFRun run = paragraph.createRun();
+        paragraph.setAlignment(ParagraphAlignment.CENTER);
 
-            // Maximum dimensions in points
-            double maxWidthPoints = 595;
-            double maxHeightPoints = 350;
+        paragraph.setSpacingBefore(0);
+        paragraph.setSpacingAfter(0);
 
-            // Preserve aspect ratio
-            double scale = maxWidthPoints / image.getWidth();
+        paragraph.setIndentationLeft(0);
+        paragraph.setIndentationRight(0);
 
-            int widthEMU = Units.toEMU(
-                    image.getWidth() * scale
+       // paragraph.setKeepLinesTogether(true);
+
+        XWPFRun run = paragraph.createRun();
+
+        // Insert PNG
+        run.addPicture(
+                new ByteArrayInputStream(pngBytes),
+                PictureType.PNG,
+                "electrical-diagram.png",
+                widthEMU,
+                heightEMU
+        );
+    }
+
+
+    // =====================================================
+    // 4. CONVERT SVG TO PNG
+    // =====================================================
+
+    private static byte[] convertSvgToPng(
+            String svg,
+            int width,
+            int height,
+            float scale
+    ) throws IOException {
+
+        PNGTranscoder transcoder = new PNGTranscoder();
+
+        transcoder.addTranscodingHint(
+                PNGTranscoder.KEY_WIDTH,
+                width * scale
+        );
+
+        transcoder.addTranscodingHint(
+                PNGTranscoder.KEY_HEIGHT,
+                height * scale
+        );
+
+        try (
+                ByteArrayInputStream input =
+                        new ByteArrayInputStream(
+                                svg.getBytes(StandardCharsets.UTF_8)
+                        );
+
+                ByteArrayOutputStream output =
+                        new ByteArrayOutputStream()
+        ) {
+
+            transcoder.transcode(
+                    new TranscoderInput(input),
+                    new TranscoderOutput(output)
             );
 
-            int heightEMU = Units.toEMU(
-                    image.getHeight() * scale
-            );
+            return output.toByteArray();
 
-            // Insert image
-            run.addPicture(
-                    new ByteArrayInputStream(imageBytes),
-                    PictureType.PNG,
-                    "electrical-diagram.png",
-                    widthEMU,
-                    heightEMU
+        } catch (Exception e) {
+
+            throw new IOException(
+                    "Failed to convert SVG to PNG",
+                    e
             );
         }
     }
 
 
     // =====================================================
-    // 4. DRAW DIAGRAM
+    // 5. DRAW DIAGRAM
     // =====================================================
 
-    public static BufferedImage drawDiagram(
+    public static String drawDiagram(
             List<Feeder> feeders
     ) {
 
@@ -159,184 +215,148 @@ public class ElectricalDiagramInserter {
 
         int count = feeders.size();
 
-        int imageWidth =
-                MARGIN * 2 + (count - 1) * FEEDER_SPACING + 100;
+        int imageWidth = getImageWidth(count);
 
-        BufferedImage image = new BufferedImage(
-                imageWidth,
-                IMAGE_HEIGHT,
-                BufferedImage.TYPE_INT_RGB
-        );
+        StringBuilder svg = new StringBuilder();
 
-        Graphics2D g = image.createGraphics();
+        svg.append("""
+                <?xml version="1.0" encoding="UTF-8"?>
+                """);
 
-        try {
+        svg.append("""
+                <svg xmlns="http://www.w3.org/2000/svg"
+                """);
 
-            g.setColor(Color.WHITE);
+        svg.append(" width=\"").append(imageWidth).append("\"");
 
-            g.fillRect(
-                    0,
-                    0,
-                    imageWidth,
-                    IMAGE_HEIGHT
-            );
+        svg.append(" height=\"").append(IMAGE_HEIGHT).append("\"");
 
-            g.setRenderingHint(
-                    RenderingHints.KEY_ANTIALIASING,
-                    RenderingHints.VALUE_ANTIALIAS_ON
-            );
+        svg.append(" viewBox=\"0 0 ")
+                .append(imageWidth)
+                .append(" ")
+                .append(IMAGE_HEIGHT)
+                .append("\">");
 
-            g.setRenderingHint(
-                    RenderingHints.KEY_TEXT_ANTIALIASING,
-                    RenderingHints.VALUE_TEXT_ANTIALIAS_ON
-            );
+        // White background
+        svg.append("<rect width=\"100%\" height=\"100%\" fill=\"white\"/>");
 
-            g.setColor(LINE_COLOR);
+        // Drawing style
+        svg.append("<g fill=\"none\" ");
+        svg.append("stroke=\"#000000\" ");
+        svg.append("stroke-width=\"").append(LINE_WIDTH).append("\" ");
+        svg.append("stroke-linecap=\"butt\" ");
+        svg.append("stroke-linejoin=\"miter\">");
 
-            g.setStroke(new BasicStroke(2));
+        // Horizontal busbar
+        drawBusbar(svg, imageWidth);
 
-            // Draw horizontal busbar
-            drawBusbar(g, imageWidth);
+        // Outgoing feeders
+        for (int i = 0; i < count; i++) {
 
-            // Draw all outgoing feeders
-//            for (int i = 0; i < count; i++) {
-//
-//                Feeder feeder = feeders.get(i);
-//
-//                int x = MARGIN + i * FEEDER_SPACING;
-//
-//                drawFeeder(g, x, feeder);
-//            }
+            Feeder feeder = feeders.get(i);
 
-        } finally {
-            g.dispose();
+            int x = MARGIN + i * FEEDER_SPACING;
+
+            drawFeeder(svg, x, feeder);
         }
 
-        return image;
+        svg.append("</g>");
+
+        svg.append("</svg>");
+
+        return svg.toString();
     }
 
 
     // =====================================================
-    // 5. DRAW HORIZONTAL BUSBAR
+    // 6. IMAGE WIDTH
+    // =====================================================
+
+    private static int getImageWidth(int count) {
+
+        return MARGIN * 2
+                + (count - 1) * FEEDER_SPACING
+                + 100;
+    }
+
+
+    // =====================================================
+    // 7. DRAW HORIZONTAL BUSBAR
     // =====================================================
 
     private static void drawBusbar(
-            Graphics2D g,
+            StringBuilder svg,
             int imageWidth
     ) {
 
-        g.setColor(LINE_COLOR);
-
-        // Dashed horizontal line
-//        g.setStroke(new BasicStroke(
-//                2,
-//                BasicStroke.CAP_BUTT,
-//                BasicStroke.JOIN_MITER,
-//                10,
-//                new float[]{18, 16},
-//                0
-//        ));
-
-//        g.drawLine(
-//                0,
-//                BUS_Y,
-//                imageWidth,
-//                BUS_Y
-//        );
-//
-//        g.setStroke(new BasicStroke(2));
-
-        g.setColor(LINE_COLOR);
-        g.setStroke(new BasicStroke(0.1f));
-
-        int lineCount = 10;
-
-        int step = imageWidth / (lineCount + 1);
-
-        for (int i = 1; i <= lineCount; i++) {
-            int x = i * step;
-
-            g.drawLine(
-                    x,
-                    TOP_Y,
-                    x,
-                    BOTTOM_Y
-            );
-        }
+        appendLine(
+                svg,
+                MARGIN / 2,
+                BUS_Y,
+                imageWidth - MARGIN / 2,
+                BUS_Y
+        );
     }
 
 
     // =====================================================
-    // 6. DRAW ONE FEEDER
+    // 8. DRAW ONE FEEDER
     // =====================================================
 
     private static void drawFeeder(
-            Graphics2D g,
+            StringBuilder svg,
             int x,
             Feeder feeder
     ) {
 
-        g.setColor(LINE_COLOR);
-
-        g.setStroke(new BasicStroke(2));
+        // Top conductor
+        appendLine(svg, x, TOP_Y, x, 150);
 
         // Top terminal
-        g.drawLine(x, TOP_Y, x, 150);
-
-        g.drawOval(x - 3, TOP_Y - 3, 6, 6);
+        appendCircle(svg, x, TOP_Y, 3);
 
         // Breaker symbol
-        drawBreakerSymbol(g, x, 150);
+        drawBreakerSymbol(svg, x, 150);
 
-        // Vertical conductor to busbar
-        g.drawLine(
-                x,
-                190,
-                x,
-                BUS_Y
-        );
+        // Conductor to busbar
+        appendLine(svg, x, 190, x, BUS_Y);
 
-        // Vertical breaker label
+        // Breaker label
         drawVerticalText(
-                g,
+                svg,
                 feeder.breaker(),
                 x - 28,
                 295,
-                LABEL_FONT
+                LABEL_FONT_SIZE
         );
 
         // Connection below busbar
-        g.drawLine(
-                x,
-                BUS_Y,
-                x,
-                BOTTOM_Y
-        );
+        appendLine(svg, x, BUS_Y, x, BOTTOM_Y);
 
         // Cable label
         drawVerticalText(
-                g,
+                svg,
                 feeder.cable(),
                 x - 25,
                 BOTTOM_Y - 15,
-                LABEL_FONT
+                LABEL_FONT_SIZE
         );
 
-        // Cable length label
+        // Cable length
         if (!feeder.length().isBlank()) {
 
             drawVerticalText(
-                    g,
+                    svg,
                     feeder.length(),
                     x + 27,
                     BUS_Y + 145,
-                    SMALL_FONT
+                    SMALL_FONT_SIZE
             );
         }
 
         // Cable marking
         drawCableMarking(
-                g,
+                svg,
                 x,
                 BOTTOM_Y - 20
         );
@@ -344,35 +364,39 @@ public class ElectricalDiagramInserter {
 
 
     // =====================================================
-    // 7. DRAW BREAKER SYMBOL
+    // 9. DRAW BREAKER SYMBOL
     // =====================================================
 
     private static void drawBreakerSymbol(
-            Graphics2D g,
+            StringBuilder svg,
             int x,
             int y
     ) {
 
         // Fixed contact
-        g.drawLine(
+        appendLine(
+                svg,
                 x - 8, y,
                 x + 3, y - 5
         );
 
         // Moving contact
-        g.drawLine(
+        appendLine(
+                svg,
                 x - 8, y + 2,
                 x + 10, y + 36
         );
 
         // Lower conductor
-        g.drawLine(
+        appendLine(
+                svg,
                 x, y + 40,
                 x, y + 40
         );
 
         // Small contact mark
-        g.drawLine(
+        appendLine(
+                svg,
                 x + 3, y + 34,
                 x + 12, y + 30
         );
@@ -380,59 +404,61 @@ public class ElectricalDiagramInserter {
 
 
     // =====================================================
-    // 8. DRAW VERTICAL TEXT
+    // 10. DRAW VERTICAL TEXT
     // =====================================================
 
     private static void drawVerticalText(
-            Graphics2D g,
+            StringBuilder svg,
             String text,
             int x,
             int y,
-            Font font
+            int fontSize
     ) {
 
-        AffineTransform oldTransform =
-                g.getTransform();
+        svg.append("<text ");
 
-        g.setFont(font);
+        svg.append("transform=\"translate(")
+                .append(x)
+                .append(" ")
+                .append(y)
+                .append(") rotate(-90)\" ");
 
-        FontMetrics metrics = g.getFontMetrics();
+        svg.append("x=\"0\" y=\"0\" ");
 
-        g.setColor(LINE_COLOR);
+        svg.append("fill=\"#000000\" ");
 
-        // Rotate text by 90 degrees
-        g.rotate(-Math.PI / 2, x, y);
+        svg.append("stroke=\"none\" ");
 
-        g.drawString(
-                text,
-                x - metrics.stringWidth(text),
-                y
-        );
+        svg.append("font-family=\"Arial, sans-serif\" ");
 
-        g.setTransform(oldTransform);
+        svg.append("font-size=\"")
+                .append(fontSize)
+                .append("\" ");
+
+        svg.append("text-anchor=\"end\">");
+
+        svg.append(escapeXml(text));
+
+        svg.append("</text>");
     }
 
 
     // =====================================================
-    // 9. DRAW CABLE MARKING
+    // 11. DRAW CABLE MARKING
     // =====================================================
 
     private static void drawCableMarking(
-            Graphics2D g,
+            StringBuilder svg,
             int x,
             int y
     ) {
 
-        g.setColor(LINE_COLOR);
-
-        g.setStroke(new BasicStroke(2));
-
-        // Three diagonal cable marks
         for (int i = 0; i < 3; i++) {
 
             int offset = i * 6;
 
-            g.drawLine(
+            appendLine(
+                    svg,
                     x - 9 + offset,
                     y + 9,
                     x + 9 + offset,
@@ -440,5 +466,68 @@ public class ElectricalDiagramInserter {
             );
         }
     }
-}
 
+
+    // =====================================================
+    // 12. SVG LINE
+    // =====================================================
+
+    private static void appendLine(
+            StringBuilder svg,
+            int x1,
+            int y1,
+            int x2,
+            int y2
+    ) {
+
+        svg.append("<line ");
+
+        svg.append("x1=\"").append(x1).append("\" ");
+
+        svg.append("y1=\"").append(y1).append("\" ");
+
+        svg.append("x2=\"").append(x2).append("\" ");
+
+        svg.append("y2=\"").append(y2).append("\"/>");
+    }
+
+
+    // =====================================================
+    // 13. SVG CIRCLE
+    // =====================================================
+
+    private static void appendCircle(
+            StringBuilder svg,
+            int cx,
+            int cy,
+            int radius
+    ) {
+
+        svg.append("<circle ");
+
+        svg.append("cx=\"").append(cx).append("\" ");
+
+        svg.append("cy=\"").append(cy).append("\" ");
+
+        svg.append("r=\"").append(radius).append("\" ");
+
+        svg.append("fill=\"white\" ");
+
+        svg.append("stroke=\"black\"/>");
+    }
+
+
+    // =====================================================
+    // 14. XML ESCAPING
+    // =====================================================
+
+    private static String escapeXml(String text) {
+
+        return text
+                .replace("&", "&amp;")
+                .replace("<", "&lt;")
+                .replace(">", "&gt;")
+                .replace("\"", "&quot;")
+                .replace("'", "&apos;");
+    }
+}
