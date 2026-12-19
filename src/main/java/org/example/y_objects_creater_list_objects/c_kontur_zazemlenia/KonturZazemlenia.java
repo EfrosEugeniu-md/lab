@@ -3,17 +3,17 @@ package org.example.y_objects_creater_list_objects.c_kontur_zazemlenia;
 
 public record KonturZazemlenia(
         String id,
-        String soil,
-        String moisture,
-        String voltage,
-        String soilCoefficient,
-        String groundingPurpose,
-        String target,
-        String depth,
-        String resistance,
-        String groundingType,
-        String size,
-        String thickness
+        String tipulSolului,
+        String caracteristicaSolului,
+        String instalatiiElectriceCuTensiunea,
+        String rezistivitateaSoluluiNa100,
+        String destinatiaPrizeiType,
+        String destinatiaPrizeiNameObject,
+        String dioganaliKontura,
+        String izmerenoeSoprotivlenie,
+        String tabelTipulPrizei ,
+        String tabelSize,
+        String tabelT
 ) {
 }
 
