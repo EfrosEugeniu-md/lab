@@ -52,8 +52,10 @@ public class Main {
         ElectricalNode root = ElectricalTreeBuilder.build(shem);
 
         //x_obrabotca_danih
-
         List<KonturZazemleniaObrabotanii> mapped = ListKonturZazemleniaObrabotanii.map(konturZazemleniaList);
+
+
+
         //xxxxxxxxxxxxxxxx
 
         List<ModelZ5> z5 = BuilderZ5.build(root);
