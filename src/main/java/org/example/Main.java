@@ -1,5 +1,7 @@
 package org.example;
 
+import org.example.x_obrabotca_danih.c_kontur_zazemlenia.KonturZazemleniaObrabotanii;
+import org.example.x_obrabotca_danih.c_kontur_zazemlenia.ListKonturZazemleniaObrabotanii;
 import org.example.z_excel_reader_list_list_strings.ExcelReader;
 import org.example.y_objects_creater_list_objects.a_osnovnie_danie.OsnovnieDanie;
 import org.example.y_objects_creater_list_objects.a_osnovnie_danie.OsnovnieDanieMapper;
@@ -47,9 +49,12 @@ public class Main {
         List<PriboriIzmeritelinie> priboriIzmeritelinieList = PriboriIzmeritelinieMapper.map(prib);
         List<KonturZazemlenia> konturZazemleniaList = KonturZazemleniaMapper.map(priz);
         List<Contour> contours = MeasurementTreeBuilder.build(circ);
+        ElectricalNode root = ElectricalTreeBuilder.build(shem);
 
-        ElectricalNode root =
-                ElectricalTreeBuilder.build(shem);
+        //x_obrabotca_danih
+
+        List<KonturZazemleniaObrabotanii> mapped = ListKonturZazemleniaObrabotanii.map(konturZazemleniaList);
+        //xxxxxxxxxxxxxxxx
 
         List<ModelZ5> z5 = BuilderZ5.build(root);
 

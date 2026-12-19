@@ -15,5 +15,6 @@ public record KonturZazemlenia(
         String tabelSize,
         String tabelT
 ) {
+
 }
 
