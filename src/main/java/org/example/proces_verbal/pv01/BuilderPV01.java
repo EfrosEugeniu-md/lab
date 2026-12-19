@@ -1,14 +1,14 @@
 package org.example.proces_verbal.pv01;
 
-import org.example.z_excelReader.model.model.shem.ElectricalNode;
+import org.example.y_objects_creater.shem.ElectricalNode;
 
 import java.util.ArrayList;
 import java.util.List;
 
 import static org.example.proces_verbal.pv01.BuilderPV01Utils.generateRandomData;
 import static org.example.proces_verbal.pv01.BuilderPV01Utils.generateRandomRow;
-import static org.example.z_excelReader.model.model.shem.ElectricalTreeBuilderUtils.findPanel;
-import static org.example.z_excelReader.model.model.shem.ElectricalTreeBuilderUtils.getPanels;
+import static org.example.y_objects_creater.shem.ElectricalTreeBuilderUtils.findPanel;
+import static org.example.y_objects_creater.shem.ElectricalTreeBuilderUtils.getPanels;
 
 public class BuilderPV01 {
     public static PV01 build(ElectricalNode root) {

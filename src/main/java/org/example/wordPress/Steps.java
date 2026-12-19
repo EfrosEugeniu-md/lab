@@ -2,7 +2,7 @@ package org.example.wordPress;
 
 import org.apache.poi.openxml4j.exceptions.InvalidFormatException;
 import org.apache.poi.xwpf.usermodel.*;
-import org.example.z_excelReader.model.model.baza.TechnicalReport;
+import org.example.y_objects_creater.baza.TechnicalReport;
 import org.example.proces_verbal.draw.ElectricalDiagramInserter;
 
 import java.io.IOException;

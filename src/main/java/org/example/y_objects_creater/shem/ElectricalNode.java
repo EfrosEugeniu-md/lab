@@ -1,4 +1,4 @@
-package org.example.z_excelReader.model.model.shem;
+package org.example.y_objects_creater.shem;
 
 import java.util.ArrayList;
 import java.util.List;

@@ -1,4 +1,4 @@
-package org.example.z_excelReader.model.model.shem;
+package org.example.y_objects_creater.shem;
 
 public interface ElectricalTreeBuilderString {
     int PARENT = 0;

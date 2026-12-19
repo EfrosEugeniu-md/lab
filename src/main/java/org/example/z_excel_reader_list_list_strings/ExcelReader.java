@@ -1,4 +1,4 @@
-package org.example.z_excelReader;
+package org.example.z_excel_reader_list_list_strings;
 
 import org.apache.poi.ss.usermodel.*;
 import org.apache.poi.xssf.usermodel.XSSFWorkbook;

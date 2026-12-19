@@ -1,4 +1,4 @@
-package org.example.z_excelReader.model.model.priz;
+package org.example.y_objects_creater.priz;
 
 import java.util.ArrayList;
 import java.util.List;

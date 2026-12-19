@@ -1,16 +1,16 @@
 package org.example;
 
-import org.example.z_excelReader.ExcelReader;
-import org.example.z_excelReader.model.model.baza.TechnicalReport;
-import org.example.z_excelReader.model.model.baza.TechnicalReportMapper;
-import org.example.z_excelReader.model.model.circ.Contour;
-import org.example.z_excelReader.model.model.circ.MeasurementTreeBuilder;
-import org.example.z_excelReader.model.model.shem.ElectricalNode;
-import org.example.z_excelReader.model.model.shem.ElectricalTreeBuilder;
-import org.example.z_excelReader.model.model.prib.MeasuringInstrument;
-import org.example.z_excelReader.model.model.prib.MeasuringInstrumentMapper;
-import org.example.z_excelReader.model.model.priz.GroundingMeasurement;
-import org.example.z_excelReader.model.model.priz.GroundingMeasurementMapper;
+import org.example.z_excel_reader_list_list_strings.ExcelReader;
+import org.example.y_objects_creater.baza.TechnicalReport;
+import org.example.y_objects_creater.baza.TechnicalReportMapper;
+import org.example.y_objects_creater.circ.Contour;
+import org.example.y_objects_creater.circ.MeasurementTreeBuilder;
+import org.example.y_objects_creater.shem.ElectricalNode;
+import org.example.y_objects_creater.shem.ElectricalTreeBuilder;
+import org.example.y_objects_creater.prib.MeasuringInstrument;
+import org.example.y_objects_creater.prib.MeasuringInstrumentMapper;
+import org.example.y_objects_creater.priz.GroundingMeasurement;
+import org.example.y_objects_creater.priz.GroundingMeasurementMapper;
 import org.example.proces_verbal.pv01.BuilderPV01;
 import org.example.proces_verbal.pv01.PV01;
 import org.example.proces_verbal.z5.BuilderZ5;
@@ -19,18 +19,29 @@ import org.example.wordPress.ProcessVerbalForPrint;
 
 import java.util.List;
 
+import static org.example.z_excel_reader_list_list_strings.ExcelFileNames.getExcelFileNames;
+import static org.example.z_excel_reader_list_list_strings.WordFileNames.addTimestamp;
+
 //TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
 // click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
 public class Main {
     public static void main(String[] args) throws Exception {
 
-        List<List<String>> baza = ExcelReader.read("C:/temp/SRL Bruder Unterweger Mol.xlsx", "BAZA");
-        List<List<String>> circ = ExcelReader.read("C:/temp/SRL Bruder Unterweger Mol.xlsx", "CIRC");
-        List<List<String>> shem = ExcelReader.read("C:/temp/SRL Bruder Unterweger Mol.xlsx", "SHEM");
-        List<List<String>> priz = ExcelReader.read("C:/temp/SRL Bruder Unterweger Mol.xlsx", "PRIZ");
-        List<List<String>> trasn = ExcelReader.read("C:/temp/SRL Bruder Unterweger Mol.xlsx", "TRASN");
-        List<List<String>> solul = ExcelReader.read("C:/temp/SRL Bruder Unterweger Mol.xlsx", "SOLUL");
-        List<List<String>> prib = ExcelReader.read("C:/temp/SRL Bruder Unterweger Mol.xlsx", "PRIB");
+        //z_excel_reader_list_list_strings
+
+        String folder = "C:/temp";
+
+        List<String> excelFiles = getExcelFileNames(folder);
+
+        String excelFile = excelFiles.get(0);
+
+        List<List<String>> baza = ExcelReader.read(folder + "/" + excelFile, "BAZA");
+        List<List<String>> circ = ExcelReader.read(folder + "/" + excelFile, "CIRC");
+        List<List<String>> shem = ExcelReader.read(folder + "/" + excelFile, "SHEM");
+        List<List<String>> priz = ExcelReader.read(folder + "/" + excelFile, "PRIZ");
+        List<List<String>> trasn = ExcelReader.read(folder + "/" + excelFile, "TRASN");
+        List<List<String>> solul = ExcelReader.read(folder + "/" + excelFile, "SOLUL");
+        List<List<String>> prib = ExcelReader.read(folder + "/" + excelFile, "PRIB");
 
         TechnicalReport osnovnieDanie = TechnicalReportMapper.map(baza);
 
@@ -51,7 +62,7 @@ public class Main {
         ProcessVerbalForPrint.generatiaFailaWordDleaPeciati(
                 osnovnieDanie,
                 "C:/ELCOM-LUX/Protocols",
-                "Protocol_02_2"
+                addTimestamp(osnovnieDanie.getReportNumber(), excelFile)
         );
     }
 }
