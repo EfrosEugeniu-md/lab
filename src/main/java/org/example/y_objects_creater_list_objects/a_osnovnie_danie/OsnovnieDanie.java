@@ -31,13 +31,14 @@ public class OsnovnieDanie {
     private String electricalCharacteristicsCategory;
     private String electricalCharacteristicsSupplyMode;
     private String electricalCharacteristicsSupplySystem;
-    private String electricalCharacteristicsHazardClass;
-    private String equipmentType;
+    private String electricalCharacteristicsExplosiveClass;
+    private String electricalCharacteristicsInputApparatProtection;
 
     // Laboratory
     private String laboratoryName;
     private String laboratoryAddress;
     private String laboratoryNumber;
+    private String laboratory_Valid_S;
     private String laboratory_Valid_Do;
     private String laboratoryDirector;
     private String laboratorySef;
@@ -184,20 +185,20 @@ public class OsnovnieDanie {
         this.electricalCharacteristicsSupplySystem = electricalCharacteristicsSupplySystem;
     }
 
-    public String getElectricalCharacteristicsHazardClass() {
-        return electricalCharacteristicsHazardClass;
+    public String getElectricalCharacteristicsExplosiveClass() {
+        return electricalCharacteristicsExplosiveClass;
     }
 
-    public void setElectricalCharacteristicsHazardClass(String electricalCharacteristicsHazardClass) {
-        this.electricalCharacteristicsHazardClass = electricalCharacteristicsHazardClass;
+    public void setElectricalCharacteristicsExplosiveClass(String electricalCharacteristicsExplosiveClass) {
+        this.electricalCharacteristicsExplosiveClass = electricalCharacteristicsExplosiveClass;
     }
 
-    public String getEquipmentType() {
-        return equipmentType;
+    public String getElectricalCharacteristicsInputApparatProtection() {
+        return electricalCharacteristicsInputApparatProtection;
     }
 
-    public void setEquipmentType(String equipmentType) {
-        this.equipmentType = equipmentType;
+    public void setElectricalCharacteristicsInputApparatProtection(String electricalCharacteristicsInputApparatProtection) {
+        this.electricalCharacteristicsInputApparatProtection = electricalCharacteristicsInputApparatProtection;
     }
 
     public String getLaboratoryName() {
@@ -222,6 +223,15 @@ public class OsnovnieDanie {
 
     public void setLaboratoryNumber(String laboratoryNumber) {
         this.laboratoryNumber = laboratoryNumber;
+    }
+
+    public String getLaboratory_Valid_S() {
+        return laboratory_Valid_S;
+    }
+
+    public void setLaboratory_Valid_S(LocalDate laboratory_Valid_S) {
+        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("d MMMM yyyy", new Locale("ro", "RO"));
+        this.laboratory_Valid_S = LocalDate.parse(laboratory_Valid_S.toString()).format(formatter);
     }
 
     public String getLaboratory_Valid_Do() {
@@ -257,8 +267,5 @@ public class OsnovnieDanie {
         this.laboratoryTeamMembers = laboratoryTeamMembers;
     }
 
-    public void setTeamMember1(String membruDeEchipa) {
-
-    }
 }
 

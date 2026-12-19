@@ -4,6 +4,8 @@ import java.time.LocalDate;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Objects;
+import java.util.stream.Stream;
 
 public class OsnovnieDanieMapper {
 
@@ -80,10 +82,10 @@ public class OsnovnieDanieMapper {
         report.setElectricalCharacteristicsSupplySystem(
                 data.get("sistemul de alimentare"));
 
-        report.setElectricalCharacteristicsHazardClass(
+        report.setElectricalCharacteristicsExplosiveClass(
                 data.get("Clasa de pericol"));
 
-        report.setEquipmentType(
+        report.setElectricalCharacteristicsInputApparatProtection(
                 data.get("tipul aparatului"));
 
         report.setLaboratoryName(
@@ -95,6 +97,9 @@ public class OsnovnieDanieMapper {
         report.setLaboratoryNumber(
                 data.get("laboratorul electrotehnic nr."));
 
+        report.setLaboratory_Valid_S(
+                parseDate(data.get("valabilă din")));
+
         report.setLaboratory_Valid_Do(
                 parseDate(data.get("valabilă până")));
 
@@ -104,8 +109,15 @@ public class OsnovnieDanieMapper {
         report.setLaboratorySef(
                 data.get("Șef de laborator"));
 
-        report.setTeamMember1(
-                data.get("membru de echipa"));
+        report.setLaboratoryTeamMembers(
+                Stream.of(
+                                data.get("membru de echipa 1"),
+                                data.get("membru de echipa 2"),
+                                data.get("membru de echipa 3")
+                        )
+                        .filter(Objects::nonNull)
+                        .toList()
+        );
 
         return report;
     }
