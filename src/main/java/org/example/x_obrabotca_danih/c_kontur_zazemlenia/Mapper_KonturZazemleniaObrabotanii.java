@@ -1,12 +1,12 @@
 package org.example.x_obrabotca_danih.c_kontur_zazemlenia;
 
+import org.example.x_obrabotca_danih.c_kontur_zazemlenia.a_tipulSoluluiFinal.TipSol;
 import org.example.y_objects_creater_list_objects.b_pribori_izmeritelinii.FormCode;
 import org.example.y_objects_creater_list_objects.c_kontur_zazemlenia.KonturZazemlenia;
 
-import java.util.ArrayList;
 import java.util.List;
 
-public class KonturZazemleniaObrabotaniiMapper {
+public class Mapper_KonturZazemleniaObrabotanii {
 
     public static KonturZazemleniaObrabotanii map(
             KonturZazemlenia konturZazemlenia, KonturZazemleniaObrabotanii prediduscii) {
@@ -14,7 +14,7 @@ public class KonturZazemleniaObrabotaniiMapper {
         return new KonturZazemleniaObrabotanii(
                 konturZazemlenia,//konturZazemlenia
                 konturZazemlenia.id(),//numberFinal
-                "Lut (sol lutos) Суглинок",//tipulSoluluiFinal
+                TipSol.getTipSol(konturZazemlenia.tipulSolului(),prediduscii),//tipulSoluluiFinal
                 "puțin umed",//caracteristicaSoluluiFinal
                 "sub 1000 V",//instalatiiElectriceCuTensiuneaFinal
                 "<100-Ω *m",//rezistivitateaSoluluiFinal

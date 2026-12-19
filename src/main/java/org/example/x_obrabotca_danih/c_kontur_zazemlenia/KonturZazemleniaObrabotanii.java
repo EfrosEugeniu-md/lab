@@ -1,6 +1,7 @@
 package org.example.x_obrabotca_danih.c_kontur_zazemlenia;
 
 
+import org.example.x_obrabotca_danih.c_kontur_zazemlenia.a_tipulSoluluiFinal.TipSol;
 import org.example.y_objects_creater_list_objects.b_pribori_izmeritelinii.FormCode;
 import org.example.y_objects_creater_list_objects.c_kontur_zazemlenia.KonturZazemlenia;
 
@@ -8,7 +9,7 @@ public record KonturZazemleniaObrabotanii(
 
         KonturZazemlenia konturZazemlenia,
         String numberFinal,
-        String tipulSoluluiFinal,
+        TipSol tipulSoluluiFinal,
         String caracteristicaSoluluiFinal,
         String instalatiiElectriceCuTensiuneaFinal,
         String rezistivitateaSoluluiFinal,

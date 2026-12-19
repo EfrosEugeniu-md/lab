@@ -6,7 +6,7 @@ import org.example.y_objects_creater_list_objects.c_kontur_zazemlenia.KonturZaze
 import java.util.ArrayList;
 import java.util.List;
 
-public class ListKonturZazemleniaObrabotanii {
+public class List_KonturZazemleniaObrabotanii {
 
     public static List<KonturZazemleniaObrabotanii> map(
             List<KonturZazemlenia> konturZazemlenia) {
@@ -18,7 +18,7 @@ public class ListKonturZazemleniaObrabotanii {
         for (KonturZazemlenia element : konturZazemlenia) {
 
             KonturZazemleniaObrabotanii current =
-                    KonturZazemleniaObrabotaniiMapper.map(element, previous);
+                    Mapper_KonturZazemleniaObrabotanii.map(element, previous);
 
             result.add(current);
             previous = current;
@@ -31,7 +31,7 @@ public class ListKonturZazemleniaObrabotanii {
 
         KonturZazemlenia initial = new KonturZazemlenia(
                 "0",
-                "NisipnПесок",
+                "Суглинок",
                 "umiditate medie",
                 "sub și peste 1000 V",
                 "1",
@@ -44,6 +44,6 @@ public class ListKonturZazemleniaObrabotanii {
                 "t=0.5"
         );
 
-        return KonturZazemleniaObrabotaniiMapper.map(initial, null);
+        return Mapper_KonturZazemleniaObrabotanii.map(initial, null);
     }
 }

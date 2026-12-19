@@ -1,4 +1,6 @@
-package org.example.x_obrabotca_danih.c_kontur_zazemlenia.vvv;
+package org.example.x_obrabotca_danih.c_kontur_zazemlenia.a_tipulSoluluiFinal;
+
+import org.example.x_obrabotca_danih.c_kontur_zazemlenia.KonturZazemleniaObrabotanii;
 
 public enum TipSol {
 
@@ -156,4 +158,22 @@ public enum TipSol {
 
         return resistanceMin + "–" + resistanceMax;
     }
+
+    public static TipSol getTipSol(
+            String s,
+            KonturZazemleniaObrabotanii prediduscii
+    ) {
+        if (s != null && !s.isBlank()) {
+            for (TipSol tipSol : TipSol.values()) {
+                if (tipSol.getNameRu().equalsIgnoreCase(s.trim())) {
+                    return tipSol;
+                }
+            }
+        }
+
+        return prediduscii != null
+                ? prediduscii.tipulSoluluiFinal()
+                : null;
+    }
+
 }
