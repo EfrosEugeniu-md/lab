@@ -1,54 +1,55 @@
-package org.example.y_objects_creater_list_objects.prib;
+package org.example.y_objects_creater_list_objects.b_pribori_izmeritelinii;
 
 
 import java.time.LocalDate;
 
-public class MeasuringInstrument {
+public class PriboriIzmeritelinie {
 
-    private String name;                 // Denumirea aparatului
-    private String serialNumber;         // Numărul de serie
-    private String measurementRange;     // Domeniul de măsurare
-    private String accuracyClass;        // Clasa de precizie
+    private FormCode formCode;                 // Denumirea aparatului
+    private String type;                 // Denumirea aparatului
+    private String numberOfUZina;         // Numărul de serie
+    private String diapason;     // Domeniul de măsurare
+    private String classP;        // Clasa de precizie
     private LocalDate verificationDate;  // Data verificării
     private LocalDate validUntil;        // Valabil până
     private String certificateNumber;    // Numărul certificatului
     private String metrologyOrganization; // Organizația emitentă
 
-    public MeasuringInstrument() {
+    public PriboriIzmeritelinie() {
     }
 
     // Getters and Setters
 
-    public String getName() {
-        return name;
+    public String getType() {
+        return type;
     }
 
-    public void setName(String name) {
-        this.name = name;
+    public void setType(String type) {
+        this.type = type;
     }
 
-    public String getSerialNumber() {
-        return serialNumber;
+    public String getNumberOfUZina() {
+        return numberOfUZina;
     }
 
-    public void setSerialNumber(String serialNumber) {
-        this.serialNumber = serialNumber;
+    public void setNumberOfUZina(String numberOfUZina) {
+        this.numberOfUZina = numberOfUZina;
     }
 
-    public String getMeasurementRange() {
-        return measurementRange;
+    public String getDiapason() {
+        return diapason;
     }
 
-    public void setMeasurementRange(String measurementRange) {
-        this.measurementRange = measurementRange;
+    public void setDiapason(String diapason) {
+        this.diapason = diapason;
     }
 
-    public String getAccuracyClass() {
-        return accuracyClass;
+    public String getClassP() {
+        return classP;
     }
 
-    public void setAccuracyClass(String accuracyClass) {
-        this.accuracyClass = accuracyClass;
+    public void setClassP(String classP) {
+        this.classP = classP;
     }
 
     public LocalDate getVerificationDate() {
@@ -81,5 +82,9 @@ public class MeasuringInstrument {
 
     public void setMetrologyOrganization(String metrologyOrganization) {
         this.metrologyOrganization = metrologyOrganization;
+    }
+
+    public void setFormCode(String formCode) {
+        this.formCode = FormCode.fromString(formCode);
     }
 }

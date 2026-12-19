@@ -1,7 +1,7 @@
-package org.example.y_objects_creater_list_objects.priz;
+package org.example.y_objects_creater_list_objects.c_kontur_zazemlenia;
 
 
-public record GroundingMeasurement(
+public record KonturZazemlenia(
         String id,
         String soil,
         String moisture,

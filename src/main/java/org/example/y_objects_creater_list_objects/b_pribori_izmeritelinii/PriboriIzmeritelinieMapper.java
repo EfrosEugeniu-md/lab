@@ -1,16 +1,16 @@
-package org.example.y_objects_creater_list_objects.prib;
+package org.example.y_objects_creater_list_objects.b_pribori_izmeritelinii;
 
 
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
 
-public class MeasuringInstrumentMapper {
+public class PriboriIzmeritelinieMapper {
 
-    public static List<MeasuringInstrument> map(
+    public static List<PriboriIzmeritelinie> map(
             List<List<String>> rows) {
 
-        List<MeasuringInstrument> instruments = new ArrayList<>();
+        List<PriboriIzmeritelinie> instruments = new ArrayList<>();
 
         for (List<String> row : rows) {
 
@@ -19,16 +19,17 @@ public class MeasuringInstrumentMapper {
                 continue;
             }
 
-            MeasuringInstrument instrument = new MeasuringInstrument();
+            PriboriIzmeritelinie instrument = new PriboriIzmeritelinie();
 
-            instrument.setName(getValue(row, 0));
-            instrument.setSerialNumber(getValue(row, 1));
-            instrument.setMeasurementRange(getValue(row, 2));
-            instrument.setAccuracyClass(getValue(row, 3));
+            instrument.setType(getValue(row, 0));
+            instrument.setNumberOfUZina(getValue(row, 1));
+            instrument.setDiapason(getValue(row, 2));
+            instrument.setClassP(getValue(row, 3));
             instrument.setVerificationDate(parseDate(getValue(row, 4)));
             instrument.setValidUntil(parseDate(getValue(row, 5)));
             instrument.setCertificateNumber(getValue(row, 6));
             instrument.setMetrologyOrganization(getValue(row, 7));
+            instrument.setFormCode(getValue(row, 8));
 
             instruments.add(instrument);
         }

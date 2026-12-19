@@ -7,10 +7,10 @@ import org.example.y_objects_creater_list_objects.circ.Contour;
 import org.example.y_objects_creater_list_objects.circ.MeasurementTreeBuilder;
 import org.example.y_objects_creater_list_objects.shem.ElectricalNode;
 import org.example.y_objects_creater_list_objects.shem.ElectricalTreeBuilder;
-import org.example.y_objects_creater_list_objects.prib.MeasuringInstrument;
-import org.example.y_objects_creater_list_objects.prib.MeasuringInstrumentMapper;
-import org.example.y_objects_creater_list_objects.priz.GroundingMeasurement;
-import org.example.y_objects_creater_list_objects.priz.GroundingMeasurementMapper;
+import org.example.y_objects_creater_list_objects.b_pribori_izmeritelinii.PriboriIzmeritelinie;
+import org.example.y_objects_creater_list_objects.b_pribori_izmeritelinii.PriboriIzmeritelinieMapper;
+import org.example.y_objects_creater_list_objects.c_kontur_zazemlenia.KonturZazemlenia;
+import org.example.y_objects_creater_list_objects.c_kontur_zazemlenia.KonturZazemleniaMapper;
 import org.example.proces_verbal.pv01.BuilderPV01;
 import org.example.proces_verbal.pv01.PV01;
 import org.example.proces_verbal.z5.BuilderZ5;
@@ -44,12 +44,8 @@ public class Main {
 
         // y_objects_creater_list_objects
         OsnovnieDanie osnovnieDanie = OsnovnieDanieMapper.map(baza);
-
-        List<MeasuringInstrument> instruments =
-                MeasuringInstrumentMapper.map(prib);
-
-        List<GroundingMeasurement> measurements =
-                GroundingMeasurementMapper.map(priz);
+        List<PriboriIzmeritelinie> priboriIzmeritelinieList = PriboriIzmeritelinieMapper.map(prib);
+        List<KonturZazemlenia> konturZazemleniaList = KonturZazemleniaMapper.map(priz);
         List<Contour> contours = MeasurementTreeBuilder.build(circ);
 
         ElectricalNode root =

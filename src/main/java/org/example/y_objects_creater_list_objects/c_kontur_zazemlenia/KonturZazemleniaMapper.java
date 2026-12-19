@@ -1,14 +1,14 @@
-package org.example.y_objects_creater_list_objects.priz;
+package org.example.y_objects_creater_list_objects.c_kontur_zazemlenia;
 
 import java.util.ArrayList;
 import java.util.List;
 
-public class GroundingMeasurementMapper {
+public class KonturZazemleniaMapper {
 
-    public static List<GroundingMeasurement> map(
+    public static List<KonturZazemlenia> map(
             List<List<String>> rows) {
 
-        List<GroundingMeasurement> result = new ArrayList<>();
+        List<KonturZazemlenia> result = new ArrayList<>();
 
         // Общие параметры, которые могут продолжаться
         // в следующих строках Excel
@@ -44,8 +44,8 @@ public class GroundingMeasurementMapper {
                 }
             }
 
-            GroundingMeasurement measurement =
-                    new GroundingMeasurement(
+            KonturZazemlenia measurement =
+                    new KonturZazemlenia(
                             id,
                             previous[1],  // Soil
                             previous[2],  // Moisture
