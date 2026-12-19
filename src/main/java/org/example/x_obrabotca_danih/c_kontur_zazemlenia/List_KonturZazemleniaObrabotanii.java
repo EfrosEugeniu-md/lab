@@ -32,7 +32,7 @@ public class List_KonturZazemleniaObrabotanii {
         KonturZazemlenia initial = new KonturZazemlenia(
                 "0",
                 "Суглинок",
-                "umiditate medie",
+                "Грунт со средней влажностью",
                 "sub și peste 1000 V",
                 "1",
                 "la tensiuni mai mare de 1000 V",

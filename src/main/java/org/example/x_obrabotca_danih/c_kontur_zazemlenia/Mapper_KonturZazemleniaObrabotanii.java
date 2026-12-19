@@ -1,10 +1,12 @@
 package org.example.x_obrabotca_danih.c_kontur_zazemlenia;
 
-import org.example.x_obrabotca_danih.c_kontur_zazemlenia.a_tipulSoluluiFinal.TipSol;
 import org.example.y_objects_creater_list_objects.b_pribori_izmeritelinii.FormCode;
 import org.example.y_objects_creater_list_objects.c_kontur_zazemlenia.KonturZazemlenia;
 
 import java.util.List;
+
+import static org.example.x_obrabotca_danih.c_kontur_zazemlenia.a_tipulSoluluiFinal.TipSol.getTipSol;
+import static org.example.x_obrabotca_danih.c_kontur_zazemlenia.b_caracteristicaSoluluiFinal.CoeficientUmiditate.getCoeficientUmiditate;
 
 public class Mapper_KonturZazemleniaObrabotanii {
 
@@ -14,8 +16,8 @@ public class Mapper_KonturZazemleniaObrabotanii {
         return new KonturZazemleniaObrabotanii(
                 konturZazemlenia,//konturZazemlenia
                 konturZazemlenia.id(),//numberFinal
-                TipSol.getTipSol(konturZazemlenia.tipulSolului(),prediduscii),//tipulSoluluiFinal
-                "puțin umed",//caracteristicaSoluluiFinal
+                getTipSol(konturZazemlenia.tipulSolului(),prediduscii),//tipulSoluluiFinal
+                getCoeficientUmiditate(konturZazemlenia.caracteristicaSolului(),prediduscii),//caracteristicaSoluluiFinal
                 "sub 1000 V",//instalatiiElectriceCuTensiuneaFinal
                 "<100-Ω *m",//rezistivitateaSoluluiFinal
                 "",//destinatiaPrizeiTypeFinal
