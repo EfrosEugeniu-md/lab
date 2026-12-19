@@ -1,4 +1,4 @@
-package org.example.y_objects_creater.prib;
+package org.example.y_objects_creater_list_objects.prib;
 
 
 import java.time.LocalDate;

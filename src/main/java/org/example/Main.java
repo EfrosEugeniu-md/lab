@@ -1,16 +1,16 @@
 package org.example;
 
 import org.example.z_excel_reader_list_list_strings.ExcelReader;
-import org.example.y_objects_creater.baza.TechnicalReport;
-import org.example.y_objects_creater.baza.TechnicalReportMapper;
-import org.example.y_objects_creater.circ.Contour;
-import org.example.y_objects_creater.circ.MeasurementTreeBuilder;
-import org.example.y_objects_creater.shem.ElectricalNode;
-import org.example.y_objects_creater.shem.ElectricalTreeBuilder;
-import org.example.y_objects_creater.prib.MeasuringInstrument;
-import org.example.y_objects_creater.prib.MeasuringInstrumentMapper;
-import org.example.y_objects_creater.priz.GroundingMeasurement;
-import org.example.y_objects_creater.priz.GroundingMeasurementMapper;
+import org.example.y_objects_creater_list_objects.a_osnovnie_danie.OsnovnieDanie;
+import org.example.y_objects_creater_list_objects.a_osnovnie_danie.OsnovnieDanieMapper;
+import org.example.y_objects_creater_list_objects.circ.Contour;
+import org.example.y_objects_creater_list_objects.circ.MeasurementTreeBuilder;
+import org.example.y_objects_creater_list_objects.shem.ElectricalNode;
+import org.example.y_objects_creater_list_objects.shem.ElectricalTreeBuilder;
+import org.example.y_objects_creater_list_objects.prib.MeasuringInstrument;
+import org.example.y_objects_creater_list_objects.prib.MeasuringInstrumentMapper;
+import org.example.y_objects_creater_list_objects.priz.GroundingMeasurement;
+import org.example.y_objects_creater_list_objects.priz.GroundingMeasurementMapper;
 import org.example.proces_verbal.pv01.BuilderPV01;
 import org.example.proces_verbal.pv01.PV01;
 import org.example.proces_verbal.z5.BuilderZ5;
@@ -30,20 +30,20 @@ public class Main {
         //z_excel_reader_list_list_strings
 
         String folder = "C:/temp";
-
         List<String> excelFiles = getExcelFileNames(folder);
-
         String excelFile = excelFiles.get(0);
+        String filePath = folder + "/" + excelFile;
 
-        List<List<String>> baza = ExcelReader.read(folder + "/" + excelFile, "BAZA");
-        List<List<String>> circ = ExcelReader.read(folder + "/" + excelFile, "CIRC");
-        List<List<String>> shem = ExcelReader.read(folder + "/" + excelFile, "SHEM");
-        List<List<String>> priz = ExcelReader.read(folder + "/" + excelFile, "PRIZ");
-        List<List<String>> trasn = ExcelReader.read(folder + "/" + excelFile, "TRASN");
-        List<List<String>> solul = ExcelReader.read(folder + "/" + excelFile, "SOLUL");
-        List<List<String>> prib = ExcelReader.read(folder + "/" + excelFile, "PRIB");
+        List<List<String>> baza = ExcelReader.read(filePath, "BAZA");
+        List<List<String>> circ = ExcelReader.read(filePath, "CIRC");
+        List<List<String>> shem = ExcelReader.read(filePath, "SHEM");
+        List<List<String>> priz = ExcelReader.read(filePath, "PRIZ");
+        List<List<String>> trasn = ExcelReader.read(filePath, "TRASN");
+        List<List<String>> solul = ExcelReader.read(filePath, "SOLUL");
+        List<List<String>> prib = ExcelReader.read(filePath, "PRIB");
 
-        TechnicalReport osnovnieDanie = TechnicalReportMapper.map(baza);
+        // y_objects_creater_list_objects
+        OsnovnieDanie osnovnieDanie = OsnovnieDanieMapper.map(baza);
 
         List<MeasuringInstrument> instruments =
                 MeasuringInstrumentMapper.map(prib);

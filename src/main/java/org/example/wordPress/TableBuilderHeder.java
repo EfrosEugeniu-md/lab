@@ -2,14 +2,14 @@ package org.example.wordPress;
 
 
 import org.apache.poi.xwpf.usermodel.*;
-import org.example.y_objects_creater.baza.TechnicalReport;
+import org.example.y_objects_creater_list_objects.a_osnovnie_danie.OsnovnieDanie;
 import org.openxmlformats.schemas.wordprocessingml.x2006.main.*;
 
 import java.math.BigInteger;
 
 public class TableBuilderHeder {
 
-    public static void createHeader(XWPFDocument doc, TechnicalReport technicalReport) {
+    public static void createHeader(XWPFDocument doc, OsnovnieDanie technicalReport) {
 
         // Таблица 2 x 2
         XWPFTable table = doc.createTable(2, 2);
@@ -35,7 +35,7 @@ public class TableBuilderHeder {
 
         xwpfParagraph = sozdanie_stroki_v_iaceice(left, ParagraphAlignment.LEFT, 0, 0);
         sozdati_ciasti_stroki_v_stroke(xwpfParagraph, "valabilă până la    ", false, false, false, 12);
-        sozdati_ciasti_stroki_v_stroke(xwpfParagraph, technicalReport.getLaboratoryValidUntil(), true, false, true, 12);
+        sozdati_ciasti_stroki_v_stroke(xwpfParagraph, technicalReport.getLaboratory_Valid_Do(), true, false, true, 12);
 
 
         // Правая часть

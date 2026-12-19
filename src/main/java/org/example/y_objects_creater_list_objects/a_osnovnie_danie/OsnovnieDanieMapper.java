@@ -1,13 +1,13 @@
-package org.example.y_objects_creater.baza;
+package org.example.y_objects_creater_list_objects.a_osnovnie_danie;
 
 import java.time.LocalDate;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-public class TechnicalReportMapper {
+public class OsnovnieDanieMapper {
 
-    public static TechnicalReport map(List<List<String>> rows) {
+    public static OsnovnieDanie map(List<List<String>> rows) {
 
         Map<String, String> data = new HashMap<>();
 
@@ -27,60 +27,60 @@ public class TechnicalReportMapper {
         }
 
         // Создаём сущность
-        TechnicalReport report = new TechnicalReport();
+        OsnovnieDanie report = new OsnovnieDanie();
 
         report.setEconomicAgentName(
                 data.get("denumirea agentului economic"));
 
-        report.setOwnerAddress(
+        report.setEconomicAgentAddress(
                 data.get("adresa proprietarul"));
 
-        report.setOwnerPhone(
+        report.setEconomicAgentPhone(
                 data.get("tel proprietarul"));
 
-        report.setAdministratorName(
+        report.setEconomicAgentAdministratorName(
                 data.get("numele administratorului"));
 
-        report.setAdministratorPosition(
+        report.setEconomicAgentAdministratorPosition(
                 data.get("funcția administratorului"));
 
-        report.setAdmittingPerson(
+        report.setReportAdmittingPerson(
                 data.get("Admitentul"));
 
-        report.setWorkPermitNumber(
+        report.setReportAdmittingNumber(
                 data.get("Nr. autorizației de lucru"));
 
-        report.setObjectName(
+        report.setReportObjectName(
                 data.get("Obiectul"));
 
         report.setReportNumber(
                 data.get("RAPORT TEHNIC nr."));
 
-        report.setMeasurementPurpose(
+        report.setReportMeasurementPurpose(
                 data.get("Necesitatea măsurării"));
 
-        report.setApprovalDate(
+        report.setReportApprovalDate(
                 parseDate(data.get("Aprobat")));
 
-        report.setMeasurementDate(
+        report.setReportMeasurementDate(
                 parseDate(data.get("Data efectuarii măsurărilor")));
 
-        report.setAirTemperature(
+        report.setReportAirTemperature(
                 (int) parseDouble(data.get("Temperatura aerului")));
 
-        report.setAirHumidity(
+        report.setReportAirHumidity(
                 (int) parseDouble(data.get("Umiditatea aerului")));
 
-        report.setSupplyCategory(
+        report.setElectricalCharacteristicsCategory(
                 data.get("Categoria de alimentare"));
 
-        report.setSupplyMode(
+        report.setElectricalCharacteristicsSupplyMode(
                 data.get("modul de alimentare"));
 
-        report.setSupplySystem(
+        report.setElectricalCharacteristicsSupplySystem(
                 data.get("sistemul de alimentare"));
 
-        report.setHazardClass(
+        report.setElectricalCharacteristicsHazardClass(
                 data.get("Clasa de pericol"));
 
         report.setEquipmentType(
@@ -95,13 +95,13 @@ public class TechnicalReportMapper {
         report.setLaboratoryNumber(
                 data.get("laboratorul electrotehnic nr."));
 
-        report.setLaboratoryValidUntil(
+        report.setLaboratory_Valid_Do(
                 parseDate(data.get("valabilă până")));
 
-        report.setDirector(
+        report.setLaboratoryDirector(
                 data.get("Director"));
 
-        report.setLaboratoryManager(
+        report.setLaboratorySef(
                 data.get("Șef de laborator"));
 
         report.setTeamMember1(

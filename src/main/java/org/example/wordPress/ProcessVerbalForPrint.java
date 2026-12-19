@@ -2,7 +2,7 @@ package org.example.wordPress;
 
 
 import org.apache.poi.xwpf.usermodel.*;
-import org.example.y_objects_creater.baza.TechnicalReport;
+import org.example.y_objects_creater_list_objects.a_osnovnie_danie.OsnovnieDanie;
 import org.example.proces_verbal.draw.WordSectionFooter;
 import org.openxmlformats.schemas.wordprocessingml.x2006.main.CTSectPr;
 
@@ -12,7 +12,7 @@ import java.nio.file.Path;
 public class ProcessVerbalForPrint {
 
     public static void generatiaFailaWordDleaPeciati(
-            TechnicalReport technicalReport,
+            OsnovnieDanie technicalReport,
             String outputFolder,
             String fileName
     ) throws Exception {

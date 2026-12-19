@@ -2,7 +2,7 @@ package org.example.wordPress;
 
 import org.apache.poi.openxml4j.exceptions.InvalidFormatException;
 import org.apache.poi.xwpf.usermodel.*;
-import org.example.y_objects_creater.baza.TechnicalReport;
+import org.example.y_objects_creater_list_objects.a_osnovnie_danie.OsnovnieDanie;
 import org.example.proces_verbal.draw.ElectricalDiagramInserter;
 
 import java.io.IOException;
@@ -43,7 +43,7 @@ public class Steps {
         doc.createStyles();
     }
 
-    public void zapolnenie_titulinoi_strsniti(TechnicalReport technicalReport) {
+    public void zapolnenie_titulinoi_strsniti(OsnovnieDanie technicalReport) {
 
         sozdanie_stroki_s_tekstom("LABORATORUL ELECTROTEHNIC", ParagraphAlignment.CENTER,
                 true, false, false, 16);
@@ -67,7 +67,7 @@ public class Steps {
 
         xwpfParagraph = sozdanie_stroki_v_document(ParagraphAlignment.CENTER);
         sozdati_ciasti_stroki_v_stroke(xwpfParagraph, "valabilă până la    ", false, false, false, 12);
-        sozdati_ciasti_stroki_v_stroke(xwpfParagraph, technicalReport.getLaboratoryValidUntil(), true, false, true, 12);
+        sozdati_ciasti_stroki_v_stroke(xwpfParagraph, technicalReport.getLaboratory_Valid_Do(), true, false, true, 12);
 
         /*                 ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++                                                                           */
 
@@ -78,13 +78,13 @@ public class Steps {
 
         xwpfParagraph = sozdanie_stroki_v_document(ParagraphAlignment.END);
         sozdati_ciasti_stroki_v_stroke(xwpfParagraph, "Director    ", true, false, false, 12);
-        sozdati_ciasti_stroki_v_stroke(xwpfParagraph, technicalReport.getDirector(), false, false, true, 12);
+        sozdati_ciasti_stroki_v_stroke(xwpfParagraph, technicalReport.getLaboratoryDirector(), false, false, true, 12);
 
         sozdanie_stroki_s_tekstom(null, ParagraphAlignment.CENTER, false, false, false, 12);
 
         xwpfParagraph = sozdanie_stroki_v_document(ParagraphAlignment.END);
         sozdati_ciasti_stroki_v_stroke(xwpfParagraph, " ______________________/ ", false, false, false, 12);
-        sozdati_ciasti_stroki_v_stroke(xwpfParagraph, LocalDate.parse(technicalReport.getApprovalDate().toString())
+        sozdati_ciasti_stroki_v_stroke(xwpfParagraph, LocalDate.parse(technicalReport.getReportApprovalDate().toString())
                 .format(DateTimeFormatter.ofPattern("dd.MM.yyyy")), false, false, true, 12);
 
         /*                 ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++                                                                           */
@@ -95,7 +95,7 @@ public class Steps {
         sozdati_ciasti_stroki_v_stroke(xwpfParagraph, " nr.  ", true, false, false, 16);
         sozdati_ciasti_stroki_v_stroke(xwpfParagraph, technicalReport.getReportNumber(), true, false, true, 16);
         sozdati_ciasti_stroki_v_stroke(xwpfParagraph, " din  ", true, false, false, 16);
-        sozdati_ciasti_stroki_v_stroke(xwpfParagraph, LocalDate.parse(technicalReport.getApprovalDate().toString())
+        sozdati_ciasti_stroki_v_stroke(xwpfParagraph, LocalDate.parse(technicalReport.getReportApprovalDate().toString())
                         .format(DateTimeFormatter.ofPattern("d MMMM yyyy", new Locale("ro", "RO"))),
                 true, false, true, 16);
 
@@ -111,14 +111,14 @@ public class Steps {
         sozdanie_stroki_s_tekstom("               ", ParagraphAlignment.CENTER, false, false, false, 12);
 
         sozdanie_stroki_s_tekstom(technicalReport.getEconomicAgentName() + ", " +
-                        technicalReport.getOwnerAddress() + ", " +
-                        technicalReport.getOwnerPhone()
+                        technicalReport.getEconomicAgentAddress() + ", " +
+                        technicalReport.getEconomicAgentPhone()
                 , ParagraphAlignment.CENTER, true, false, true, 16);
         sozdanie_stroki_s_tekstom("denumirea agentului economic şi/sau proprietarul instalației electrice;"
                 + "adresa; tel;", ParagraphAlignment.CENTER, false, false, false, 7);
 
-        sozdanie_stroki_s_tekstom(technicalReport.getAdministratorName() + " - " +
-                        technicalReport.getAdministratorPosition()
+        sozdanie_stroki_s_tekstom(technicalReport.getEconomicAgentAdministratorName() + " - " +
+                        technicalReport.getEconomicAgentAdministratorPosition()
                 , ParagraphAlignment.CENTER, false, false, true, 12);
         sozdanie_stroki_s_tekstom("numele administratorului, funcția", ParagraphAlignment.CENTER, false, false, false, 7);
 
@@ -355,7 +355,7 @@ public class Steps {
 
     }
 
-    public void zapolnenie_protokola_faza_noli(TechnicalReport technicalReport) {
+    public void zapolnenie_protokola_faza_noli(OsnovnieDanie technicalReport) {
 
         TableBuilderHeder.createHeader(doc,technicalReport);
 
