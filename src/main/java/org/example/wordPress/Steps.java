@@ -2,14 +2,11 @@ package org.example.wordPress;
 
 import org.apache.poi.openxml4j.exceptions.InvalidFormatException;
 import org.apache.poi.xwpf.usermodel.*;
-import org.example.model.baza.TechnicalReport;
+import org.example.z_excelReader.model.model.baza.TechnicalReport;
 import org.example.proces_verbal.draw.ElectricalDiagramInserter;
-import org.example.proces_verbal.draw.WordSectionFooter;
-import org.openxmlformats.schemas.wordprocessingml.x2006.main.*;
 
 import java.io.IOException;
 import java.io.OutputStream;
-import java.math.BigInteger;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.time.LocalDate;

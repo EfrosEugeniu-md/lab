@@ -2,7 +2,7 @@ package org.example.wordPress;
 
 
 import org.apache.poi.xwpf.usermodel.*;
-import org.example.model.baza.TechnicalReport;
+import org.example.z_excelReader.model.model.baza.TechnicalReport;
 import org.openxmlformats.schemas.wordprocessingml.x2006.main.*;
 
 import java.math.BigInteger;

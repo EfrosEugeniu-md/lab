@@ -1,4 +1,4 @@
-package org.example.model.prib;
+package org.example.z_excelReader.model.model.prib;
 
 
 import java.time.LocalDate;

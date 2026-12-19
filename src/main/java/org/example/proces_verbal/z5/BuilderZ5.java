@@ -1,12 +1,12 @@
 package org.example.proces_verbal.z5;
 
-import org.example.model.shem.ElectricalNode;
+import org.example.z_excelReader.model.model.shem.ElectricalNode;
 
 import java.util.ArrayList;
 import java.util.List;
 
-import static org.example.model.shem.ElectricalTreeBuilderUtils.getElementsWithDetailsByPanel;
-import static org.example.model.shem.ElectricalTreeBuilderUtils.getPanels;
+import static org.example.z_excelReader.model.model.shem.ElectricalTreeBuilderUtils.getElementsWithDetailsByPanel;
+import static org.example.z_excelReader.model.model.shem.ElectricalTreeBuilderUtils.getPanels;
 
 public class BuilderZ5 {
 

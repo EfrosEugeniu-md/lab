@@ -1,16 +1,16 @@
 package org.example;
 
-import org.example.excelReader.ExcelReader;
-import org.example.model.baza.TechnicalReport;
-import org.example.model.baza.TechnicalReportMapper;
-import org.example.model.circ.Contour;
-import org.example.model.circ.MeasurementTreeBuilder;
-import org.example.model.shem.ElectricalNode;
-import org.example.model.shem.ElectricalTreeBuilder;
-import org.example.model.prib.MeasuringInstrument;
-import org.example.model.prib.MeasuringInstrumentMapper;
-import org.example.model.priz.GroundingMeasurement;
-import org.example.model.priz.GroundingMeasurementMapper;
+import org.example.z_excelReader.ExcelReader;
+import org.example.z_excelReader.model.model.baza.TechnicalReport;
+import org.example.z_excelReader.model.model.baza.TechnicalReportMapper;
+import org.example.z_excelReader.model.model.circ.Contour;
+import org.example.z_excelReader.model.model.circ.MeasurementTreeBuilder;
+import org.example.z_excelReader.model.model.shem.ElectricalNode;
+import org.example.z_excelReader.model.model.shem.ElectricalTreeBuilder;
+import org.example.z_excelReader.model.model.prib.MeasuringInstrument;
+import org.example.z_excelReader.model.model.prib.MeasuringInstrumentMapper;
+import org.example.z_excelReader.model.model.priz.GroundingMeasurement;
+import org.example.z_excelReader.model.model.priz.GroundingMeasurementMapper;
 import org.example.proces_verbal.pv01.BuilderPV01;
 import org.example.proces_verbal.pv01.PV01;
 import org.example.proces_verbal.z5.BuilderZ5;

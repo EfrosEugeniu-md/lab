@@ -1,4 +1,4 @@
-package org.example.model.priz;
+package org.example.z_excelReader.model.model.priz;
 
 
 public record GroundingMeasurement(

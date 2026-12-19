@@ -1,11 +1,5 @@
 package org.example.wordGenerator;
 
-import org.example.excelReader.ProtocolContinuityGenerator;
-import org.example.excelReader.TechnicalReportGenerator;
-
-import java.io.IOException;
-import java.util.List;
-
 public class xxx {
 //    public static ProtocolContinuityGenerator.ProtocolData createData() {
 //        var data = new ProtocolContinuityGenerator.ProtocolData(
