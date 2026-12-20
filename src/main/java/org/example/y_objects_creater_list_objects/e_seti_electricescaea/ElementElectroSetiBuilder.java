@@ -41,18 +41,18 @@ public class ElementElectroSetiBuilder implements ElementElectroSeti.NomerStolbs
             ElementElectroSeti node = rowNodes.get(row);
 
             // Определяем родителя
-            if (parentName==null && node.getType() == ElementElectroSeti.TYPE_ELEMENTOV_ELECTRO_SETI.SILOVOI_SCIT ) {
+            if (parentName == null && node.getType() == ElementElectroSeti.TYPE_ELEMENTOV_ELECTRO_SETI.SILOVOI_SCIT) {
                 currentParent = root;
             } else {
 
                 currentParent = nodes.get(parentName);
 
                 if (currentParent == null && node.getType() == ElementElectroSeti.TYPE_ELEMENTOV_ELECTRO_SETI.SILOVOI_SCIT) {
-                    currentParent=root;
+                    currentParent = root;
                 }
 
                 if (currentParent == null && node.getType() == ElementElectroSeti.TYPE_ELEMENTOV_ELECTRO_SETI.OTHODEASCAEA_LINIA) {
-                    currentParent=previousPaneli;
+                    currentParent = previousPaneli;
                 }
             }
 
@@ -60,12 +60,12 @@ public class ElementElectroSetiBuilder implements ElementElectroSeti.NomerStolbs
             currentParent.addChild(node);
             node.setPredidusciiElementSeti(currentParent.getName());
 
-            if (node.getType() == ElementElectroSeti.TYPE_ELEMENTOV_ELECTRO_SETI.SILOVOI_SCIT){
+            if (node.getType() == ElementElectroSeti.TYPE_ELEMENTOV_ELECTRO_SETI.SILOVOI_SCIT) {
                 previousElement = node;
                 previousPaneli = node;
             }
 
-            if (node.getType() == ElementElectroSeti.TYPE_ELEMENTOV_ELECTRO_SETI.OTHODEASCAEA_LINIA){
+            if (node.getType() == ElementElectroSeti.TYPE_ELEMENTOV_ELECTRO_SETI.OTHODEASCAEA_LINIA) {
                 previousElement = node;
             }
 

@@ -1,6 +1,5 @@
 package org.example;
 
-import org.apache.poi.util.Units;
 import org.apache.poi.xwpf.usermodel.*;
 import org.example.w_obrabotka_word_doc.b_litenziz_imadj_page.LitenzImagPage;
 import org.example.w_obrabotka_word_doc.z_sostavnie_elementy.PostroiteliDoc;
@@ -26,7 +25,6 @@ import org.example.x_obrabotca_danih.pv01.PV01;
 import org.example.x_obrabotca_danih.z5.BuilderZ5;
 import org.example.x_obrabotca_danih.z5.ModelZ5;
 
-import java.io.InputStream;
 import java.nio.file.Path;
 import java.util.List;
 
@@ -39,7 +37,6 @@ public class Main {
     public static void main(String[] args) throws Exception {
 
         //z_excel_reader_list_list_strings
-
         String folder = "C:/temp";
         List<String> excelFiles = getExcelFileNames(folder);
         String excelFile = excelFiles.get(0);
@@ -67,27 +64,27 @@ public class Main {
         PV01 pv01 = BuilderPV01.build(nacealo);
 
         //w_obrabotka_word_doc
-        String outputFolder="C:/ELCOM-LUX/Protocols";
-        String        fileName=addTimestamp(osnovnieDanie.getReportNumber(), excelFile);
+        String outputFolder = "C:/ELCOM-LUX/Protocols";
+        String fileName = addTimestamp(osnovnieDanie.getReportNumber(), excelFile);
 
         try (XWPFDocument doc = new XWPFDocument()) {
             PostroiteliDoc.nastroikaWordDokumenta(doc);
 
-            TitulinaeaStranita.zapolnenie_titulinoi_strsniti_nr_1(doc,osnovnieDanie);
+            TitulinaeaStranita.zapolnenie_titulinoi_strsniti_nr_1(doc, osnovnieDanie);
             PostroiteliDoc.dobavitiRazrivStraniti(doc);
 
-            TitulinaeaStranita.zapolnenie_titulinoi_strsniti_nr_2(doc,osnovnieDanie);
+            TitulinaeaStranita.zapolnenie_titulinoi_strsniti_nr_2(doc, osnovnieDanie);
             PostroiteliDoc.dobavitiRazrivStraniti(doc);
 
             LitenzImagPage.addImage(doc);
             PostroiteliDoc.dobavitiRazrivStraniti(doc);
 
-            FazaNullStranita.zapolnenie_protokola_faza_noli(doc,osnovnieDanie);
+            FazaNullStranita.zapolnenie_protokola_faza_noli(doc, osnovnieDanie);
             PostroiteliDoc.dobavitiRazrivStraniti(doc);
 
             PostroiteliShem.zapolnenie_shem(doc);
 
-            Path output = PostroiteliDoc.sozdatiISohranitiFail(doc,outputFolder, fileName);
+            Path output = PostroiteliDoc.sozdatiISohranitiFail(doc, outputFolder, fileName);
 
             System.out.println(
                     "Word document created: " + output.toAbsolutePath());
