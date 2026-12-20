@@ -1,4 +1,4 @@
-package org.example.w_wordPress;
+package org.example.w_obrabotka_word_doc;
 
 
 import org.apache.poi.xwpf.usermodel.*;
@@ -7,7 +7,7 @@ import org.openxmlformats.schemas.wordprocessingml.x2006.main.*;
 
 import java.math.BigInteger;
 
-public class TableBuilderHeder {
+public class PostroiteliTableSOsnovnimiDanami {
 
     public static void createHeader(XWPFDocument doc, OsnovnieDanie technicalReport) {
 

@@ -1,4 +1,4 @@
-package org.example.w_wordPress;
+package org.example.w_obrabotka_word_doc;
 
 
 

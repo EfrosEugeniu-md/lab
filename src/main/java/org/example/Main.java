@@ -2,8 +2,8 @@ package org.example;
 
 import org.apache.poi.xwpf.usermodel.BreakType;
 import org.apache.poi.xwpf.usermodel.XWPFDocument;
-import org.example.w_wordPress.PostroiteliNijnegoKolontitula;
-import org.example.w_wordPress.Steps;
+import org.example.w_obrabotka_word_doc.PostroiteliNijnegoKolontitula;
+import org.example.w_obrabotka_word_doc.Steps;
 import org.example.x_obrabotca_danih.c_kontur_zazemlenia.KonturZazemleniaObrabotanii;
 import org.example.x_obrabotca_danih.c_kontur_zazemlenia.List_KonturZazemleniaObrabotanii;
 import org.example.x_obrabotca_danih.e_seti_electricescaea.ElectroSeti;
@@ -71,15 +71,15 @@ public class Main {
         String        fileName=addTimestamp(osnovnieDanie.getReportNumber(), excelFile);
         try (XWPFDocument doc = new XWPFDocument()) {
 
-            Steps steps = new Steps(doc);
 
-            steps.nastroikaWordDokumenta();
 
-            steps.zapolnenie_titulinoi_strsniti(osnovnieDanie);
+            Steps.nastroikaWordDokumenta(doc);
+
+            Steps.zapolnenie_titulinoi_strsniti(doc,osnovnieDanie);
 
             doc.createParagraph().createRun().addBreak(BreakType.PAGE);
 
-            steps.zapolnenie_protokola_faza_noli(osnovnieDanie);
+            Steps.zapolnenie_protokola_faza_noli(doc,osnovnieDanie);
 
             doc.createParagraph().createRun().addBreak(BreakType.PAGE);
 
@@ -93,13 +93,13 @@ public class Main {
                     doc,
                     "Laboratorul electrotehnic ELCOM-LUX"
             );
-            steps.createFeeders(10);
-            steps.createFeeders(9);
-            steps.createFeeders(8);
-            steps.createFeeders(7);
-            steps.createFeeders(6);
+            Steps.createFeeders(doc,10);
+            Steps.createFeeders(doc,9);
+            Steps.createFeeders(doc,8);
+            Steps.createFeeders(doc,7);
+            Steps.createFeeders(doc,6);
 
-            Path output = steps.sozdatiISohranitiFail(outputFolder, fileName);
+            Path output = Steps.sozdatiISohranitiFail(doc,outputFolder, fileName);
 
             System.out.println(
                     "Word document created: " + output.toAbsolutePath());

@@ -1,5 +1,5 @@
 
-package org.example.w_wordPress;
+package org.example.w_obrabotka_word_doc;
 
 import org.apache.batik.transcoder.TranscoderInput;
 import org.apache.batik.transcoder.TranscoderOutput;
