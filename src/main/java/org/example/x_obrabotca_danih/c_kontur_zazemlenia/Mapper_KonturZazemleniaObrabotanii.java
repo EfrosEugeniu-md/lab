@@ -1,5 +1,6 @@
 package org.example.x_obrabotca_danih.c_kontur_zazemlenia;
 
+import org.example.x_obrabotca_danih.c_kontur_zazemlenia.e_Кcorectie.GroundCorrectionCoefficient;
 import org.example.y_objects_creater_list_objects.b_pribori_izmeritelinii.FormCode;
 import org.example.y_objects_creater_list_objects.c_kontur_zazemlenia.KonturZazemlenia;
 
@@ -24,7 +25,7 @@ public class Mapper_KonturZazemleniaObrabotanii {
                 "Paratrăsnet ZORG Biogaz",//destinatiaPrizeiNameObjectFinal
                 "50",//electrodPotential
                 "70",//electrodDeCurent
-                "3.8",//Кcorectie
+                GroundCorrectionCoefficient.find(konturZazemlenia,prediduscii),//Кcorectie
                 "3.7",//izmerenoeSoprotivlenie
                 "13.7",//ajustataSoprotivlenie
                 "30",//normativSoprotivlenie

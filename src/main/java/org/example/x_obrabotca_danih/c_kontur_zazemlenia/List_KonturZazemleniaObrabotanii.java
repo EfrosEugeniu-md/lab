@@ -39,9 +39,9 @@ public class List_KonturZazemleniaObrabotanii {
                 "la tensiuni mai mare de 1000 V",
                 "0",
                 "0",
-                "Plasă ori contur",
-                "S= 400",
-                "t=0.5"
+                "Plasă ori contur al instalației de legare la pământ",
+                "S= 400m2",
+                "t=0,5m"
         );
 
         return Mapper_KonturZazemleniaObrabotanii.map(initial, null);
