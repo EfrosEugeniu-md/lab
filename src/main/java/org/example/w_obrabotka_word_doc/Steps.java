@@ -61,12 +61,12 @@ public class Steps {
                 false, false, false, 12);
 
         XWPFParagraph xwpfParagraph = sozdanie_stroki_v_document(doc,ParagraphAlignment.CENTER);
-        sozdati_ciasti_stroki_v_stroke(doc,xwpfParagraph, "Autorizația cu privire la laboratorul electrotehnic nr.    ", false, false, false, 12);
-        sozdati_ciasti_stroki_v_stroke(doc,xwpfParagraph, technicalReport.getLaboratoryNumber(), true, false, true, 12);
+        sozdati_ciasti_stroki_v_stroke(xwpfParagraph, "Autorizația cu privire la laboratorul electrotehnic nr.    ", false, false, false, 12);
+        sozdati_ciasti_stroki_v_stroke(xwpfParagraph, technicalReport.getLaboratoryNumber(), true, false, true, 12);
 
         xwpfParagraph = sozdanie_stroki_v_document(doc,ParagraphAlignment.CENTER);
-        sozdati_ciasti_stroki_v_stroke(doc,xwpfParagraph, "valabilă până la    ", false, false, false, 12);
-        sozdati_ciasti_stroki_v_stroke(doc,xwpfParagraph, technicalReport.getLaboratory_Valid_Do(), true, false, true, 12);
+        sozdati_ciasti_stroki_v_stroke(xwpfParagraph, "valabilă până la    ", false, false, false, 12);
+        sozdati_ciasti_stroki_v_stroke(xwpfParagraph, technicalReport.getLaboratory_Valid_Do(), true, false, true, 12);
 
         /*                 ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++                                                                           */
 
@@ -76,25 +76,25 @@ public class Steps {
         sozdanie_stroki_s_tekstom(doc,null, ParagraphAlignment.CENTER, false, false, false, 5);
 
         xwpfParagraph = sozdanie_stroki_v_document(doc,ParagraphAlignment.END);
-        sozdati_ciasti_stroki_v_stroke(doc,xwpfParagraph, "Director    ", true, false, false, 12);
-        sozdati_ciasti_stroki_v_stroke(doc,xwpfParagraph, technicalReport.getLaboratoryDirector(), false, false, true, 12);
+        sozdati_ciasti_stroki_v_stroke(xwpfParagraph, "Director    ", true, false, false, 12);
+        sozdati_ciasti_stroki_v_stroke(xwpfParagraph, technicalReport.getLaboratoryDirector(), false, false, true, 12);
 
         sozdanie_stroki_s_tekstom(doc,null, ParagraphAlignment.CENTER, false, false, false, 12);
 
         xwpfParagraph = sozdanie_stroki_v_document(doc,ParagraphAlignment.END);
-        sozdati_ciasti_stroki_v_stroke(doc,xwpfParagraph, " ______________________/ ", false, false, false, 12);
-        sozdati_ciasti_stroki_v_stroke(doc,xwpfParagraph, LocalDate.parse(technicalReport.getReportApprovalDate().toString())
+        sozdati_ciasti_stroki_v_stroke(xwpfParagraph, " ______________________/ ", false, false, false, 12);
+        sozdati_ciasti_stroki_v_stroke(xwpfParagraph, LocalDate.parse(technicalReport.getReportApprovalDate().toString())
                 .format(DateTimeFormatter.ofPattern("dd.MM.yyyy")), false, false, true, 12);
 
         /*                 ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++                                                                           */
         sozdanie_stroki_s_tekstom(doc,"               ", ParagraphAlignment.CENTER, false, false, false, 36);
 
         xwpfParagraph = sozdanie_stroki_v_document(doc,ParagraphAlignment.CENTER);
-        sozdati_ciasti_stroki_v_stroke(doc,xwpfParagraph, " RAPORT TEHNIC ", true, false, false, 22);
-        sozdati_ciasti_stroki_v_stroke(doc,xwpfParagraph, " nr.  ", true, false, false, 16);
-        sozdati_ciasti_stroki_v_stroke(doc,xwpfParagraph, technicalReport.getReportNumber(), true, false, true, 16);
-        sozdati_ciasti_stroki_v_stroke(doc,xwpfParagraph, " din  ", true, false, false, 16);
-        sozdati_ciasti_stroki_v_stroke(doc,xwpfParagraph, LocalDate.parse(technicalReport.getReportApprovalDate().toString())
+        sozdati_ciasti_stroki_v_stroke(xwpfParagraph, " RAPORT TEHNIC ", true, false, false, 22);
+        sozdati_ciasti_stroki_v_stroke(xwpfParagraph, " nr.  ", true, false, false, 16);
+        sozdati_ciasti_stroki_v_stroke(xwpfParagraph, technicalReport.getReportNumber(), true, false, true, 16);
+        sozdati_ciasti_stroki_v_stroke(xwpfParagraph, " din  ", true, false, false, 16);
+        sozdati_ciasti_stroki_v_stroke(xwpfParagraph, LocalDate.parse(technicalReport.getReportApprovalDate().toString())
                         .format(DateTimeFormatter.ofPattern("d MMMM yyyy", new Locale("ro", "RO"))),
                 true, false, true, 16);
 
@@ -363,8 +363,8 @@ public class Steps {
                 true, false, false, 16);
 
         XWPFParagraph xwpfParagraph = sozdanie_stroki_v_document(doc,ParagraphAlignment.CENTER);
-        sozdati_ciasti_stroki_v_stroke(doc,xwpfParagraph, "Autorizația cu privire la laboratorul electrotehnic nr.    ", false, false, false, 12);
-        sozdati_ciasti_stroki_v_stroke(doc,xwpfParagraph, technicalReport.getLaboratoryNumber(), true, false, true, 12);
+        sozdati_ciasti_stroki_v_stroke(xwpfParagraph, "Autorizația cu privire la laboratorul electrotehnic nr.    ", false, false, false, 12);
+        sozdati_ciasti_stroki_v_stroke(xwpfParagraph, technicalReport.getLaboratoryNumber(), true, false, true, 12);
 
         createMeasurementTable(doc, 30) ;
 
@@ -503,7 +503,7 @@ public class Steps {
         return paragraph;
     }
 
-    private static XWPFRun sozdati_ciasti_stroki_v_stroke(XWPFDocument doc,XWPFParagraph stroka, String text_podstroki, boolean bold_jirnii, boolean italic_naklonii, boolean underline_podcerkivanie, int fontSize_razmer) {
+    private static XWPFRun sozdati_ciasti_stroki_v_stroke(XWPFParagraph stroka, String text_podstroki, boolean bold_jirnii, boolean italic_naklonii, boolean underline_podcerkivanie, int fontSize_razmer) {
         XWPFRun pod_stroka = stroka.createRun();
 
         pod_stroka.setFontFamily("Times New Roman");

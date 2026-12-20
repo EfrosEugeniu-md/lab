@@ -64,17 +64,12 @@ public class Main {
         List<ModelZ5> z5 = BuilderZ5.build(nacealo);
         PV01 pv01 = BuilderPV01.build(nacealo);
 
-        //xxxxxxxxxxxxxxx
-
-
+        //w_obrabotka_word_doc
         String outputFolder="C:/ELCOM-LUX/Protocols";
         String        fileName=addTimestamp(osnovnieDanie.getReportNumber(), excelFile);
+
         try (XWPFDocument doc = new XWPFDocument()) {
-
-
-
             Steps.nastroikaWordDokumenta(doc);
-
             Steps.zapolnenie_titulinoi_strsniti(doc,osnovnieDanie);
 
             doc.createParagraph().createRun().addBreak(BreakType.PAGE);
@@ -83,16 +78,9 @@ public class Main {
 
             doc.createParagraph().createRun().addBreak(BreakType.PAGE);
 
-            CTSectPr sectPr = doc.getDocument()
-                    .getBody()
-                    .getSectPr();
 
-            sectPr.addNewPgNumType()
-                    .setStart(BigInteger.ONE);
-            PostroiteliNijnegoKolontitula.addFooter(
-                    doc,
-                    "Laboratorul electrotehnic ELCOM-LUX"
-            );
+
+
             Steps.createFeeders(doc,10);
             Steps.createFeeders(doc,9);
             Steps.createFeeders(doc,8);
