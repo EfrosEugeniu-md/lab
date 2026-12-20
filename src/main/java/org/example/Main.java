@@ -73,7 +73,10 @@ public class Main {
         try (XWPFDocument doc = new XWPFDocument()) {
             PostroiteliDoc.nastroikaWordDokumenta(doc);
 
-            TitulinaeaStranita.zapolnenie_titulinoi_strsniti(doc,osnovnieDanie);
+            TitulinaeaStranita.zapolnenie_titulinoi_strsniti_nr_1(doc,osnovnieDanie);
+            PostroiteliDoc.dobavitiRazrivStraniti(doc);
+
+            TitulinaeaStranita.zapolnenie_titulinoi_strsniti_nr_2(doc,osnovnieDanie);
             PostroiteliDoc.dobavitiRazrivStraniti(doc);
 
             LitenzImagPage.addImage(doc);
@@ -92,5 +95,4 @@ public class Main {
             e.printStackTrace();
         }
     }
-
 }

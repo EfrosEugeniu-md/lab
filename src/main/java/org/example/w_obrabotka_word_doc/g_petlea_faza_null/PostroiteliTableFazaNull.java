@@ -6,6 +6,8 @@ import org.openxmlformats.schemas.wordprocessingml.x2006.main.*;
 
 import java.math.BigInteger;
 
+import static org.example.w_obrabotka_word_doc.z_sostavnie_elementy.TablElrments.*;
+
 public class PostroiteliTableFazaNull {
 
     public static XWPFTable createMeasurementTable(
@@ -97,43 +99,9 @@ public class PostroiteliTableFazaNull {
         return table;
     }
 
-    private static void setText(
-            XWPFTable table, int row, int col, String text) {
 
-        XWPFTableCell cell = table.getRow(row).getCell(col);
-        cell.removeParagraph(0);
 
-        XWPFParagraph paragraph = cell.addParagraph();
-        paragraph.setAlignment(ParagraphAlignment.CENTER);
 
-        XWPFRun run = paragraph.createRun();
-        run.setFontFamily("Times New Roman");
-        run.setFontSize(9);
-        run.setText(text);
-    }
-
-    private static void mergeHorizontal(
-            XWPFTable table, int rowIndex,
-            int fromCol, int toCol) {
-
-        XWPFTableRow row = table.getRow(rowIndex);
-
-        XWPFTableCell firstCell = row.getCell(fromCol);
-
-        CTTcPr tcPr = firstCell.getCTTc().isSetTcPr()
-                ? firstCell.getCTTc().getTcPr()
-                : firstCell.getCTTc().addNewTcPr();
-
-        CTDecimalNumber gridSpan = tcPr.isSetGridSpan()
-                ? tcPr.getGridSpan()
-                : tcPr.addNewGridSpan();
-
-        gridSpan.setVal(BigInteger.valueOf(toCol - fromCol + 1));
-
-        for (int col = toCol; col > fromCol; col--) {
-            row.removeCell(col);
-        }
-    }
 
     private static void mergeVertical(
             XWPFTable table, int col,
@@ -155,24 +123,7 @@ public class PostroiteliTableFazaNull {
         }
     }
 
-    private static void formatCell(
-            XWPFTableCell cell, boolean header) {
 
-        cell.setVerticalAlignment(
-                XWPFTableCell.XWPFVertAlign.CENTER);
-
-        for (XWPFParagraph paragraph : cell.getParagraphs()) {
-            paragraph.setAlignment(ParagraphAlignment.CENTER);
-            paragraph.setSpacingBefore(0);
-            paragraph.setSpacingAfter(0);
-
-            for (XWPFRun run : paragraph.getRuns()) {
-                run.setFontFamily("Times New Roman");
-                run.setFontSize(9);
-                run.setBold(header);
-            }
-        }
-    }
 
 
     private static void setColumnWidths(XWPFTable table) {
@@ -210,19 +161,7 @@ public class PostroiteliTableFazaNull {
         }
     }
 
-    private static void setVerticalText(
-            XWPFTableCell cell) {
 
-        CTTcPr tcPr = cell.getCTTc().isSetTcPr()
-                ? cell.getCTTc().getTcPr()
-                : cell.getCTTc().addNewTcPr();
-
-        tcPr.addNewTextDirection()
-                .setVal(STTextDirection.BT_LR);
-
-        cell.setVerticalAlignment(
-                XWPFTableCell.XWPFVertAlign.CENTER);
-    }
 
 }
 
