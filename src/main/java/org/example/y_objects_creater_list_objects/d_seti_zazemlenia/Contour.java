@@ -1,19 +1,22 @@
-package org.example.y_objects_creater_list_objects.circ;
+package org.example.y_objects_creater_list_objects.d_seti_zazemlenia;
 
 import java.util.ArrayList;
 import java.util.List;
 
-public class Room {
+public class Contour {
 
     private String name;
 
-    private Contour contour;
+    private List<Room> rooms = new ArrayList<>();
 
     private List<MeasurementElement> elements = new ArrayList<>();
 
-    public Room(String name, Contour contour) {
+    public Contour(String name) {
         this.name = name;
-        this.contour = contour;
+    }
+
+    public void addRoom(Room room) {
+        rooms.add(room);
     }
 
     public void addElement(MeasurementElement element) {
@@ -24,8 +27,8 @@ public class Room {
         return name;
     }
 
-    public Contour getContour() {
-        return contour;
+    public List<Room> getRooms() {
+        return rooms;
     }
 
     public List<MeasurementElement> getElements() {

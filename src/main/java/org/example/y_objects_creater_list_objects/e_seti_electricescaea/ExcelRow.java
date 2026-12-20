@@ -1,4 +1,4 @@
-package org.example.y_objects_creater_list_objects.shem;
+package org.example.y_objects_creater_list_objects.e_seti_electricescaea;
 
 public record ExcelRow(
         String parent,

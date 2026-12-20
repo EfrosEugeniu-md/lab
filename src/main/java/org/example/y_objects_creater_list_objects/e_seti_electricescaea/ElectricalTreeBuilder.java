@@ -1,21 +1,21 @@
-package org.example.y_objects_creater_list_objects.shem;
+package org.example.y_objects_creater_list_objects.e_seti_electricescaea;
 
 import java.util.*;
 
-public class ElectricalTreeBuilder implements ElectricalTreeBuilderString {
+public class ElectricalTreeBuilder implements NomerStolbsaVSParametrElementa {
 
-    public static ElectricalNode build(List<List<String>> rows) {
+    public static ElementElectroSeti build(List<List<String>> rows) {
 
         // 1. Создаём ROOT
-        ElectricalNode root = new ElectricalNode();
-        root.setType(NodeType.ROOT);
+        ElementElectroSeti root = new ElementElectroSeti();
+        root.setType(TYPE_ELEMENTOV_ELECTRO_SETI.GLAVNII_SCIT);
         root.setName("ROOT");
 
         // 2. Хранилища
-        Map<String, ElectricalNode> nodes = new HashMap<>();
+        Map<String, ElementElectroSeti> nodes = new HashMap<>();
 
         // Связь строки Excel с созданным элементом
-        Map<List<String>, ElectricalNode> rowNodes = new IdentityHashMap<>();
+        Map<List<String>, ElementElectroSeti> rowNodes = new IdentityHashMap<>();
 
         nodes.put("ROOT", root);
 
@@ -24,9 +24,9 @@ public class ElectricalTreeBuilder implements ElectricalTreeBuilderString {
         extracted(rows, parentNames, nodes, rowNodes);
 
         // 5. Второй проход: устанавливаем связи
-        ElectricalNode currentParent = root;
-        ElectricalNode previousElement = null;
-        ElectricalNode previousPaneli = null;
+        ElementElectroSeti currentParent = root;
+        ElementElectroSeti previousElement = null;
+        ElementElectroSeti previousPaneli = null;
 
         for (List<String> row : rows) {
 
@@ -38,34 +38,34 @@ public class ElectricalTreeBuilder implements ElectricalTreeBuilderString {
             if (isDetail(row, name, previousElement)) continue;
 
             // Получаем ранее созданный элемент
-            ElectricalNode node = rowNodes.get(row);
+            ElementElectroSeti node = rowNodes.get(row);
 
             // Определяем родителя
-            if (parentName==null && node.getType() == NodeType.PANEL ) {
+            if (parentName==null && node.getType() == TYPE_ELEMENTOV_ELECTRO_SETI.SILOVOI_SCIT ) {
                 currentParent = root;
             } else {
 
                 currentParent = nodes.get(parentName);
 
-                if (currentParent == null && node.getType() == NodeType.PANEL) {
+                if (currentParent == null && node.getType() == TYPE_ELEMENTOV_ELECTRO_SETI.SILOVOI_SCIT) {
                     currentParent=root;
                 }
 
-                if (currentParent == null && node.getType() == NodeType.ELEMENT) {
+                if (currentParent == null && node.getType() == TYPE_ELEMENTOV_ELECTRO_SETI.OTHODEASCAEA_LINIA) {
                     currentParent=previousPaneli;
                 }
             }
 
             // Присоединяем к родителю
             currentParent.addChild(node);
-            node.setParentName(currentParent.getName());
+            node.setPredidusciiElementSeti(currentParent.getName());
 
-            if (node.getType() == NodeType.PANEL){
+            if (node.getType() == TYPE_ELEMENTOV_ELECTRO_SETI.SILOVOI_SCIT){
                 previousElement = node;
                 previousPaneli = node;
             }
 
-            if (node.getType() == NodeType.ELEMENT){
+            if (node.getType() == TYPE_ELEMENTOV_ELECTRO_SETI.OTHODEASCAEA_LINIA){
                 previousElement = node;
             }
 
@@ -81,7 +81,7 @@ public class ElectricalTreeBuilder implements ElectricalTreeBuilderString {
         return false;
     }
 
-    private static boolean isDetail(List<String> row, String name, ElectricalNode previousElement) {
+    private static boolean isDetail(List<String> row, String name, ElementElectroSeti previousElement) {
         // Вложенные элементы (DETAIL)
         if (name.startsWith("-")) {
 
@@ -91,8 +91,8 @@ public class ElectricalTreeBuilder implements ElectricalTreeBuilderString {
                 );
             }
 
-            ElectricalNode detail = createNode(row);
-            detail.setType(NodeType.DETAIL);
+            ElementElectroSeti detail = createNode(row);
+            detail.setType(TYPE_ELEMENTOV_ELECTRO_SETI.GRUPOVOI_ELEMENT);
 
             previousElement.addChild(detail);
 
@@ -101,7 +101,7 @@ public class ElectricalTreeBuilder implements ElectricalTreeBuilderString {
         return false;
     }
 
-    private static void extracted(List<List<String>> rows, Set<String> parentNames, Map<String, ElectricalNode> nodes, Map<List<String>, ElectricalNode> rowNodes) {
+    private static void extracted(List<List<String>> rows, Set<String> parentNames, Map<String, ElementElectroSeti> nodes, Map<List<String>, ElementElectroSeti> rowNodes) {
         // 4. Первый проход: создаём ВСЕ обычные элементы
         for (List<String> row : rows) {
 
@@ -111,12 +111,12 @@ public class ElectricalTreeBuilder implements ElectricalTreeBuilderString {
                 continue;
             }
 
-            ElectricalNode node = createNode(row);
+            ElementElectroSeti node = createNode(row);
 
             if (parentNames.contains(name)) {
-                node.setType(NodeType.PANEL);
+                node.setType(TYPE_ELEMENTOV_ELECTRO_SETI.SILOVOI_SCIT);
             } else {
-                node.setType(NodeType.ELEMENT);
+                node.setType(TYPE_ELEMENTOV_ELECTRO_SETI.OTHODEASCAEA_LINIA);
             }
 
             nodes.put(name, node);
@@ -143,24 +143,24 @@ public class ElectricalTreeBuilder implements ElectricalTreeBuilderString {
 
 
     // Создание ElectricalNode из строки Excel
-    private static ElectricalNode createNode(List<String> row) {
+    private static ElementElectroSeti createNode(List<String> row) {
 
-        ElectricalNode node = new ElectricalNode();
+        ElementElectroSeti node = new ElementElectroSeti();
 
         node.setName(get(row, NAME));
         node.setAliasOrNumberOfPoints(get(row, ALIAS));
 
         node.setKabeliMarka(get(row, CABLE_TYPE));
-        node.setKabeliKolJilV(getInteger(row, QUANTITY));
-        node.setKabeliSecenie(getDouble(row, SECTION));
-        node.setKabeliSoprotivlenie(getInteger(row, RESIST));
-        node.setKabeliDlina(getInteger(row, LENGTH));
+        node.setKabeliKolJilV(getInteger(row, CABLE_QUANTITY_JIL));
+        node.setKabeliSecenie(getDouble(row, CABLE_SECTION));
+        node.setKabeliSoprotivlenie(getInteger(row, CABLE_RESIST));
+        node.setKabeliDlina(getInteger(row, CABLE_LENGTH));
 
-        node.setAvtomatMarka(get(row, PROTECTION));
-        node.setAvtomatTipulDeclansatorului(get(row, CALCULATION));
-        node.setAvtomatNominaliniiTok(getDouble(row, CURRENT));
-        node.setAvtomatTokSrabativaniaOrABCD(get(row, OPERATION_CURRENT));
-        node.setAvtomatSoprativleniaFazaNolOrIkz(getDouble(row, IMPEDANCE));
+        node.setAvtomatMarka(get(row, PROTECTION_MARCA));
+        node.setAvtomatTipulDeclansatorului(get(row, PROTECTION_TIP_SRABATIVANIA));
+        node.setAvtomatNominaliniiTok(getDouble(row, PROTECTION_TOK_NOMINALINII));
+        node.setAvtomatTokSrabativaniaOrABCD(get(row, PROTECTION_TOK_SRABATIVANIA));
+        node.setAvtomatSoprativleniaFazaNolOrIkz(getDouble(row, PROTECTION_R_FAZA_NULL));
 
 
         return node;

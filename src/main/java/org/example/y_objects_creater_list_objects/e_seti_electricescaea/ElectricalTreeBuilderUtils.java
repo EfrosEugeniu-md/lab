@@ -1,0 +1,96 @@
+package org.example.y_objects_creater_list_objects.e_seti_electricescaea;
+
+import java.util.*;
+
+public class ElectricalTreeBuilderUtils implements NomerStolbsaVSParametrElementa {
+
+    public static ElementElectroSeti findPanel(ElementElectroSeti root, String panelName) {
+
+        if (root == null) {
+            return null;
+        }
+
+        if (root.getType() == TYPE_ELEMENTOV_ELECTRO_SETI.SILOVOI_SCIT
+                && root.getName() != null
+                && root.getName().equalsIgnoreCase(panelName)) {
+
+            return root;
+        }
+
+        for (ElementElectroSeti child : root.getChildren()) {
+
+            ElementElectroSeti result = findPanel(child, panelName);
+
+            if (result != null) {
+                return result;
+            }
+        }
+
+        return null;
+    }
+
+    public static List<ElementElectroSeti> getPanels(ElementElectroSeti root) {
+
+        List<ElementElectroSeti> panels = new ArrayList<>();
+
+        if (root == null) {
+            return panels;
+        }
+
+        for (ElementElectroSeti child : root.getChildren()) {
+
+            if (child.getType() == TYPE_ELEMENTOV_ELECTRO_SETI.SILOVOI_SCIT) {
+                panels.add(child);
+            }
+
+            panels.addAll(getPanels(child));
+        }
+
+        return panels;
+    }
+
+    public static List<ElementElectroSeti> getElementsWithDetailsByPanel(ElementElectroSeti root, String panelName) {
+
+        List<ElementElectroSeti> result = new ArrayList<>();
+
+        ElementElectroSeti panel = findPanel(root, panelName);
+
+        if (panel == null) {
+            return result;
+        }
+
+        collectElementsWithDetails(panel, result);
+
+        return result;
+    }
+
+    private static void collectElementsWithDetails(ElementElectroSeti node, List<ElementElectroSeti> result) {
+
+        for (ElementElectroSeti child : node.getChildren()) {
+
+            if (child.getType() == TYPE_ELEMENTOV_ELECTRO_SETI.OTHODEASCAEA_LINIA
+                    && hasDetails(child)) {
+
+                result.add(child);
+            }
+
+            collectElementsWithDetails(child, result);
+        }
+    }
+
+    private static boolean hasDetails(ElementElectroSeti node) {
+
+        for (ElementElectroSeti child : node.getChildren()) {
+
+            if (child.getType() == TYPE_ELEMENTOV_ELECTRO_SETI.GRUPOVOI_ELEMENT) {
+                return true;
+            }
+
+            if (hasDetails(child)) {
+                return true;
+            }
+        }
+
+        return false;
+    }
+}

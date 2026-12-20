@@ -1,13 +1,13 @@
-package org.example.y_objects_creater_list_objects.shem;
+package org.example.y_objects_creater_list_objects.e_seti_electricescaea;
 
 import java.util.ArrayList;
 import java.util.List;
 
-public class ElectricalNode {
+public class ElementElectroSeti {
 
-    private NodeType type;
+    private TYPE_ELEMENTOV_ELECTRO_SETI type;
 
-    private String parentName;
+    private String predidusciiElementSeti;
     private String name;
     private String aliasOrNumberOfPoints;
 
@@ -24,19 +24,19 @@ public class ElectricalNode {
     private Double avtomatSoprativleniaFazaNolOrIkz;
 
 
-    private List<ElectricalNode> children = new ArrayList<>();
+    private List<ElementElectroSeti> children = new ArrayList<>();
 
-    public void addChild(ElectricalNode child) {
+    public void addChild(ElementElectroSeti child) {
         children.add(child);
     }
 
     // Getters and setters
-    public String getParentName() {
-        return parentName;
+    public String getPredidusciiElementSeti() {
+        return predidusciiElementSeti;
     }
 
-    public void setParentName(String parentName) {
-        this.parentName = parentName;
+    public void setPredidusciiElementSeti(String predidusciiElementSeti) {
+        this.predidusciiElementSeti = predidusciiElementSeti;
     }
 
     public String getName() {
@@ -135,19 +135,19 @@ public class ElectricalNode {
         this.kabeliDlina = kabeliDlina;
     }
 
-    public List<ElectricalNode> getChildren() {
+    public List<ElementElectroSeti> getChildren() {
         return children;
     }
 
-    public void setChildren(List<ElectricalNode> children) {
+    public void setChildren(List<ElementElectroSeti> children) {
         this.children = children;
     }
 
-    public NodeType getType() {
+    public TYPE_ELEMENTOV_ELECTRO_SETI getType() {
         return type;
     }
 
-    public void setType(NodeType type) {
+    public void setType(TYPE_ELEMENTOV_ELECTRO_SETI type) {
         this.type = type;
     }
 }

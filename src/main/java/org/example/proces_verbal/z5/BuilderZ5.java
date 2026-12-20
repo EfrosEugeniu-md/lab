@@ -1,39 +1,39 @@
 package org.example.proces_verbal.z5;
 
-import org.example.y_objects_creater_list_objects.shem.ElectricalNode;
+import org.example.y_objects_creater_list_objects.e_seti_electricescaea.ElementElectroSeti;
 
 import java.util.ArrayList;
 import java.util.List;
 
-import static org.example.y_objects_creater_list_objects.shem.ElectricalTreeBuilderUtils.getElementsWithDetailsByPanel;
-import static org.example.y_objects_creater_list_objects.shem.ElectricalTreeBuilderUtils.getPanels;
+import static org.example.y_objects_creater_list_objects.e_seti_electricescaea.ElectricalTreeBuilderUtils.getElementsWithDetailsByPanel;
+import static org.example.y_objects_creater_list_objects.e_seti_electricescaea.ElectricalTreeBuilderUtils.getPanels;
 
 public class BuilderZ5 {
 
-    public static List<ModelZ5> build(ElectricalNode root) {
+    public static List<ModelZ5> build(ElementElectroSeti root) {
         List<ModelZ5> result = new ArrayList<>();
         int id = 1;
         String curentPaneli;
 
-        List<ElectricalNode> panelling = getPanels(root);
+        List<ElementElectroSeti> panelling = getPanels(root);
 
-        for (ElectricalNode paneli : panelling) {
+        for (ElementElectroSeti paneli : panelling) {
 
             curentPaneli =paneli.getName();
-            List<ElectricalNode> electricalNodes = getElementsWithDetailsByPanel(root, paneli.getName());
+            List<ElementElectroSeti> elementElectroSetis = getElementsWithDetailsByPanel(root, paneli.getName());
 
-            if (electricalNodes.isEmpty()) continue;
+            if (elementElectroSetis.isEmpty()) continue;
 
-            for (ElectricalNode node : electricalNodes) {
+            for (ElementElectroSeti node : elementElectroSetis) {
 
                 if (node.getChildren().isEmpty()) continue;
-                if (!node.getParentName().equals(curentPaneli)) continue;
+                if (!node.getPredidusciiElementSeti().equals(curentPaneli)) continue;
 
                 ModelZ5 avt = new ModelZ5();
-                avt.setEquipmentName(node.getParentName() + " : " + node.getName());
+                avt.setEquipmentName(node.getPredidusciiElementSeti() + " : " + node.getName());
                 result.add(avt);
 
-                for (ElectricalNode elm : node.getChildren()) {
+                for (ElementElectroSeti elm : node.getChildren()) {
                     ModelZ5 e = new ModelZ5();
                     e.setId(id++);
                     e.setEquipmentName(elm.getName());

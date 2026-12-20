@@ -8,15 +8,15 @@ import static org.example.x_obrabotca_danih.c_kontur_zazemlenia.e_Кcorectie.dat
 
 public enum GroundCorrectionCoefficient {
 
-//    HORIZONTAL_STRIP_5M_08( BANDA, L_5M, T_08M, 4.3, 3.6, 2.9),
-//    HORIZONTAL_STRIP_20M_08(BANDA, L_20M, T_08M, 3.6, 3.0, 2.5),
-//
-//    HORIZONTAL_STRIP_5M_05( BANDA, L_5M, T_05M, 8.0, 6.2, 4.4),
-//    HORIZONTAL_STRIP_20M_05(BANDA, L_20M, T_05M, 6.5, 5.2, 3.8),
-//
-//    GRID_400M2_08(PLASA, S_400M2, T_08M, 2.6, 2.3, 2.0),
-//    GRID_900M2_08(PLASA, S_900M2, T_08M, 2.2, 2.0, 1.8),
-//    GRID_3600M2_08(PLASA, S_3600M2, T_08M, 1.8, 1.7, 1.6),
+    HORIZONTAL_STRIP_5M_08( BANDA, L_5M, T_08M, 4.3, 3.6, 2.9),
+    HORIZONTAL_STRIP_20M_08(BANDA, L_20M, T_08M, 3.6, 3.0, 2.5),
+
+    HORIZONTAL_STRIP_5M_05( BANDA, L_5M, T_05M, 8.0, 6.2, 4.4),
+    HORIZONTAL_STRIP_20M_05(BANDA, L_20M, T_05M, 6.5, 5.2, 3.8),
+
+    GRID_400M2_08(PLASA, S_400M2, T_08M, 2.6, 2.3, 2.0),
+    GRID_900M2_08(PLASA, S_900M2, T_08M, 2.2, 2.0, 1.8),
+    GRID_3600M2_08(PLASA, S_3600M2, T_08M, 1.8, 1.7, 1.6),
 
     GRID_400M2_05(PLASA, S_400M2, T_05M, 4.6, 3.8, 3.2),
     GRID_900M2_05(PLASA, S_900M2, T_05M, 3.6, 3.0, 2.7),

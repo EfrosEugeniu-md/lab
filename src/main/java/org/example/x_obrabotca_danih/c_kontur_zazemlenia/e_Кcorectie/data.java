@@ -20,6 +20,6 @@ public class data {
     static String L_35M="l=3,5m";
     static String L_50M="l=5,0m";
     //****************************************************************
-    static String T_08M="t=0,7+0,8 m";
+    static String T_08M="t=0,7+0,8m";
     static String T_05M="t=0,5m";
 }

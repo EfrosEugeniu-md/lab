@@ -1,17 +1,17 @@
 package org.example.proces_verbal.pv01;
 
-import org.example.y_objects_creater_list_objects.shem.ElectricalNode;
+import org.example.y_objects_creater_list_objects.e_seti_electricescaea.ElementElectroSeti;
 
 import java.util.ArrayList;
 import java.util.List;
 
 import static org.example.proces_verbal.pv01.BuilderPV01Utils.generateRandomData;
 import static org.example.proces_verbal.pv01.BuilderPV01Utils.generateRandomRow;
-import static org.example.y_objects_creater_list_objects.shem.ElectricalTreeBuilderUtils.findPanel;
-import static org.example.y_objects_creater_list_objects.shem.ElectricalTreeBuilderUtils.getPanels;
+import static org.example.y_objects_creater_list_objects.e_seti_electricescaea.ElectricalTreeBuilderUtils.findPanel;
+import static org.example.y_objects_creater_list_objects.e_seti_electricescaea.ElectricalTreeBuilderUtils.getPanels;
 
 public class BuilderPV01 {
-    public static PV01 build(ElectricalNode root) {
+    public static PV01 build(ElementElectroSeti root) {
         PV01 result = new PV01();
         int idProvod = 1;
         int idKabeli = 1;
@@ -20,23 +20,23 @@ public class BuilderPV01 {
         result.pv01_1ListProvodka = new ArrayList<>();
         result.pv01_2ListKabeli = new ArrayList<>();
 
-        List<ElectricalNode> panelling = getPanels(root);
+        List<ElementElectroSeti> panelling = getPanels(root);
 
-        for (ElectricalNode paneli : panelling) {
+        for (ElementElectroSeti paneli : panelling) {
 
             curentPaneli =paneli.getName();
             curentPaneliAliass="";
 
-            ElectricalNode electricalNode = findPanel(root,curentPaneli);
+            ElementElectroSeti elementElectroSeti = findPanel(root,curentPaneli);
 
-            if (electricalNode == null || electricalNode.getChildren() == null || electricalNode.getChildren().isEmpty()) continue;
+            if (elementElectroSeti == null || elementElectroSeti.getChildren() == null || elementElectroSeti.getChildren().isEmpty()) continue;
 
-            for (ElectricalNode node : electricalNode.getChildren()) {
+            for (ElementElectroSeti node : elementElectroSeti.getChildren()) {
 
                 if(node != null && node.getKabeliSecenie()>16) {
 
-                    if(curentPaneli.equals(node.getParentName())){
-                        curentPaneli = node.getParentName();
+                    if(curentPaneli.equals(node.getPredidusciiElementSeti())){
+                        curentPaneli = node.getPredidusciiElementSeti();
                         curentPaneliAliass = node.getAliasOrNumberOfPoints();
                        PV01_2 pan = new PV01_2();
                         pan.setCircuitName(curentPaneli + "(" + curentPaneliAliass + ")");
