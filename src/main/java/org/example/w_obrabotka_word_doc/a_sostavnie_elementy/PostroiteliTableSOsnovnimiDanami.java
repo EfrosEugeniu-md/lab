@@ -1,4 +1,4 @@
-package org.example.w_obrabotka_word_doc;
+package org.example.w_obrabotka_word_doc.a_sostavnie_elementy;
 
 
 import org.apache.poi.xwpf.usermodel.*;

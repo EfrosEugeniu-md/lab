@@ -1,4 +1,4 @@
-package org.example.w_obrabotka_word_doc;
+package org.example.w_obrabotka_word_doc.g_petlea_faza_null;
 
 
 import org.apache.poi.xwpf.usermodel.*;

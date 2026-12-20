@@ -1,5 +1,5 @@
 
-package org.example.w_obrabotka_word_doc;
+package org.example.w_obrabotka_word_doc.h_postroenie_shem;
 
 import org.apache.batik.transcoder.TranscoderInput;
 import org.apache.batik.transcoder.TranscoderOutput;

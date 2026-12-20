@@ -2,8 +2,8 @@ package org.example;
 
 import org.apache.poi.xwpf.usermodel.BreakType;
 import org.apache.poi.xwpf.usermodel.XWPFDocument;
-import org.example.w_obrabotka_word_doc.PostroiteliNijnegoKolontitula;
-import org.example.w_obrabotka_word_doc.Steps;
+import org.example.w_obrabotka_word_doc.a_sostavnie_elementy.PostroiteliDoc;
+import org.example.w_obrabotka_word_doc.b_titulnaea_stranita.TitulinaeaStranita;
 import org.example.x_obrabotca_danih.c_kontur_zazemlenia.KonturZazemleniaObrabotanii;
 import org.example.x_obrabotca_danih.c_kontur_zazemlenia.List_KonturZazemleniaObrabotanii;
 import org.example.x_obrabotca_danih.e_seti_electricescaea.ElectroSeti;
@@ -22,9 +22,7 @@ import org.example.x_obrabotca_danih.pv01.BuilderPV01;
 import org.example.x_obrabotca_danih.pv01.PV01;
 import org.example.x_obrabotca_danih.z5.BuilderZ5;
 import org.example.x_obrabotca_danih.z5.ModelZ5;
-import org.openxmlformats.schemas.wordprocessingml.x2006.main.CTSectPr;
 
-import java.math.BigInteger;
 import java.nio.file.Path;
 import java.util.List;
 
@@ -69,25 +67,24 @@ public class Main {
         String        fileName=addTimestamp(osnovnieDanie.getReportNumber(), excelFile);
 
         try (XWPFDocument doc = new XWPFDocument()) {
-            Steps.nastroikaWordDokumenta(doc);
-            Steps.zapolnenie_titulinoi_strsniti(doc,osnovnieDanie);
+            PostroiteliDoc.nastroikaWordDokumenta(doc);
+            TitulinaeaStranita.zapolnenie_titulinoi_strsniti(doc,osnovnieDanie);
+            PostroiteliDoc.dobavitiRazrivStraniti(doc);
+
+            TitulinaeaStranita.zapolnenie_protokola_faza_noli(doc,osnovnieDanie);
 
             doc.createParagraph().createRun().addBreak(BreakType.PAGE);
 
-            Steps.zapolnenie_protokola_faza_noli(doc,osnovnieDanie);
-
-            doc.createParagraph().createRun().addBreak(BreakType.PAGE);
 
 
 
+            TitulinaeaStranita.createFeeders(doc,10);
+            TitulinaeaStranita.createFeeders(doc,9);
+            TitulinaeaStranita.createFeeders(doc,8);
+            TitulinaeaStranita.createFeeders(doc,7);
+            TitulinaeaStranita.createFeeders(doc,6);
 
-            Steps.createFeeders(doc,10);
-            Steps.createFeeders(doc,9);
-            Steps.createFeeders(doc,8);
-            Steps.createFeeders(doc,7);
-            Steps.createFeeders(doc,6);
-
-            Path output = Steps.sozdatiISohranitiFail(doc,outputFolder, fileName);
+            Path output = TitulinaeaStranita.sozdatiISohranitiFail(doc,outputFolder, fileName);
 
             System.out.println(
                     "Word document created: " + output.toAbsolutePath());

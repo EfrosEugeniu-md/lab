@@ -1,7 +1,9 @@
-package org.example.w_obrabotka_word_doc;
+package org.example.w_obrabotka_word_doc.b_titulnaea_stranita;
 
 import org.apache.poi.openxml4j.exceptions.InvalidFormatException;
 import org.apache.poi.xwpf.usermodel.*;
+import org.example.w_obrabotka_word_doc.a_sostavnie_elementy.PostroiteliTableSOsnovnimiDanami;
+import org.example.w_obrabotka_word_doc.h_postroenie_shem.PostroiteliShem;
 import org.example.y_objects_creater_list_objects.a_osnovnie_danie.OsnovnieDanie;
 
 import java.io.IOException;
@@ -14,33 +16,10 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
 
-import static org.example.w_obrabotka_word_doc.PostroiteliTableFazaNull.createMeasurementTable;
+import static org.example.w_obrabotka_word_doc.a_sostavnie_elementy.PostroenieStrok.*;
+import static org.example.w_obrabotka_word_doc.g_petlea_faza_null.PostroiteliTableFazaNull.createMeasurementTable;
 
-public class Steps {
-
-
-
-
-
-    public static void nastroikaWordDokumenta(XWPFDocument doc)
-
- {
-        // Page settings
-        var settings = doc.getDocument().getBody().addNewSectPr();
-        var pageSize = settings.addNewPgSz();
-
-        pageSize.setW(11906);
-        pageSize.setH(16838);
-
-        var margins = settings.addNewPgMar();
-        margins.setTop(650);
-        margins.setBottom(650);
-        margins.setLeft(850);
-        margins.setRight(850);
-
-        // Default font
-        doc.createStyles();
-    }
+public class TitulinaeaStranita {
 
     public static void zapolnenie_titulinoi_strsniti(XWPFDocument doc,OsnovnieDanie technicalReport) {
 
@@ -392,7 +371,7 @@ public class Steps {
         );
         return ;
     }
-        public void ggggg(XWPFDocument doc) throws IOException, InvalidFormatException {
+    public void ggggg(XWPFDocument doc) throws IOException, InvalidFormatException {
             List<PostroiteliShem.Feeder> feeders =
                     List.of(
 
@@ -464,64 +443,7 @@ public class Steps {
         return output;
     }
 
-    private static void sozdanie_stroki_s_tekstom(XWPFDocument doc, String text, ParagraphAlignment paragraphAlignment, boolean bold, boolean italic, boolean underline, int fontSize) {
-        XWPFParagraph paragraph = doc.createParagraph();
 
-        paragraph.setAlignment(paragraphAlignment);
-        paragraph.setSpacingBefore(0);
-        paragraph.setSpacingAfter(0);
-        paragraph.setSpacingBetween(1.0);
-        paragraph.setSpacingLineRule(LineSpacingRule.AUTO);
-
-        XWPFRun run = paragraph.createRun();
-
-        run.setFontFamily("Times New Roman");
-        run.setFontSize(fontSize);
-        run.setBold(bold);
-        run.setItalic(italic);
-        run.setUnderline(underline
-                ? UnderlinePatterns.SINGLE
-                : UnderlinePatterns.NONE);
-        run.setText(text == null ? "" : text);
-    }
-
-    private static XWPFParagraph sozdanie_stroki_v_document(XWPFDocument doc, ParagraphAlignment paragraphAlignment) {
-        return sozdanie_stroki_v_document(doc,
-                paragraphAlignment, 0, 0
-        );
-    }
-
-    private static XWPFParagraph sozdanie_stroki_v_document(XWPFDocument doc, ParagraphAlignment paragraphAlignment, int probel_vperedi, int probel_szadi) {
-        XWPFParagraph paragraph = doc.createParagraph();
-
-        paragraph.setAlignment(paragraphAlignment);
-        paragraph.setSpacingBefore(probel_vperedi);
-        paragraph.setSpacingAfter(probel_szadi);
-        paragraph.setSpacingBetween(1.0);
-        paragraph.setSpacingLineRule(LineSpacingRule.AUTO);
-
-        return paragraph;
-    }
-
-    private static XWPFRun sozdati_ciasti_stroki_v_stroke(XWPFParagraph stroka, String text_podstroki, boolean bold_jirnii, boolean italic_naklonii, boolean underline_podcerkivanie, int fontSize_razmer) {
-        XWPFRun pod_stroka = stroka.createRun();
-
-        pod_stroka.setFontFamily("Times New Roman");
-        pod_stroka.setFontSize(fontSize_razmer);
-        pod_stroka.setBold(bold_jirnii);
-        pod_stroka.setItalic(italic_naklonii);
-        pod_stroka.setUnderline(underline_podcerkivanie
-                ? UnderlinePatterns.SINGLE
-                : UnderlinePatterns.NONE);
-        pod_stroka.setText(text_podstroki == null ? "" : text_podstroki);
-        return pod_stroka;
-    }
-
-    private void sozdati_razriv_stranit(XWPFDocument doc) {
-        doc.createParagraph()
-                .createRun()
-                .addBreak(BreakType.PAGE);
-    }
 }
 
 
