@@ -5,6 +5,45 @@ import org.example.y_objects_creater_list_objects.e_seti_electricescaea.ElementE
 import java.util.*;
 
 public class ElectroSetiUtils implements ElementElectroSeti.NomerStolbsaVSParametrElementa {
+    public static List<Scit> getScits(ElementElectroSeti root) {
+
+        List<Scit> scits = new ArrayList<>();
+        List<ElementElectroSeti> panels = getPanels( root);
+
+        for(ElementElectroSeti paneli:panels){
+
+            Linia liniaVvod = getLinia(paneli);
+            List<Linia> liniiOthodiasie = new ArrayList<>();
+            for(ElementElectroSeti e:paneli.getChildren()){
+                Linia x = getLinia(e);
+                liniiOthodiasie.add(x);
+            }
+
+            Scit scit =new Scit(liniaVvod,liniiOthodiasie,paneli.getName());
+            scits.add(scit);
+        }
+
+
+        return scits;
+    }
+
+    private static Linia getLinia(ElementElectroSeti paneli) {
+       Kabeli kabeli= new Kabeli(
+               paneli.getKabeliMarka(),
+               paneli.getKabeliKolJilV(),
+               paneli.getKabeliSecenie(),
+               paneli.getKabeliDlina(),
+               paneli.getKabeliSoprotivlenie());
+
+       Avtomat avtomat = new Avtomat(
+               paneli.getAvtomatMarka(),
+               paneli.getAvtomatTipulDeclansatorului(),
+               paneli.getAvtomatNominaliniiTok(),
+               paneli.getAvtomatTokSrabativaniaOrABCD(),
+               paneli.getAvtomatSoprativleniaFazaNolOrIkz()
+       );
+        return new Linia(kabeli,avtomat,paneli.getName());
+    }
 
     public static ElementElectroSeti findPanel(ElementElectroSeti root, String panelName) {
 
