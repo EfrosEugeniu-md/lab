@@ -5,16 +5,52 @@ import org.example.y_objects_creater_list_objects.e_seti_electricescaea.ElementE
 import java.util.List;
 
 import static org.example.x_obrabotca_danih.e_seti_electricescaea.ElectroSetiUtils.getPanels;
+import static org.example.x_obrabotca_danih.e_seti_electricescaea.ElectroSetiUtils.getScits;
 
 public class ElectroSeti {
-    private List<ElementElectroSeti> economicAgentName;
-    private List<Scit> economicAgentAddress;
-    private String economicAgentPhone;
-    private String economicAgentAdministratorName;
-    private String economicAgentAdministratorPosition;
+    private List<ElementElectroSeti> elementElectroSetis;
+    private List<Scit> scitList;
+
 
     public ElectroSeti(ElementElectroSeti nacealo){
 
-        this.economicAgentName = getPanels(nacealo);
+        this.elementElectroSetis = getPanels(nacealo);
+        this.scitList = getScits(nacealo);
+    }
+
+    public static record Scit(
+             Linia vvod,
+             List<Linia> liniaList,
+             String name
+    ) {
+
+    }
+
+    public static record Linia(
+             Kabeli kabeli,
+             Avtomat avtomat,
+             String name
+    ) {
+
+    }
+
+    public static record Kabeli(
+             String kabeliMarka,
+             Integer kabeliKolJilV,
+             Double kabeliSecenie,
+             Integer kabeliDlina,
+             Integer kabeliSoprotivlenie
+    ) {
+
+    }
+
+    public static record Avtomat(
+             String avtomatMarka,
+             String avtomatTipulDeclansatorului,
+             Double avtomatNominaliniiTok,
+             String avtomatTokSrabativaniaOrABCD,
+             Double avtomatSoprativleniaFazaNolOrIkz
+    ) {
+
     }
 }

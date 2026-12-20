@@ -5,21 +5,21 @@ import org.example.y_objects_creater_list_objects.e_seti_electricescaea.ElementE
 import java.util.*;
 
 public class ElectroSetiUtils implements ElementElectroSeti.NomerStolbsaVSParametrElementa {
-    public static List<Scit> getScits(ElementElectroSeti root) {
+    public static List<ElectroSeti.Scit> getScits(ElementElectroSeti root) {
 
-        List<Scit> scits = new ArrayList<>();
+        List<ElectroSeti.Scit> scits = new ArrayList<>();
         List<ElementElectroSeti> panels = getPanels( root);
 
         for(ElementElectroSeti paneli:panels){
 
-            Linia liniaVvod = getLinia(paneli);
-            List<Linia> liniiOthodiasie = new ArrayList<>();
+            ElectroSeti.Linia liniaVvod = getLinia(paneli);
+            List<ElectroSeti.Linia> liniiOthodiasie = new ArrayList<>();
             for(ElementElectroSeti e:paneli.getChildren()){
-                Linia x = getLinia(e);
+                ElectroSeti.Linia x = getLinia(e);
                 liniiOthodiasie.add(x);
             }
 
-            Scit scit =new Scit(liniaVvod,liniiOthodiasie,paneli.getName());
+            ElectroSeti.Scit scit =new ElectroSeti.Scit(liniaVvod,liniiOthodiasie,paneli.getName());
             scits.add(scit);
         }
 
@@ -27,22 +27,22 @@ public class ElectroSetiUtils implements ElementElectroSeti.NomerStolbsaVSParame
         return scits;
     }
 
-    private static Linia getLinia(ElementElectroSeti paneli) {
-       Kabeli kabeli= new Kabeli(
+    private static ElectroSeti.Linia getLinia(ElementElectroSeti paneli) {
+       ElectroSeti.Kabeli kabeli= new ElectroSeti.Kabeli(
                paneli.getKabeliMarka(),
                paneli.getKabeliKolJilV(),
                paneli.getKabeliSecenie(),
                paneli.getKabeliDlina(),
                paneli.getKabeliSoprotivlenie());
 
-       Avtomat avtomat = new Avtomat(
+       ElectroSeti.Avtomat avtomat = new ElectroSeti.Avtomat(
                paneli.getAvtomatMarka(),
                paneli.getAvtomatTipulDeclansatorului(),
                paneli.getAvtomatNominaliniiTok(),
                paneli.getAvtomatTokSrabativaniaOrABCD(),
                paneli.getAvtomatSoprativleniaFazaNolOrIkz()
        );
-        return new Linia(kabeli,avtomat,paneli.getName());
+        return new ElectroSeti.Linia(kabeli,avtomat,paneli.getName());
     }
 
     public static ElementElectroSeti findPanel(ElementElectroSeti root, String panelName) {
