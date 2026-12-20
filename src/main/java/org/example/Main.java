@@ -4,15 +4,15 @@ import org.example.x_obrabotca_danih.c_kontur_zazemlenia.KonturZazemleniaObrabot
 import org.example.x_obrabotca_danih.c_kontur_zazemlenia.List_KonturZazemleniaObrabotanii;
 import org.example.z_excel_reader_list_list_strings.ExcelReader;
 import org.example.y_objects_creater_list_objects.a_osnovnie_danie.OsnovnieDanie;
-import org.example.y_objects_creater_list_objects.a_osnovnie_danie.OsnovnieDanieMapper;
+import org.example.y_objects_creater_list_objects.a_osnovnie_danie.OsnovnieDanieBuilder;
 import org.example.y_objects_creater_list_objects.d_seti_zazemlenia.Contour;
 import org.example.y_objects_creater_list_objects.d_seti_zazemlenia.MeasurementTreeBuilder;
 import org.example.y_objects_creater_list_objects.e_seti_electricescaea.ElementElectroSeti;
-import org.example.y_objects_creater_list_objects.e_seti_electricescaea.ElectricalTreeBuilder;
+import org.example.y_objects_creater_list_objects.e_seti_electricescaea.ElementElectroSetiBuilder;
 import org.example.y_objects_creater_list_objects.b_pribori_izmeritelinii.PriboriIzmeritelinie;
-import org.example.y_objects_creater_list_objects.b_pribori_izmeritelinii.PriboriIzmeritelinieMapper;
+import org.example.y_objects_creater_list_objects.b_pribori_izmeritelinii.PriboriIzmeritelinieBuilder;
 import org.example.y_objects_creater_list_objects.c_kontur_zazemlenia.KonturZazemlenia;
-import org.example.y_objects_creater_list_objects.c_kontur_zazemlenia.KonturZazemleniaMapper;
+import org.example.y_objects_creater_list_objects.c_kontur_zazemlenia.KonturZazemleniaBuilder;
 import org.example.proces_verbal.pv01.BuilderPV01;
 import org.example.proces_verbal.pv01.PV01;
 import org.example.proces_verbal.z5.BuilderZ5;
@@ -45,11 +45,11 @@ public class Main {
         List<List<String>> prib = ExcelReader.read(filePath, "PRIB");
 
         // y_objects_creater_list_objects
-        OsnovnieDanie osnovnieDanie = OsnovnieDanieMapper.map(baza);
-        List<PriboriIzmeritelinie> priboriIzmeritelinieList = PriboriIzmeritelinieMapper.map(prib);
-        List<KonturZazemlenia> konturZazemleniaList = KonturZazemleniaMapper.map(priz);
+        OsnovnieDanie osnovnieDanie = OsnovnieDanieBuilder.map(baza);
+        List<PriboriIzmeritelinie> priboriIzmeritelinieList = PriboriIzmeritelinieBuilder.map(prib);
+        List<KonturZazemlenia> konturZazemleniaList = KonturZazemleniaBuilder.map(priz);
         List<Contour> contours = MeasurementTreeBuilder.build(circ);
-        ElementElectroSeti root = ElectricalTreeBuilder.build(shem);
+        ElementElectroSeti root = ElementElectroSetiBuilder.build(shem);
 
         //x_obrabotca_danih
         List<KonturZazemleniaObrabotanii> mapped = List_KonturZazemleniaObrabotanii.map(konturZazemleniaList);

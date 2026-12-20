@@ -3,7 +3,7 @@ package org.example.y_objects_creater_list_objects.c_kontur_zazemlenia;
 import java.util.ArrayList;
 import java.util.List;
 
-public class KonturZazemleniaMapper {
+public class KonturZazemleniaBuilder {
 
     public static List<KonturZazemlenia> map(
             List<List<String>> rows) {

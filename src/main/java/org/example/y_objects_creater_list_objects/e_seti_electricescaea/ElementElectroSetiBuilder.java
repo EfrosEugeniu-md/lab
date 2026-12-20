@@ -2,13 +2,13 @@ package org.example.y_objects_creater_list_objects.e_seti_electricescaea;
 
 import java.util.*;
 
-public class ElectricalTreeBuilder implements NomerStolbsaVSParametrElementa {
+public class ElementElectroSetiBuilder implements ElementElectroSeti.NomerStolbsaVSParametrElementa {
 
     public static ElementElectroSeti build(List<List<String>> rows) {
 
         // 1. Создаём ROOT
         ElementElectroSeti root = new ElementElectroSeti();
-        root.setType(TYPE_ELEMENTOV_ELECTRO_SETI.GLAVNII_SCIT);
+        root.setType(ElementElectroSeti.TYPE_ELEMENTOV_ELECTRO_SETI.GLAVNII_SCIT);
         root.setName("ROOT");
 
         // 2. Хранилища
@@ -41,17 +41,17 @@ public class ElectricalTreeBuilder implements NomerStolbsaVSParametrElementa {
             ElementElectroSeti node = rowNodes.get(row);
 
             // Определяем родителя
-            if (parentName==null && node.getType() == TYPE_ELEMENTOV_ELECTRO_SETI.SILOVOI_SCIT ) {
+            if (parentName==null && node.getType() == ElementElectroSeti.TYPE_ELEMENTOV_ELECTRO_SETI.SILOVOI_SCIT ) {
                 currentParent = root;
             } else {
 
                 currentParent = nodes.get(parentName);
 
-                if (currentParent == null && node.getType() == TYPE_ELEMENTOV_ELECTRO_SETI.SILOVOI_SCIT) {
+                if (currentParent == null && node.getType() == ElementElectroSeti.TYPE_ELEMENTOV_ELECTRO_SETI.SILOVOI_SCIT) {
                     currentParent=root;
                 }
 
-                if (currentParent == null && node.getType() == TYPE_ELEMENTOV_ELECTRO_SETI.OTHODEASCAEA_LINIA) {
+                if (currentParent == null && node.getType() == ElementElectroSeti.TYPE_ELEMENTOV_ELECTRO_SETI.OTHODEASCAEA_LINIA) {
                     currentParent=previousPaneli;
                 }
             }
@@ -60,12 +60,12 @@ public class ElectricalTreeBuilder implements NomerStolbsaVSParametrElementa {
             currentParent.addChild(node);
             node.setPredidusciiElementSeti(currentParent.getName());
 
-            if (node.getType() == TYPE_ELEMENTOV_ELECTRO_SETI.SILOVOI_SCIT){
+            if (node.getType() == ElementElectroSeti.TYPE_ELEMENTOV_ELECTRO_SETI.SILOVOI_SCIT){
                 previousElement = node;
                 previousPaneli = node;
             }
 
-            if (node.getType() == TYPE_ELEMENTOV_ELECTRO_SETI.OTHODEASCAEA_LINIA){
+            if (node.getType() == ElementElectroSeti.TYPE_ELEMENTOV_ELECTRO_SETI.OTHODEASCAEA_LINIA){
                 previousElement = node;
             }
 
@@ -92,7 +92,7 @@ public class ElectricalTreeBuilder implements NomerStolbsaVSParametrElementa {
             }
 
             ElementElectroSeti detail = createNode(row);
-            detail.setType(TYPE_ELEMENTOV_ELECTRO_SETI.GRUPOVOI_ELEMENT);
+            detail.setType(ElementElectroSeti.TYPE_ELEMENTOV_ELECTRO_SETI.GRUPOVOI_ELEMENT);
 
             previousElement.addChild(detail);
 
@@ -114,9 +114,9 @@ public class ElectricalTreeBuilder implements NomerStolbsaVSParametrElementa {
             ElementElectroSeti node = createNode(row);
 
             if (parentNames.contains(name)) {
-                node.setType(TYPE_ELEMENTOV_ELECTRO_SETI.SILOVOI_SCIT);
+                node.setType(ElementElectroSeti.TYPE_ELEMENTOV_ELECTRO_SETI.SILOVOI_SCIT);
             } else {
-                node.setType(TYPE_ELEMENTOV_ELECTRO_SETI.OTHODEASCAEA_LINIA);
+                node.setType(ElementElectroSeti.TYPE_ELEMENTOV_ELECTRO_SETI.OTHODEASCAEA_LINIA);
             }
 
             nodes.put(name, node);

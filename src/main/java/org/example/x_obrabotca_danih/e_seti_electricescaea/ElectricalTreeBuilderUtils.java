@@ -1,8 +1,10 @@
-package org.example.y_objects_creater_list_objects.e_seti_electricescaea;
+package org.example.x_obrabotca_danih.e_seti_electricescaea;
+
+import org.example.y_objects_creater_list_objects.e_seti_electricescaea.ElementElectroSeti;
 
 import java.util.*;
 
-public class ElectricalTreeBuilderUtils implements NomerStolbsaVSParametrElementa {
+public class ElectricalTreeBuilderUtils implements ElementElectroSeti.NomerStolbsaVSParametrElementa {
 
     public static ElementElectroSeti findPanel(ElementElectroSeti root, String panelName) {
 
@@ -10,7 +12,7 @@ public class ElectricalTreeBuilderUtils implements NomerStolbsaVSParametrElement
             return null;
         }
 
-        if (root.getType() == TYPE_ELEMENTOV_ELECTRO_SETI.SILOVOI_SCIT
+        if (root.getType() == ElementElectroSeti.TYPE_ELEMENTOV_ELECTRO_SETI.SILOVOI_SCIT
                 && root.getName() != null
                 && root.getName().equalsIgnoreCase(panelName)) {
 
@@ -39,7 +41,7 @@ public class ElectricalTreeBuilderUtils implements NomerStolbsaVSParametrElement
 
         for (ElementElectroSeti child : root.getChildren()) {
 
-            if (child.getType() == TYPE_ELEMENTOV_ELECTRO_SETI.SILOVOI_SCIT) {
+            if (child.getType() == ElementElectroSeti.TYPE_ELEMENTOV_ELECTRO_SETI.SILOVOI_SCIT) {
                 panels.add(child);
             }
 
@@ -68,7 +70,7 @@ public class ElectricalTreeBuilderUtils implements NomerStolbsaVSParametrElement
 
         for (ElementElectroSeti child : node.getChildren()) {
 
-            if (child.getType() == TYPE_ELEMENTOV_ELECTRO_SETI.OTHODEASCAEA_LINIA
+            if (child.getType() == ElementElectroSeti.TYPE_ELEMENTOV_ELECTRO_SETI.OTHODEASCAEA_LINIA
                     && hasDetails(child)) {
 
                 result.add(child);
@@ -82,7 +84,7 @@ public class ElectricalTreeBuilderUtils implements NomerStolbsaVSParametrElement
 
         for (ElementElectroSeti child : node.getChildren()) {
 
-            if (child.getType() == TYPE_ELEMENTOV_ELECTRO_SETI.GRUPOVOI_ELEMENT) {
+            if (child.getType() == ElementElectroSeti.TYPE_ELEMENTOV_ELECTRO_SETI.GRUPOVOI_ELEMENT) {
                 return true;
             }
 

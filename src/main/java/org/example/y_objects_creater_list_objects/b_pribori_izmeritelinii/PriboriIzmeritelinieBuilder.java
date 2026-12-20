@@ -5,7 +5,7 @@ import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
 
-public class PriboriIzmeritelinieMapper {
+public class PriboriIzmeritelinieBuilder {
 
     public static List<PriboriIzmeritelinie> map(
             List<List<String>> rows) {

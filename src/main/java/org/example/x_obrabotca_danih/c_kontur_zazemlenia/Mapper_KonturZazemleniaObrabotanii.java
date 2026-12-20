@@ -1,7 +1,7 @@
 package org.example.x_obrabotca_danih.c_kontur_zazemlenia;
 
 import org.example.x_obrabotca_danih.c_kontur_zazemlenia.e_Кcorectie.GroundCorrectionCoefficient;
-import org.example.y_objects_creater_list_objects.b_pribori_izmeritelinii.FormCode;
+import org.example.y_objects_creater_list_objects.b_pribori_izmeritelinii.PriboriIzmeritelinie;
 import org.example.y_objects_creater_list_objects.c_kontur_zazemlenia.KonturZazemlenia;
 
 import java.util.List;
@@ -30,7 +30,7 @@ public class Mapper_KonturZazemleniaObrabotanii {
                 "13.7",//ajustataSoprotivlenie
                 "30",//normativSoprotivlenie
                 "3.7nnnnnnnnnnnnnn",//concluzie
-                FormCode.M416
+                PriboriIzmeritelinie.FormCode.M416
         );
 
     }
