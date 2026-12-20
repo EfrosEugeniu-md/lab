@@ -1,23 +1,13 @@
-package org.example.w_obrabotka_word_doc.b_titulnaea_stranita;
+package org.example.w_obrabotka_word_doc.a_titulnaea_stranita;
 
-import org.apache.poi.openxml4j.exceptions.InvalidFormatException;
 import org.apache.poi.xwpf.usermodel.*;
-import org.example.w_obrabotka_word_doc.a_sostavnie_elementy.PostroiteliTableSOsnovnimiDanami;
-import org.example.w_obrabotka_word_doc.h_postroenie_shem.PostroiteliShem;
 import org.example.y_objects_creater_list_objects.a_osnovnie_danie.OsnovnieDanie;
 
-import java.io.IOException;
-import java.io.OutputStream;
-import java.nio.file.Files;
-import java.nio.file.Path;
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
-import java.util.ArrayList;
-import java.util.List;
 import java.util.Locale;
 
-import static org.example.w_obrabotka_word_doc.a_sostavnie_elementy.PostroenieStrok.*;
-import static org.example.w_obrabotka_word_doc.g_petlea_faza_null.PostroiteliTableFazaNull.createMeasurementTable;
+import static org.example.w_obrabotka_word_doc.z_sostavnie_elementy.PostroenieStrok.*;
 
 public class TitulinaeaStranita {
 

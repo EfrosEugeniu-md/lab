@@ -9,7 +9,6 @@ import org.apache.poi.common.usermodel.PictureType;
 import org.apache.poi.openxml4j.exceptions.InvalidFormatException;
 import org.apache.poi.util.Units;
 import org.apache.poi.xwpf.usermodel.*;
-import org.example.w_obrabotka_word_doc.b_titulnaea_stranita.TitulinaeaStranita;
 
 import java.io.ByteArrayInputStream;
 import java.io.ByteArrayOutputStream;

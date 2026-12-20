@@ -1,4 +1,4 @@
-package org.example.w_obrabotka_word_doc.a_sostavnie_elementy;
+package org.example.w_obrabotka_word_doc.z_sostavnie_elementy;
 
 import org.apache.poi.xwpf.usermodel.BreakType;
 import org.apache.poi.xwpf.usermodel.XWPFDocument;

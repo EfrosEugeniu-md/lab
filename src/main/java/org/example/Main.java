@@ -2,8 +2,9 @@ package org.example;
 
 import org.apache.poi.util.Units;
 import org.apache.poi.xwpf.usermodel.*;
-import org.example.w_obrabotka_word_doc.a_sostavnie_elementy.PostroiteliDoc;
-import org.example.w_obrabotka_word_doc.b_titulnaea_stranita.TitulinaeaStranita;
+import org.example.w_obrabotka_word_doc.b_litenziz_imadj_page.LitenzImagPage;
+import org.example.w_obrabotka_word_doc.z_sostavnie_elementy.PostroiteliDoc;
+import org.example.w_obrabotka_word_doc.a_titulnaea_stranita.TitulinaeaStranita;
 import org.example.w_obrabotka_word_doc.g_petlea_faza_null.FazaNullStranita;
 import org.example.w_obrabotka_word_doc.h_postroenie_shem.PostroiteliShem;
 import org.example.x_obrabotca_danih.c_kontur_zazemlenia.KonturZazemleniaObrabotanii;
@@ -75,7 +76,7 @@ public class Main {
             TitulinaeaStranita.zapolnenie_titulinoi_strsniti(doc,osnovnieDanie);
             PostroiteliDoc.dobavitiRazrivStraniti(doc);
 
-            addImage(doc);
+            LitenzImagPage.addImage(doc);
             PostroiteliDoc.dobavitiRazrivStraniti(doc);
 
             FazaNullStranita.zapolnenie_protokola_faza_noli(doc,osnovnieDanie);
@@ -91,32 +92,5 @@ public class Main {
             e.printStackTrace();
         }
     }
-    private static XWPFParagraph addImage(XWPFDocument doc) {
 
-        try (InputStream is = Main.class
-                .getResourceAsStream("/images/logo_128.png")) {
-
-            if (is == null) {
-                throw new RuntimeException("Рисунок не найден!");
-            }
-
-            XWPFParagraph paragraph = doc.createParagraph();
-            paragraph.setAlignment(ParagraphAlignment.CENTER);
-
-            XWPFRun run = paragraph.createRun();
-
-            run.addPicture(
-                    is,
-                    Document.PICTURE_TYPE_PNG,
-                    "logo.png",
-                    Units.toEMU(500),
-                    Units.toEMU(730)
-            );
-
-            return paragraph;
-
-        } catch (Exception e) {
-            throw new RuntimeException("Ошибка добавления рисунка", e);
-        }
-    }
 }
