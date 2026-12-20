@@ -5,8 +5,8 @@ import org.example.y_objects_creater_list_objects.e_seti_electricescaea.ElementE
 import java.util.ArrayList;
 import java.util.List;
 
-import static org.example.x_obrabotca_danih.e_seti_electricescaea.ElectricalTreeBuilderUtils.getElementsWithDetailsByPanel;
-import static org.example.x_obrabotca_danih.e_seti_electricescaea.ElectricalTreeBuilderUtils.getPanels;
+import static org.example.x_obrabotca_danih.e_seti_electricescaea.ElectroSetiUtils.getElementsWithDetailsByPanel;
+import static org.example.x_obrabotca_danih.e_seti_electricescaea.ElectroSetiUtils.getPanels;
 
 public class BuilderZ5 {
 

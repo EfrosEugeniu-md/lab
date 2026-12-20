@@ -4,7 +4,7 @@ import org.example.y_objects_creater_list_objects.e_seti_electricescaea.ElementE
 
 import java.util.*;
 
-public class ElectricalTreeBuilderUtils implements ElementElectroSeti.NomerStolbsaVSParametrElementa {
+public class ElectroSetiUtils implements ElementElectroSeti.NomerStolbsaVSParametrElementa {
 
     public static ElementElectroSeti findPanel(ElementElectroSeti root, String panelName) {
 

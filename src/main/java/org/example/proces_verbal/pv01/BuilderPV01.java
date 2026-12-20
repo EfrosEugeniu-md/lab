@@ -7,8 +7,8 @@ import java.util.List;
 
 import static org.example.proces_verbal.pv01.BuilderPV01Utils.generateRandomData;
 import static org.example.proces_verbal.pv01.BuilderPV01Utils.generateRandomRow;
-import static org.example.x_obrabotca_danih.e_seti_electricescaea.ElectricalTreeBuilderUtils.findPanel;
-import static org.example.x_obrabotca_danih.e_seti_electricescaea.ElectricalTreeBuilderUtils.getPanels;
+import static org.example.x_obrabotca_danih.e_seti_electricescaea.ElectroSetiUtils.findPanel;
+import static org.example.x_obrabotca_danih.e_seti_electricescaea.ElectroSetiUtils.getPanels;
 
 public class BuilderPV01 {
     public static PV01 build(ElementElectroSeti root) {

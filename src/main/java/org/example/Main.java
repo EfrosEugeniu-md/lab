@@ -2,6 +2,7 @@ package org.example;
 
 import org.example.x_obrabotca_danih.c_kontur_zazemlenia.KonturZazemleniaObrabotanii;
 import org.example.x_obrabotca_danih.c_kontur_zazemlenia.List_KonturZazemleniaObrabotanii;
+import org.example.x_obrabotca_danih.e_seti_electricescaea.ElectroSeti;
 import org.example.z_excel_reader_list_list_strings.ExcelReader;
 import org.example.y_objects_creater_list_objects.a_osnovnie_danie.OsnovnieDanie;
 import org.example.y_objects_creater_list_objects.a_osnovnie_danie.OsnovnieDanieBuilder;
@@ -49,18 +50,18 @@ public class Main {
         List<PriboriIzmeritelinie> priboriIzmeritelinieList = PriboriIzmeritelinieBuilder.map(prib);
         List<KonturZazemlenia> konturZazemleniaList = KonturZazemleniaBuilder.map(priz);
         List<Contour> contours = MeasurementTreeBuilder.build(circ);
-        ElementElectroSeti root = ElementElectroSetiBuilder.build(shem);
+        ElementElectroSeti nacealo = ElementElectroSetiBuilder.build(shem);
 
         //x_obrabotca_danih
         List<KonturZazemleniaObrabotanii> mapped = List_KonturZazemleniaObrabotanii.map(konturZazemleniaList);
-
+        ElectroSeti i= new ElectroSeti(nacealo);
 
 
         //xxxxxxxxxxxxxxxx
 
-        List<ModelZ5> z5 = BuilderZ5.build(root);
+        List<ModelZ5> z5 = BuilderZ5.build(nacealo);
 
-        PV01 pv01 = BuilderPV01.build(root);
+        PV01 pv01 = BuilderPV01.build(nacealo);
 
         ProcessVerbalForPrint.generatiaFailaWordDleaPeciati(
                 osnovnieDanie,
