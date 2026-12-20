@@ -1,9 +1,8 @@
-package org.example.wordPress;
+package org.example.w_wordPress;
 
 import org.apache.poi.openxml4j.exceptions.InvalidFormatException;
 import org.apache.poi.xwpf.usermodel.*;
 import org.example.y_objects_creater_list_objects.a_osnovnie_danie.OsnovnieDanie;
-import org.example.proces_verbal.draw.ElectricalDiagramInserter;
 
 import java.io.IOException;
 import java.io.OutputStream;
@@ -15,7 +14,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
 
-import static org.example.wordPress.TableBuilderFazaNull.createMeasurementTable;
+import static org.example.w_wordPress.TableBuilderFazaNull.createMeasurementTable;
 
 public class Steps {
 
@@ -376,65 +375,65 @@ public class Steps {
 
     public void createFeeders(int count) throws IOException, InvalidFormatException {
 
-        List<ElectricalDiagramInserter.Feeder> feeders = new ArrayList<>();
+        List<PostroiteliShem.Feeder> feeders = new ArrayList<>();
 
         for (int i = 0; i < count; i++) {
 
-            feeders.add(new ElectricalDiagramInserter.Feeder(
+            feeders.add(new PostroiteliShem.Feeder(
                     "QF1 32A",
                     "ВВГнг 3x2.5",
                     "25 м"
             ));
         }
 // Вставка схемы в существующий документ
-        ElectricalDiagramInserter.insertDiagram(
+        PostroiteliShem.insertDiagram(
                 doc,
                 feeders
         );
         return ;
     }
         public void ggggg() throws IOException, InvalidFormatException {
-            List<ElectricalDiagramInserter.Feeder> feeders =
+            List<PostroiteliShem.Feeder> feeders =
                     List.of(
 
-                            new ElectricalDiagramInserter.Feeder(
+                            new PostroiteliShem.Feeder(
                                     "QF1 32A",
                                     "ВВГнг 3x2.5",
                                     "25 м"
-                            ), new ElectricalDiagramInserter.Feeder(
+                            ), new PostroiteliShem.Feeder(
                                     "QF1 32A",
                                     "ВВГнг 3x2.5",
                                     "25 м"
-                            ), new ElectricalDiagramInserter.Feeder(
+                            ), new PostroiteliShem.Feeder(
                                     "QF1 32A",
                                     "ВВГнг 3x2.5",
                                     "25 м"
-                            ), new ElectricalDiagramInserter.Feeder(
+                            ), new PostroiteliShem.Feeder(
                                     "QF1 32A",
                                     "ВВГнг 3x2.5",
                                     "25 м"
-                            ), new ElectricalDiagramInserter.Feeder(
+                            ), new PostroiteliShem.Feeder(
                                     "QF1 32A",
                                     "ВВГнг 3x2.5",
                                     "25 м"
-                            ), new ElectricalDiagramInserter.Feeder(
+                            ), new PostroiteliShem.Feeder(
                                     "QF1 32A",
                                     "ВВГнг 3x2.5",
                                     "25 м"
-                            ), new ElectricalDiagramInserter.Feeder(
+                            ), new PostroiteliShem.Feeder(
                                     "QF1 32A",
                                     "ВВГнг 3x2.5",
                                     "25 м"
-                            ), new ElectricalDiagramInserter.Feeder(
+                            ), new PostroiteliShem.Feeder(
                                     "QF1 32A",
                                     "ВВГнг 3x2.5",
                                     "25 м"
-                            ), new ElectricalDiagramInserter.Feeder(
+                            ), new PostroiteliShem.Feeder(
                                     "QF1 32A",
                                     "ВВГнг 3x2.5",
                                     "25 м"
                             ),
-                            new ElectricalDiagramInserter.Feeder(
+                            new PostroiteliShem.Feeder(
                                     "QF1 32A",
                                     "ВВГнг 3x2.5",
                                     "25 м"
@@ -444,7 +443,7 @@ public class Steps {
                     );
 
 // Вставка схемы в существующий документ
-            ElectricalDiagramInserter.insertDiagram(
+            PostroiteliShem.insertDiagram(
                     doc,
                     feeders
             );

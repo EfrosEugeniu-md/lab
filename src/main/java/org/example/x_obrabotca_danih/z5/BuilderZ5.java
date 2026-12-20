@@ -1,4 +1,4 @@
-package org.example.proces_verbal.z5;
+package org.example.x_obrabotca_danih.z5;
 
 import org.example.y_objects_creater_list_objects.e_seti_electricescaea.ElementElectroSeti;
 

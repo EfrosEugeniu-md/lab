@@ -1,5 +1,9 @@
 package org.example;
 
+import org.apache.poi.xwpf.usermodel.BreakType;
+import org.apache.poi.xwpf.usermodel.XWPFDocument;
+import org.example.w_wordPress.PostroiteliNijnegoKolontitula;
+import org.example.w_wordPress.Steps;
 import org.example.x_obrabotca_danih.c_kontur_zazemlenia.KonturZazemleniaObrabotanii;
 import org.example.x_obrabotca_danih.c_kontur_zazemlenia.List_KonturZazemleniaObrabotanii;
 import org.example.x_obrabotca_danih.e_seti_electricescaea.ElectroSeti;
@@ -14,12 +18,14 @@ import org.example.y_objects_creater_list_objects.b_pribori_izmeritelinii.Pribor
 import org.example.y_objects_creater_list_objects.b_pribori_izmeritelinii.PriboriIzmeritelinieBuilder;
 import org.example.y_objects_creater_list_objects.c_kontur_zazemlenia.KonturZazemlenia;
 import org.example.y_objects_creater_list_objects.c_kontur_zazemlenia.KonturZazemleniaBuilder;
-import org.example.proces_verbal.pv01.BuilderPV01;
-import org.example.proces_verbal.pv01.PV01;
-import org.example.proces_verbal.z5.BuilderZ5;
-import org.example.proces_verbal.z5.ModelZ5;
-import org.example.wordPress.ProcessVerbalForPrint;
+import org.example.x_obrabotca_danih.pv01.BuilderPV01;
+import org.example.x_obrabotca_danih.pv01.PV01;
+import org.example.x_obrabotca_danih.z5.BuilderZ5;
+import org.example.x_obrabotca_danih.z5.ModelZ5;
+import org.openxmlformats.schemas.wordprocessingml.x2006.main.CTSectPr;
 
+import java.math.BigInteger;
+import java.nio.file.Path;
 import java.util.List;
 
 import static org.example.z_excel_reader_list_list_strings.ExcelFileNames.getExcelFileNames;
@@ -54,19 +60,52 @@ public class Main {
 
         //x_obrabotca_danih
         List<KonturZazemleniaObrabotanii> mapped = List_KonturZazemleniaObrabotanii.map(konturZazemleniaList);
-        ElectroSeti i= new ElectroSeti(nacealo);
-
-
-        //xxxxxxxxxxxxxxxx
-
+        ElectroSeti electroSeti = new ElectroSeti(nacealo);
         List<ModelZ5> z5 = BuilderZ5.build(nacealo);
-
         PV01 pv01 = BuilderPV01.build(nacealo);
 
-        ProcessVerbalForPrint.generatiaFailaWordDleaPeciati(
-                osnovnieDanie,
-                "C:/ELCOM-LUX/Protocols",
-                addTimestamp(osnovnieDanie.getReportNumber(), excelFile)
-        );
+        //xxxxxxxxxxxxxxx
+
+
+        String outputFolder="C:/ELCOM-LUX/Protocols";
+        String        fileName=addTimestamp(osnovnieDanie.getReportNumber(), excelFile);
+        try (XWPFDocument doc = new XWPFDocument()) {
+
+            Steps steps = new Steps(doc);
+
+            steps.nastroikaWordDokumenta();
+
+            steps.zapolnenie_titulinoi_strsniti(osnovnieDanie);
+
+            doc.createParagraph().createRun().addBreak(BreakType.PAGE);
+
+            steps.zapolnenie_protokola_faza_noli(osnovnieDanie);
+
+            doc.createParagraph().createRun().addBreak(BreakType.PAGE);
+
+            CTSectPr sectPr = doc.getDocument()
+                    .getBody()
+                    .getSectPr();
+
+            sectPr.addNewPgNumType()
+                    .setStart(BigInteger.ONE);
+            PostroiteliNijnegoKolontitula.addFooter(
+                    doc,
+                    "Laboratorul electrotehnic ELCOM-LUX"
+            );
+            steps.createFeeders(10);
+            steps.createFeeders(9);
+            steps.createFeeders(8);
+            steps.createFeeders(7);
+            steps.createFeeders(6);
+
+            Path output = steps.sozdatiISohranitiFail(outputFolder, fileName);
+
+            System.out.println(
+                    "Word document created: " + output.toAbsolutePath());
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
     }
+
 }

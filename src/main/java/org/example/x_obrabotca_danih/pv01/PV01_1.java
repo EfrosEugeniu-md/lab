@@ -1,4 +1,4 @@
-package org.example.proces_verbal.pv01;
+package org.example.x_obrabotca_danih.pv01;
 
 public class PV01_1 {
 

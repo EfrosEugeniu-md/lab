@@ -1,15 +1,14 @@
-package org.example.proces_verbal.draw;
+package org.example.w_wordPress;
 
 
 
 import org.apache.poi.xwpf.model.XWPFHeaderFooterPolicy;
 import org.apache.poi.xwpf.usermodel.*;
-import org.apache.poi.wp.usermodel.HeaderFooterType;
 import org.openxmlformats.schemas.wordprocessingml.x2006.main.*;
 
 import java.math.BigInteger;
 
-public class WordSectionFooter {
+public class PostroiteliNijnegoKolontitula {
 
     /**
      * Добавляет нижний колонтитул к текущему разделу.

@@ -1,4 +1,4 @@
-package org.example.proces_verbal.z5;
+package org.example.x_obrabotca_danih.z5;
 
 public class ModelZ5 {
         private Integer id;

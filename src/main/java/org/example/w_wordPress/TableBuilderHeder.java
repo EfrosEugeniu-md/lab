@@ -1,4 +1,4 @@
-package org.example.wordPress;
+package org.example.w_wordPress;
 
 
 import org.apache.poi.xwpf.usermodel.*;

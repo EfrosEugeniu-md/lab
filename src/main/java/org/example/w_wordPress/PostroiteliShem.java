@@ -1,5 +1,5 @@
 
-package org.example.proces_verbal.draw;
+package org.example.w_wordPress;
 
 import org.apache.batik.transcoder.TranscoderInput;
 import org.apache.batik.transcoder.TranscoderOutput;
@@ -16,7 +16,7 @@ import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import java.util.List;
 
-public class ElectricalDiagramInserter {
+public class PostroiteliShem {
 
     // =====================================================
     // 1. CONFIGURATION

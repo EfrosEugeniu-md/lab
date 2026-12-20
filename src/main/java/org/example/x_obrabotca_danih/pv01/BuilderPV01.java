@@ -1,12 +1,12 @@
-package org.example.proces_verbal.pv01;
+package org.example.x_obrabotca_danih.pv01;
 
 import org.example.y_objects_creater_list_objects.e_seti_electricescaea.ElementElectroSeti;
 
 import java.util.ArrayList;
 import java.util.List;
 
-import static org.example.proces_verbal.pv01.BuilderPV01Utils.generateRandomData;
-import static org.example.proces_verbal.pv01.BuilderPV01Utils.generateRandomRow;
+import static org.example.x_obrabotca_danih.pv01.BuilderPV01Utils.generateRandomData;
+import static org.example.x_obrabotca_danih.pv01.BuilderPV01Utils.generateRandomRow;
 import static org.example.x_obrabotca_danih.e_seti_electricescaea.ElectroSetiUtils.findPanel;
 import static org.example.x_obrabotca_danih.e_seti_electricescaea.ElectroSetiUtils.getPanels;
 
