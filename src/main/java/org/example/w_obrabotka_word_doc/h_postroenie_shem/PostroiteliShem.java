@@ -9,11 +9,13 @@ import org.apache.poi.common.usermodel.PictureType;
 import org.apache.poi.openxml4j.exceptions.InvalidFormatException;
 import org.apache.poi.util.Units;
 import org.apache.poi.xwpf.usermodel.*;
+import org.example.w_obrabotka_word_doc.b_titulnaea_stranita.TitulinaeaStranita;
 
 import java.io.ByteArrayInputStream;
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
+import java.util.ArrayList;
 import java.util.List;
 
 public class PostroiteliShem {
@@ -55,6 +57,8 @@ public class PostroiteliShem {
     // 2. FEEDER MODEL
     // =====================================================
 
+
+
     public record Feeder(
             String breaker,
             String cable,
@@ -78,6 +82,90 @@ public class PostroiteliShem {
             }
         }
     }
+
+    public static void zapolnenie_shem(XWPFDocument doc) throws IOException, InvalidFormatException {
+        createFeeders(doc,10);
+        createFeeders(doc,9);
+        createFeeders(doc,8);
+        createFeeders(doc,7);
+        createFeeders(doc,6);
+    }
+    public static void createFeeders(XWPFDocument doc, int count) throws IOException, InvalidFormatException {
+
+        List<PostroiteliShem.Feeder> feeders = new ArrayList<>();
+
+        for (int i = 0; i < count; i++) {
+
+            feeders.add(new PostroiteliShem.Feeder(
+                    "QF1 32A",
+                    "ВВГнг 3x2.5",
+                    "25 м"
+            ));
+        }
+// Вставка схемы в существующий документ
+        PostroiteliShem.insertDiagram(
+                doc,
+                feeders
+        );
+        return ;
+    }
+    public void ggggg(XWPFDocument doc) throws IOException, InvalidFormatException {
+        List<PostroiteliShem.Feeder> feeders =
+                List.of(
+
+                        new PostroiteliShem.Feeder(
+                                "QF1 32A",
+                                "ВВГнг 3x2.5",
+                                "25 м"
+                        ), new PostroiteliShem.Feeder(
+                                "QF1 32A",
+                                "ВВГнг 3x2.5",
+                                "25 м"
+                        ), new PostroiteliShem.Feeder(
+                                "QF1 32A",
+                                "ВВГнг 3x2.5",
+                                "25 м"
+                        ), new PostroiteliShem.Feeder(
+                                "QF1 32A",
+                                "ВВГнг 3x2.5",
+                                "25 м"
+                        ), new PostroiteliShem.Feeder(
+                                "QF1 32A",
+                                "ВВГнг 3x2.5",
+                                "25 м"
+                        ), new PostroiteliShem.Feeder(
+                                "QF1 32A",
+                                "ВВГнг 3x2.5",
+                                "25 м"
+                        ), new PostroiteliShem.Feeder(
+                                "QF1 32A",
+                                "ВВГнг 3x2.5",
+                                "25 м"
+                        ), new PostroiteliShem.Feeder(
+                                "QF1 32A",
+                                "ВВГнг 3x2.5",
+                                "25 м"
+                        ), new PostroiteliShem.Feeder(
+                                "QF1 32A",
+                                "ВВГнг 3x2.5",
+                                "25 м"
+                        ),
+                        new PostroiteliShem.Feeder(
+                                "QF1 32A",
+                                "ВВГнг 3x2.5",
+                                "25 м"
+                        )
+
+
+                );
+
+// Вставка схемы в существующий документ
+        PostroiteliShem.insertDiagram(
+                doc,
+                feeders
+        );
+    }
+
 
 
     // =====================================================

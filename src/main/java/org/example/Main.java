@@ -1,9 +1,11 @@
 package org.example;
 
-import org.apache.poi.xwpf.usermodel.BreakType;
-import org.apache.poi.xwpf.usermodel.XWPFDocument;
+import org.apache.poi.util.Units;
+import org.apache.poi.xwpf.usermodel.*;
 import org.example.w_obrabotka_word_doc.a_sostavnie_elementy.PostroiteliDoc;
 import org.example.w_obrabotka_word_doc.b_titulnaea_stranita.TitulinaeaStranita;
+import org.example.w_obrabotka_word_doc.g_petlea_faza_null.FazaNullStranita;
+import org.example.w_obrabotka_word_doc.h_postroenie_shem.PostroiteliShem;
 import org.example.x_obrabotca_danih.c_kontur_zazemlenia.KonturZazemleniaObrabotanii;
 import org.example.x_obrabotca_danih.c_kontur_zazemlenia.List_KonturZazemleniaObrabotanii;
 import org.example.x_obrabotca_danih.e_seti_electricescaea.ElectroSeti;
@@ -23,6 +25,7 @@ import org.example.x_obrabotca_danih.pv01.PV01;
 import org.example.x_obrabotca_danih.z5.BuilderZ5;
 import org.example.x_obrabotca_danih.z5.ModelZ5;
 
+import java.io.InputStream;
 import java.nio.file.Path;
 import java.util.List;
 
@@ -68,23 +71,19 @@ public class Main {
 
         try (XWPFDocument doc = new XWPFDocument()) {
             PostroiteliDoc.nastroikaWordDokumenta(doc);
+
             TitulinaeaStranita.zapolnenie_titulinoi_strsniti(doc,osnovnieDanie);
             PostroiteliDoc.dobavitiRazrivStraniti(doc);
 
-            TitulinaeaStranita.zapolnenie_protokola_faza_noli(doc,osnovnieDanie);
+            addImage(doc);
+            PostroiteliDoc.dobavitiRazrivStraniti(doc);
 
-            doc.createParagraph().createRun().addBreak(BreakType.PAGE);
+            FazaNullStranita.zapolnenie_protokola_faza_noli(doc,osnovnieDanie);
+            PostroiteliDoc.dobavitiRazrivStraniti(doc);
 
+            PostroiteliShem.zapolnenie_shem(doc);
 
-
-
-            TitulinaeaStranita.createFeeders(doc,10);
-            TitulinaeaStranita.createFeeders(doc,9);
-            TitulinaeaStranita.createFeeders(doc,8);
-            TitulinaeaStranita.createFeeders(doc,7);
-            TitulinaeaStranita.createFeeders(doc,6);
-
-            Path output = TitulinaeaStranita.sozdatiISohranitiFail(doc,outputFolder, fileName);
+            Path output = PostroiteliDoc.sozdatiISohranitiFail(doc,outputFolder, fileName);
 
             System.out.println(
                     "Word document created: " + output.toAbsolutePath());
@@ -92,5 +91,32 @@ public class Main {
             e.printStackTrace();
         }
     }
+    private static XWPFParagraph addImage(XWPFDocument doc) {
 
+        try (InputStream is = Main.class
+                .getResourceAsStream("/images/logo_128.png")) {
+
+            if (is == null) {
+                throw new RuntimeException("Рисунок не найден!");
+            }
+
+            XWPFParagraph paragraph = doc.createParagraph();
+            paragraph.setAlignment(ParagraphAlignment.CENTER);
+
+            XWPFRun run = paragraph.createRun();
+
+            run.addPicture(
+                    is,
+                    Document.PICTURE_TYPE_PNG,
+                    "logo.png",
+                    Units.toEMU(500),
+                    Units.toEMU(730)
+            );
+
+            return paragraph;
+
+        } catch (Exception e) {
+            throw new RuntimeException("Ошибка добавления рисунка", e);
+        }
+    }
 }

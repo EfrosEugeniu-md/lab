@@ -333,115 +333,11 @@ public class TitulinaeaStranita {
 
     }
 
-    public static void zapolnenie_protokola_faza_noli(XWPFDocument doc, OsnovnieDanie technicalReport) {
-
-        PostroiteliTableSOsnovnimiDanami.createHeader(doc,technicalReport);
-
-
-        sozdanie_stroki_s_tekstom(doc,"LABORATORUL ELECTROTEHNIC", ParagraphAlignment.CENTER,
-                true, false, false, 16);
-
-        XWPFParagraph xwpfParagraph = sozdanie_stroki_v_document(doc,ParagraphAlignment.CENTER);
-        sozdati_ciasti_stroki_v_stroke(xwpfParagraph, "Autorizația cu privire la laboratorul electrotehnic nr.    ", false, false, false, 12);
-        sozdati_ciasti_stroki_v_stroke(xwpfParagraph, technicalReport.getLaboratoryNumber(), true, false, true, 12);
-
-        createMeasurementTable(doc, 30) ;
-
-
-        }
 
 
 
-    public static void createFeeders(XWPFDocument doc, int count) throws IOException, InvalidFormatException {
-
-        List<PostroiteliShem.Feeder> feeders = new ArrayList<>();
-
-        for (int i = 0; i < count; i++) {
-
-            feeders.add(new PostroiteliShem.Feeder(
-                    "QF1 32A",
-                    "ВВГнг 3x2.5",
-                    "25 м"
-            ));
-        }
-// Вставка схемы в существующий документ
-        PostroiteliShem.insertDiagram(
-                doc,
-                feeders
-        );
-        return ;
-    }
-    public void ggggg(XWPFDocument doc) throws IOException, InvalidFormatException {
-            List<PostroiteliShem.Feeder> feeders =
-                    List.of(
-
-                            new PostroiteliShem.Feeder(
-                                    "QF1 32A",
-                                    "ВВГнг 3x2.5",
-                                    "25 м"
-                            ), new PostroiteliShem.Feeder(
-                                    "QF1 32A",
-                                    "ВВГнг 3x2.5",
-                                    "25 м"
-                            ), new PostroiteliShem.Feeder(
-                                    "QF1 32A",
-                                    "ВВГнг 3x2.5",
-                                    "25 м"
-                            ), new PostroiteliShem.Feeder(
-                                    "QF1 32A",
-                                    "ВВГнг 3x2.5",
-                                    "25 м"
-                            ), new PostroiteliShem.Feeder(
-                                    "QF1 32A",
-                                    "ВВГнг 3x2.5",
-                                    "25 м"
-                            ), new PostroiteliShem.Feeder(
-                                    "QF1 32A",
-                                    "ВВГнг 3x2.5",
-                                    "25 м"
-                            ), new PostroiteliShem.Feeder(
-                                    "QF1 32A",
-                                    "ВВГнг 3x2.5",
-                                    "25 м"
-                            ), new PostroiteliShem.Feeder(
-                                    "QF1 32A",
-                                    "ВВГнг 3x2.5",
-                                    "25 м"
-                            ), new PostroiteliShem.Feeder(
-                                    "QF1 32A",
-                                    "ВВГнг 3x2.5",
-                                    "25 м"
-                            ),
-                            new PostroiteliShem.Feeder(
-                                    "QF1 32A",
-                                    "ВВГнг 3x2.5",
-                                    "25 м"
-                            )
 
 
-                    );
-
-// Вставка схемы в существующий документ
-            PostroiteliShem.insertDiagram(
-                    doc,
-                    feeders
-            );
-        }
-
-    public static Path sozdatiISohranitiFail(XWPFDocument doc, String outputFolder, String fileName) throws IOException {
-        Path folder = Path.of(outputFolder);
-        Files.createDirectories(folder);
-
-        if (!fileName.toLowerCase().endsWith(".docx")) {
-            fileName += ".docx";
-        }
-
-        Path output = folder.resolve(fileName);
-        try (OutputStream out = Files.newOutputStream(output)) {
-            doc.write(out);
-        }
-        return output;
-    }
 
 
 }
