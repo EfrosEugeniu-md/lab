@@ -1,6 +1,7 @@
 package org.example.w_obrabotka_word_doc.z_common_elements;
 
 import org.apache.poi.xwpf.usermodel.*;
+import org.example.y_objects_creater_list_objects.a_osnovnie_danie.OsnovnieDanie;
 
 public class PostroenieStrok {
     public static void sozdanie_stroki_s_tekstom(XWPFDocument doc, String text, ParagraphAlignment paragraphAlignment, boolean bold, boolean italic, boolean underline, int fontSize) {
@@ -56,5 +57,20 @@ public class PostroenieStrok {
         return pod_stroka;
     }
 
+    public static void extractedPricina(XWPFDocument doc, OsnovnieDanie technicalReport) {
+        PostroenieStrok.sozdanie_stroki_s_tekstom(doc, "Necesitatea măsurării", ParagraphAlignment.CENTER,
+                false, false, false, 10);
+        PostroenieStrok.sozdanie_stroki_s_tekstom(doc, "profilactice", ParagraphAlignment.CENTER,
+                false, false, false, 10);
+        PostroenieStrok.sozdanie_stroki_s_tekstom(doc, "profilactice", ParagraphAlignment.CENTER,
+                false, false, false, 10);
+    }
+
+    public static void extractedPogoda(XWPFDocument doc, OsnovnieDanie technicalReport) {
+        PostroenieStrok.sozdanie_stroki_s_tekstom(doc, "Condițiile climaterice la efectuarea măsurărilor", ParagraphAlignment.CENTER,
+                false, false, false, 10);
+        PostroenieStrok.sozdanie_stroki_s_tekstom(doc, "Temperatura aerului _______ °С.   Umiditatea relativă a aerului _______ %.   ", ParagraphAlignment.CENTER,
+                false, false, false, 10);
+    }
 
 }

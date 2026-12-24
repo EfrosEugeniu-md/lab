@@ -32,16 +32,8 @@ public class PV01_2_izolatiei_cablurile {
                 false, false, false, 10);
 
         ///videleti v metod
-        PostroenieStrok.sozdanie_stroki_s_tekstom(doc, "Condițiile climaterice la efectuarea măsurărilor", ParagraphAlignment.CENTER,
-                false, false, false, 10);
-        PostroenieStrok.sozdanie_stroki_s_tekstom(doc, "Temperatura aerului _______ °С.   Umiditatea relativă a aerului _______ %.   ", ParagraphAlignment.CENTER,
-                false, false, false, 10);
-        PostroenieStrok.sozdanie_stroki_s_tekstom(doc, "Necesitatea măsurării", ParagraphAlignment.CENTER,
-                false, false, false, 10);
-        PostroenieStrok.sozdanie_stroki_s_tekstom(doc, "profilactice", ParagraphAlignment.CENTER,
-                false, false, false, 10);
-        PostroenieStrok.sozdanie_stroki_s_tekstom(doc, "profilactice", ParagraphAlignment.CENTER,
-                false, false, false, 10);
+        PostroenieStrok.extractedPogoda(doc,technicalReport);
+        PostroenieStrok.extractedPricina(doc,technicalReport);
 
         XWPFParagraph xwpfParagraph = sozdanie_stroki_v_document(doc, ParagraphAlignment.CENTER);
         sozdati_ciasti_stroki_v_stroke(xwpfParagraph, "Autorizația cu privire la laboratorul electrotehnic nr.    ", false, false, false, 12);
@@ -52,7 +44,7 @@ public class PV01_2_izolatiei_cablurile {
         PriborsTable.createPriborTable(doc, 1);
 
         PostroenieStrok.sozdanie_stroki_s_tekstom(doc, "", ParagraphAlignment.CENTER, false, false, false, 10);
-        PV01_2_PostroiteliTabl.createPV01_1_Table(doc,30);
+        PV01_2_PostroiteliTabl.createTable(doc,30);
     }
 
 

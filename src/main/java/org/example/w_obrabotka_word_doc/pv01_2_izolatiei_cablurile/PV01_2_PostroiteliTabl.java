@@ -13,36 +13,35 @@ import static org.example.w_obrabotka_word_doc.z_common_elements.TablElrments.*;
 
 public class PV01_2_PostroiteliTabl {
 
-    public static XWPFTable createPV01_1_Table(
+    public static XWPFTable createTable(
             XWPFDocument document, int dataRows) {
 
-        int columns = 16;
+        int columns = 11;
 
         // 3 строки заголовка + строки данных
         XWPFTable table = document.createTable(3 + dataRows, columns);
         setColumnWidths(table);//задание ширины таблицы
-        table.getRow(1).setHeight(1134);//задание высоты 1 строки
+        table.getRow(1).setHeight(1700);//задание высоты 1 строки
 
         // Шапка таблицы
         setText(table, 0, 0, "№ d/o");
-        setText(table, 0, 1, "Denumirea circuitului măsurat");
+        setText(table, 0, 1, "Denumirea rețelei măsurate");
         setText(table, 0, 2, "Tensi-" + "unea de lucru," + "Un, V");
         setText(table, 0, 3, "Tipul cablului, numărul de conductoare, secțiunea mm2");
-        setText(table, 0, 4, "UMΩ,\n" + "V\n");
+        setText(table, 0, 4, "UMΩ, " + "V ");
         setText(table, 0, 5, "Rezistența de izolație măsurată MΩ");
-        setText(table, 0, 15, "Rizo,\n" + "normativă\n" + "MΩ\n" + "≥\n");
+        setText(table, 0, 10, "Rizo, " + "normativă " + "MΩ " + "≥ ");
 
         // Подзаголовки
-        setText(table, 1, 5, "L1-L2");
-        setText(table, 1, 6, "L2-L3");
-        setText(table, 1, 7, "L3-L1");
-        setText(table, 1, 8, "L1-N(PEN)");
-        setText(table, 1, 9, "L2-N(PEN)");
-        setText(table, 1, 10, "L3-N(PEN)");
-        setText(table, 1, 11, "L1-PE");
-        setText(table, 1, 12, "L2-PE");
-        setText(table, 1, 13, "L3-PE");
-        setText(table, 1, 14, "N-PE");
+        setText(table, 1, 5, "* A-(B+C+PEN " +
+                "(N+PE) +păm carcasă) ");
+        setText(table, 1, 6, "*B-(A+C+ PEN  " +
+                "(N+PE) +păm carcasă) ");
+        setText(table, 1, 7, "*C-(A+B+ PEN " +
+                "(N+PE) +păm carcasă) ");
+        setText(table, 1, 8, "*N-(A+B+C+ PE +păm carcasă)");
+        setText(table, 1, 9, "*PEN (PE)-(A+B+C)");
+
 
         // Нумерация столбцов
         for (int i = 0; i < columns; i++) {
@@ -56,10 +55,10 @@ public class PV01_2_PostroiteliTabl {
         mergeVertical(table, 2, 0, 1);
         mergeVertical(table, 3, 0, 1);
         mergeVertical(table, 4, 0, 1);
-        mergeVertical(table, 15, 0, 1);
+        mergeVertical(table, 10, 0, 1);
 //
 //// Затем горизонтальное
-        mergeHorizontal(table, 0, 5, 14);
+        mergeHorizontal(table, 0, 5, 9);
 
 
         int[] verticalColumnsFirstRows = {0, 4};
@@ -68,7 +67,7 @@ public class PV01_2_PostroiteliTabl {
             setVerticalText(table.getRow(0).getCell(col));
         }
 
-        int[] verticalColumnsSecondRows = { 5, 6, 7, 8,9,10, 11,12,13,14};
+        int[] verticalColumnsSecondRows = { 5, 6, 7, 8,9};
 
         for (int col : verticalColumnsSecondRows) {
             setVerticalText(table.getRow(1).getCell(col));
@@ -90,7 +89,7 @@ public class PV01_2_PostroiteliTabl {
             }
         }
 
-        for (int i=2;i<10;i++){
+        for (int i=3;i<10;i++){
             setText(table, i, 0, "999");
             setText(table, i, 1, "РЩ - Технологичное оборудование №1");
             setText(table, i, 2, "0.22/.4");
@@ -101,12 +100,7 @@ public class PV01_2_PostroiteliTabl {
             setText(table, i, 7, "999");
             setText(table, i, 8, "999");
             setText(table, i, 9, "999");
-            setText(table, i, 10, "999");
-            setText(table, i, 11, "999");
-            setText(table, i, 12, "999");
-            setText(table, i, 13, "999");
-            setText(table, i, 14, "999");
-            setText(table, i, 15, "0,5");
+            setText(table, i, 10, "0,5");
 
             setText(table, i+12
                     , 0, "999");
@@ -128,18 +122,9 @@ public class PV01_2_PostroiteliTabl {
                     , 8, "999");
             setText(table, i+12
                     , 9, "999");
+
             setText(table, i+12
-                    , 10, "999");
-            setText(table, i+12
-                    , 11, "999");
-            setText(table, i+12
-                    , 12, "999");
-            setText(table, i+12
-                    , 13, "999");
-            setText(table, i+12
-                    , 14, "999");
-            setText(table, i+12
-                    , 15, "0,5");
+                    , 10, "0,5");
         }
 
         return table;
@@ -174,19 +159,14 @@ public class PV01_2_PostroiteliTabl {
         int[] widths = {
                 600,  // 1. № d/o
                 4050, // 2. Circuitul verificat
-                1700, // 3. Tip
+                700, // 3. Tip
                 700,  // 4. Tip declanșator
                 700,  // 5. Inominal
-                700,  // 6. Curba
-                700,  // 7. Zf-o L1
-                700,  // 8. Zf-o L2
-                700,  // 9. Zf-o L3
-                700,  // 10. Isc
-                700,  // 11. Normativ
-                700,  // 12. Conform curbei
-                700,  // 12. Conform curbei
-                700,  // 12. Conform curbei
-                700,  // 12. Conform curbei
+                900,  // 6. Curba
+                900,  // 7. Zf-o L1
+                900,  // 8. Zf-o L2
+                900,  // 9. Zf-o L3
+                900,  // 10. Isc
                 700
         };
 

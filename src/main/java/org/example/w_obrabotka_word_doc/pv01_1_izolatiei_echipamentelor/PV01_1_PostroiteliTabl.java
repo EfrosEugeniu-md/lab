@@ -13,7 +13,7 @@ import static org.example.w_obrabotka_word_doc.z_common_elements.TablElrments.*;
 
 public class PV01_1_PostroiteliTabl {
 
-    public static XWPFTable createPV01_1_Table(
+    public static XWPFTable createTable(
             XWPFDocument document, int dataRows) {
 
         int columns = 16;
@@ -90,7 +90,7 @@ public class PV01_1_PostroiteliTabl {
             }
         }
 
-        for (int i=2;i<10;i++){
+        for (int i=3;i<10;i++){
             setText(table, i, 0, "999");
             setText(table, i, 1, "РЩ - Технологичное оборудование №1");
             setText(table, i, 2, "0.22/.4");
