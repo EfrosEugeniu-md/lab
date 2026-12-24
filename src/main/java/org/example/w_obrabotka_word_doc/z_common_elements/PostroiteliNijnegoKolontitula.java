@@ -1,4 +1,4 @@
-package org.example.w_obrabotka_word_doc.z_sostavnie_elementy;
+package org.example.w_obrabotka_word_doc.z_common_elements;
 
 
 

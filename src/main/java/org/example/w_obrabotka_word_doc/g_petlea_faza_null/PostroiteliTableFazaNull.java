@@ -6,7 +6,7 @@ import org.openxmlformats.schemas.wordprocessingml.x2006.main.*;
 
 import java.math.BigInteger;
 
-import static org.example.w_obrabotka_word_doc.z_sostavnie_elementy.TablElrments.*;
+import static org.example.w_obrabotka_word_doc.z_common_elements.TablElrments.*;
 
 public class PostroiteliTableFazaNull {
 

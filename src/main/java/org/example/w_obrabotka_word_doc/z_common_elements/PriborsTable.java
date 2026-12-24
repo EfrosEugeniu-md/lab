@@ -1,4 +1,4 @@
-package org.example.w_obrabotka_word_doc.pv01_1_izolatiei_echipamentelor;
+package org.example.w_obrabotka_word_doc.z_common_elements;
 
 
 import org.apache.poi.xwpf.usermodel.XWPFDocument;
@@ -9,11 +9,11 @@ import org.openxmlformats.schemas.wordprocessingml.x2006.main.*;
 
 import java.math.BigInteger;
 
-import static org.example.w_obrabotka_word_doc.z_sostavnie_elementy.TablElrments.*;
+import static org.example.w_obrabotka_word_doc.z_common_elements.TablElrments.*;
 
-public class pov1 {
+public class PriborsTable {
 
-    public static XWPFTable createMeasurementTable(
+    public static XWPFTable createPriborTable(
             XWPFDocument document, int dataRows) {
 
         int columns = 9;

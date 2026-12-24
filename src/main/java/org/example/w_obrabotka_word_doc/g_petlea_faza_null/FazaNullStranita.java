@@ -3,12 +3,12 @@ package org.example.w_obrabotka_word_doc.g_petlea_faza_null;
 import org.apache.poi.xwpf.usermodel.ParagraphAlignment;
 import org.apache.poi.xwpf.usermodel.XWPFDocument;
 import org.apache.poi.xwpf.usermodel.XWPFParagraph;
-import org.example.w_obrabotka_word_doc.z_sostavnie_elementy.PostroenieStrok;
-import org.example.w_obrabotka_word_doc.z_sostavnie_elementy.PostroiteliTableSOsnovnimiDanami;
+import org.example.w_obrabotka_word_doc.z_common_elements.PostroenieStrok;
+import org.example.w_obrabotka_word_doc.z_common_elements.PostroiteliTableSOsnovnimiDanami;
 import org.example.y_objects_creater_list_objects.a_osnovnie_danie.OsnovnieDanie;
 
-import static org.example.w_obrabotka_word_doc.z_sostavnie_elementy.PostroenieStrok.sozdanie_stroki_v_document;
-import static org.example.w_obrabotka_word_doc.z_sostavnie_elementy.PostroenieStrok.sozdati_ciasti_stroki_v_stroke;
+import static org.example.w_obrabotka_word_doc.z_common_elements.PostroenieStrok.sozdanie_stroki_v_document;
+import static org.example.w_obrabotka_word_doc.z_common_elements.PostroenieStrok.sozdati_ciasti_stroki_v_stroke;
 
 
 public class FazaNullStranita {
