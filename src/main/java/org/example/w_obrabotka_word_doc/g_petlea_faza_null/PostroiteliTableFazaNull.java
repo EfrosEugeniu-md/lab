@@ -48,15 +48,6 @@ public class PostroiteliTableFazaNull {
             setText(table, 2, i, String.valueOf(i + 1));
         }
 
-//        // Горизонтальное объединение
-//        mergeHorizontal(table, 0, 2, 5);
-//        mergeHorizontal(table, 0, 3, 5);
-//        mergeHorizontal(table, 0, 5, 6);
-////
-//        // Вертикальное объединение
-//        mergeVertical(table, 0, 0, 2);
-//        mergeVertical(table, 1, 0, 2);
-//        mergeVertical(table, 9, 0, 2);
 
         // Сначала вертикальное объединение
         mergeVertical(table, 0, 0, 1);
