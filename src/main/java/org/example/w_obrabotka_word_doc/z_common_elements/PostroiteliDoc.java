@@ -21,8 +21,8 @@ public class PostroiteliDoc {
         var margins = settings.addNewPgMar();
         margins.setTop(650);
         margins.setBottom(650);
-        margins.setLeft(850);
-        margins.setRight(850);
+        margins.setLeft(1050);
+        margins.setRight(650);
 
         // Default font
         doc.createStyles();

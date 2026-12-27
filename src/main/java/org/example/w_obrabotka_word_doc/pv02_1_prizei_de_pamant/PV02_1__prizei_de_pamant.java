@@ -12,7 +12,7 @@ import static org.example.w_obrabotka_word_doc.z_common_elements.PostroenieStrok
 import static org.example.w_obrabotka_word_doc.z_common_elements.PostroenieStrok.sozdati_ciasti_stroki_v_stroke;
 
 
-public class PV02_1_prizei_de_pamant {
+public class PV02_1__prizei_de_pamant {
     public static void zapolnenie_protokola(XWPFDocument doc, OsnovnieDanie technicalReport) {
 
         PostroiteliTableSOsnovnimiDanami.createHeader(doc, technicalReport);

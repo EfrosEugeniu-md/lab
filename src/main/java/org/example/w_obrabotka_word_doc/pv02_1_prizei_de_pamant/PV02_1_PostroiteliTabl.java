@@ -16,7 +16,7 @@ public class PV02_1_PostroiteliTabl {
     public static XWPFTable createTable(
             XWPFDocument document, int dataRows) {
 
-        int columns = 11;
+        int columns = 8;
 
         // 3 строки заголовка + строки данных
         XWPFTable table = document.createTable(3 + dataRows, columns);
@@ -25,22 +25,18 @@ public class PV02_1_PostroiteliTabl {
 
         // Шапка таблицы
         setText(table, 0, 0, "№ d/o");
-        setText(table, 0, 1, "Denumirea rețelei măsurate");
-        setText(table, 0, 2, "Tensi-" + "unea de lucru," + "Un, V");
-        setText(table, 0, 3, "Tipul cablului, numărul de conductoare, secțiunea mm2");
-        setText(table, 0, 4, "UMΩ, " + "V ");
-        setText(table, 0, 5, "Rezistența de izolație măsurată MΩ");
-        setText(table, 0, 10, "Rizo, " + "normativă " + "MΩ " + "≥ ");
+        setText(table, 0, 1, "Destinația prizei de pământ");
+        setText(table, 0, 2, "Distanțele dintre priza de pământ și electrozi, m");
+        setText(table, 0, 4, "Кcorecție");
+        setText(table, 0, 5, "Rezistența prizei de pământ (Ω)");
 
         // Подзаголовки
-        setText(table, 1, 5, "* A-(B+C+PEN " +
-                "(N+PE) +păm carcasă) ");
-        setText(table, 1, 6, "*B-(A+C+ PEN  " +
-                "(N+PE) +păm carcasă) ");
-        setText(table, 1, 7, "*C-(A+B+ PEN " +
-                "(N+PE) +păm carcasă) ");
-        setText(table, 1, 8, "*N-(A+B+C+ PE +păm carcasă)");
-        setText(table, 1, 9, "*PEN (PE)-(A+B+C)");
+        setText(table, 1, 2, "Priza-electrod potențial");
+        setText(table, 1, 3, "Priza-electrod de curent");
+        setText(table, 1, 5, "Măsurată");
+        setText(table, 1, 6, "Ajustată");
+        setText(table, 1, 7, "Normativ\n" +
+                "≤\n");
 
 
         // Нумерация столбцов
@@ -52,26 +48,27 @@ public class PV02_1_PostroiteliTabl {
         // Сначала вертикальное объединение
         mergeVertical(table, 0, 0, 1);
         mergeVertical(table, 1, 0, 1);
-        mergeVertical(table, 2, 0, 1);
-        mergeVertical(table, 3, 0, 1);
+
+
         mergeVertical(table, 4, 0, 1);
-        mergeVertical(table, 10, 0, 1);
+
 //
 //// Затем горизонтальное
-        mergeHorizontal(table, 0, 5, 9);
+        mergeHorizontal(table, 0, 2, 3);
+        mergeHorizontal(table, 0, 4, 6);
 
 
-        int[] verticalColumnsFirstRows = {0, 4};
-
-        for (int col : verticalColumnsFirstRows) {
-            setVerticalText(table.getRow(0).getCell(col));
-        }
-
-        int[] verticalColumnsSecondRows = { 5, 6, 7, 8,9};
-
-        for (int col : verticalColumnsSecondRows) {
-            setVerticalText(table.getRow(1).getCell(col));
-        }
+//        int[] verticalColumnsFirstRows = {0, 4};
+//
+//        for (int col : verticalColumnsFirstRows) {
+//            setVerticalText(table.getRow(0).getCell(col));
+//        }
+//
+//        int[] verticalColumnsSecondRows = { 5, 6, 7, 8,9};
+//
+//        for (int col : verticalColumnsSecondRows) {
+//            setVerticalText(table.getRow(1).getCell(col));
+//        }
 
         // Форматирование заголовка
         for (int r = 0; r < 3; r++) {
@@ -98,9 +95,7 @@ public class PV02_1_PostroiteliTabl {
             setText(table, i, 5, "999");
             setText(table, i, 6, "999");
             setText(table, i, 7, "999");
-            setText(table, i, 8, "999");
-            setText(table, i, 9, "999");
-            setText(table, i, 10, "0,5");
+
 
             setText(table, i+12
                     , 0, "999");
@@ -118,13 +113,7 @@ public class PV02_1_PostroiteliTabl {
                     , 6, "999");
             setText(table, i+12
                     , 7, "999");
-            setText(table, i+12
-                    , 8, "999");
-            setText(table, i+12
-                    , 9, "999");
 
-            setText(table, i+12
-                    , 10, "0,5");
         }
 
         return table;
@@ -158,16 +147,14 @@ public class PV02_1_PostroiteliTabl {
         // Ширина столбцов в twips
         int[] widths = {
                 600,  // 1. № d/o
-                4050, // 2. Circuitul verificat
-                700, // 3. Tip
-                700,  // 4. Tip declanșator
-                700,  // 5. Inominal
+                3000, // 2. Circuitul verificat
+                1500, // 3. Tip
+                1500,  // 4. Tip declanșator
+                1000,  // 5. Inominal
                 900,  // 6. Curba
                 900,  // 7. Zf-o L1
-                900,  // 8. Zf-o L2
-                900,  // 9. Zf-o L3
-                900,  // 10. Isc
-                700
+                900
+
         };
 
         for (XWPFTableRow row : table.getRows()) {
