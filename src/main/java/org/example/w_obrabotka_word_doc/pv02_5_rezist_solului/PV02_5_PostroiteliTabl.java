@@ -85,7 +85,7 @@ public class PV02_5_PostroiteliTabl {
             }
         }
 
-        for (int i=3;i<10;i++){
+        for (int i=3;i<3;i++){
             setText(table, i, 0, "999");
             setText(table, i, 1, "РЩ - Технологичное оборудование №1");
             setText(table, i, 2, "0.22/.4");
@@ -95,18 +95,7 @@ public class PV02_5_PostroiteliTabl {
 
 
 
-            setText(table, i+12
-                    , 0, "999");
-            setText(table, i+12
-                    , 1, "РЩ - оборудование №1");
-            setText(table, i+12
-                    , 2, "0.22");
-            setText(table, i+12
-                    , 3, "avvg 3х2,5");
-            setText(table, i+12
-                    , 4, "1000");
-            setText(table, i+12
-                    , 5, "999");
+
 
 
         }
