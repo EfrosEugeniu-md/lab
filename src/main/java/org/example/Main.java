@@ -4,8 +4,7 @@ import org.apache.poi.xwpf.usermodel.*;
 import org.example.w_obrabotka_word_doc.b_litenziz_imadj_page.LitenzImagPage;
 import org.example.w_obrabotka_word_doc.pv01_1_izolatiei_echipamentelor.PV01_1_izolatiei_echipamentelor;
 import org.example.w_obrabotka_word_doc.pv01_2_izolatiei_cablurile.PV01_2_izolatiei_cablurile;
-import org.example.w_obrabotka_word_doc.pv02_1_prizei_de_pamant.pv02_11_prizei_de_paman_F4103.PV02_1__prizei_de_paman_F4103;
-import org.example.w_obrabotka_word_doc.pv02_2_X4.PV02_2_X4;
+import org.example.w_obrabotka_word_doc.pv02_3_Z5.PV02_3_Z5;
 import org.example.w_obrabotka_word_doc.z_common_elements.PostroiteliDoc;
 import org.example.w_obrabotka_word_doc.a_titulnaea_stranita.TitulinaeaStranita;
 import org.example.w_obrabotka_word_doc.g_petlea_faza_null.FazaNullStranita;
@@ -74,7 +73,7 @@ public class Main {
         try (XWPFDocument doc = new XWPFDocument()) {
             PostroiteliDoc.nastroikaWordDokumenta(doc);
 
-            PV02_2_X4.zapolnenie_protokola(doc, osnovnieDanie);
+            PV02_3_Z5.zapolnenie_protokola(doc, osnovnieDanie);
             PostroiteliDoc.dobavitiRazrivStraniti(doc);
 
             TitulinaeaStranita.zapolnenie_titulinoi_strsniti_nr_1(doc, osnovnieDanie);
