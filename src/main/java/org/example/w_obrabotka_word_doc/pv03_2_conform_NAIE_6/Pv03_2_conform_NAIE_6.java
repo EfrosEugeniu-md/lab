@@ -1,4 +1,4 @@
-package org.example.w_obrabotka_word_doc.g_petlea_faza_null;
+package org.example.w_obrabotka_word_doc.pv03_2_conform_NAIE_6;
 
 import org.apache.poi.xwpf.usermodel.ParagraphAlignment;
 import org.apache.poi.xwpf.usermodel.XWPFDocument;
@@ -11,8 +11,8 @@ import static org.example.w_obrabotka_word_doc.z_common_elements.PostroenieStrok
 import static org.example.w_obrabotka_word_doc.z_common_elements.PostroenieStrok.sozdati_ciasti_stroki_v_stroke;
 
 
-public class FazaNullStranita {
-    public static void zapolnenie_protokola_faza_noli(XWPFDocument doc, OsnovnieDanie technicalReport) {
+public class Pv03_2_conform_NAIE_6 {
+    public static void zapolnenie_protokola(XWPFDocument doc, OsnovnieDanie technicalReport) {
 
         PostroiteliTableSOsnovnimiDanami.createHeader(doc,technicalReport);
 
@@ -24,7 +24,7 @@ public class FazaNullStranita {
         sozdati_ciasti_stroki_v_stroke(xwpfParagraph, "Autorizația cu privire la laboratorul electrotehnic nr.    ", false, false, false, 12);
         sozdati_ciasti_stroki_v_stroke(xwpfParagraph, technicalReport.getLaboratoryNumber(), true, false, true, 12);
 
-        PostroiteliTableFazaNull.createMeasurementTable(doc, 30) ;
+        Pv03_2_Postroiteli_Table.createMeasurementTable(doc, 30) ;
     }
 
 

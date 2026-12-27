@@ -4,11 +4,11 @@ import org.apache.poi.xwpf.usermodel.*;
 import org.example.w_obrabotka_word_doc.b_litenziz_imadj_page.LitenzImagPage;
 import org.example.w_obrabotka_word_doc.pv01_1_izolatiei_echipamentelor.PV01_1_izolatiei_echipamentelor;
 import org.example.w_obrabotka_word_doc.pv01_2_izolatiei_cablurile.PV01_2_izolatiei_cablurile;
-import org.example.w_obrabotka_word_doc.pv02_3_Z5.PV02_3_Z5;
-import org.example.w_obrabotka_word_doc.pv02_4_impotriva_trasnetului.PV02_4_impotriva_trasnetului;
+import org.example.w_obrabotka_word_doc.pv02_5_rezist_solului.PV02_5__rezist_solului;
+import org.example.w_obrabotka_word_doc.pv03_2_conform_NAIE_6.Pv03_2_conform_NAIE_6;
 import org.example.w_obrabotka_word_doc.z_common_elements.PostroiteliDoc;
 import org.example.w_obrabotka_word_doc.a_titulnaea_stranita.TitulinaeaStranita;
-import org.example.w_obrabotka_word_doc.g_petlea_faza_null.FazaNullStranita;
+import org.example.w_obrabotka_word_doc.pv03_1_conform_NAIE_7.Pv03_1_conform_NAIE_7;
 import org.example.w_obrabotka_word_doc.x_postroenie_shem.PostroiteliShem;
 import org.example.x_obrabotca_danih.c_kontur_zazemlenia.KonturZazemleniaObrabotanii;
 import org.example.x_obrabotca_danih.c_kontur_zazemlenia.List_KonturZazemleniaObrabotanii;
@@ -74,7 +74,7 @@ public class Main {
         try (XWPFDocument doc = new XWPFDocument()) {
             PostroiteliDoc.nastroikaWordDokumenta(doc);
 
-            PV02_4_impotriva_trasnetului.zapolnenie_protokola(doc, osnovnieDanie);
+            Pv03_2_conform_NAIE_6.zapolnenie_protokola(doc, osnovnieDanie);
             PostroiteliDoc.dobavitiRazrivStraniti(doc);
 
             TitulinaeaStranita.zapolnenie_titulinoi_strsniti_nr_1(doc, osnovnieDanie);
@@ -92,7 +92,7 @@ public class Main {
             PV01_2_izolatiei_cablurile.zapolnenie_protokola(doc, osnovnieDanie);
             PostroiteliDoc.dobavitiRazrivStraniti(doc);
 
-            FazaNullStranita.zapolnenie_protokola_faza_noli(doc, osnovnieDanie);
+            Pv03_1_conform_NAIE_7.zapolnenie_protokola(doc, osnovnieDanie);
             PostroiteliDoc.dobavitiRazrivStraniti(doc);
 
             PostroiteliShem.zapolnenie_shem(doc);

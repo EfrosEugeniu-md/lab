@@ -1,4 +1,4 @@
-package org.example.w_obrabotka_word_doc.g_petlea_faza_null;
+package org.example.w_obrabotka_word_doc.pv03_1_conform_NAIE_7;
 
 
 import org.apache.poi.xwpf.usermodel.*;
@@ -8,7 +8,7 @@ import java.math.BigInteger;
 
 import static org.example.w_obrabotka_word_doc.z_common_elements.TablElrments.*;
 
-public class PostroiteliTableFazaNull {
+public class Pv03_1_Postroiteli_Table {
 
     public static XWPFTable createMeasurementTable(
             XWPFDocument document, int dataRows) {
