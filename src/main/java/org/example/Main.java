@@ -4,6 +4,9 @@ import org.apache.poi.xwpf.usermodel.*;
 import org.example.w_obrabotka_word_doc.b_litenziz_imadj_page.LitenzImagPage;
 import org.example.w_obrabotka_word_doc.pv01_1_izolatiei_echipamentelor.PV01_1_izolatiei_echipamentelor;
 import org.example.w_obrabotka_word_doc.pv01_2_izolatiei_cablurile.PV01_2_izolatiei_cablurile;
+import org.example.w_obrabotka_word_doc.pv02_1_prizei_de_pamant.PV02_1__prizei_de_pamant;
+import org.example.w_obrabotka_word_doc.pv02_2_X4.PV02_2_X4;
+import org.example.w_obrabotka_word_doc.pv02_4_impotriva_trasnetului.PV02_4_impotriva_trasnetului;
 import org.example.w_obrabotka_word_doc.pv02_5_rezist_solului.PV02_5__rezist_solului;
 import org.example.w_obrabotka_word_doc.pv03_2_conform_NAIE_6.Pv03_2_conform_NAIE_6;
 import org.example.w_obrabotka_word_doc.z_common_elements.PostroiteliDoc;
@@ -74,9 +77,6 @@ public class Main {
         try (XWPFDocument doc = new XWPFDocument()) {
             PostroiteliDoc.nastroikaWordDokumenta(doc);
 
-            Pv03_2_conform_NAIE_6.zapolnenie_protokola(doc, osnovnieDanie);
-            PostroiteliDoc.dobavitiRazrivStraniti(doc);
-
             TitulinaeaStranita.zapolnenie_titulinoi_strsniti_nr_1(doc, osnovnieDanie);
             PostroiteliDoc.dobavitiRazrivStraniti(doc);
 
@@ -86,6 +86,21 @@ public class Main {
             LitenzImagPage.addImage(doc);
             PostroiteliDoc.dobavitiRazrivStraniti(doc);
 
+            PV02_1__prizei_de_pamant.zapolnenie_protokola(doc, osnovnieDanie);
+            PostroiteliDoc.dobavitiRazrivStraniti(doc);
+
+            PV02_5__rezist_solului.zapolnenie_protokola(doc, osnovnieDanie);
+            PostroiteliDoc.dobavitiRazrivStraniti(doc);
+
+            PV02_4_impotriva_trasnetului.zapolnenie_protokola(doc, osnovnieDanie);
+            PostroiteliDoc.dobavitiRazrivStraniti(doc);
+
+            PV02_2_X4.zapolnenie_protokola(doc, osnovnieDanie);
+            PostroiteliDoc.dobavitiRazrivStraniti(doc);
+
+            PV02_5__rezist_solului.zapolnenie_protokola(doc, osnovnieDanie);
+            PostroiteliDoc.dobavitiRazrivStraniti(doc);
+
             PV01_1_izolatiei_echipamentelor.zapolnenie_protokola(doc, osnovnieDanie);
             PostroiteliDoc.dobavitiRazrivStraniti(doc);
 
@@ -93,6 +108,9 @@ public class Main {
             PostroiteliDoc.dobavitiRazrivStraniti(doc);
 
             Pv03_1_conform_NAIE_7.zapolnenie_protokola(doc, osnovnieDanie);
+            PostroiteliDoc.dobavitiRazrivStraniti(doc);
+
+            Pv03_2_conform_NAIE_6.zapolnenie_protokola(doc, osnovnieDanie);
             PostroiteliDoc.dobavitiRazrivStraniti(doc);
 
             PostroiteliShem.zapolnenie_shem(doc);

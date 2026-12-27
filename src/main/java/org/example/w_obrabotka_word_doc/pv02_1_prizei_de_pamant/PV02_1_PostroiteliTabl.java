@@ -86,33 +86,18 @@ public class PV02_1_PostroiteliTabl {
             }
         }
 
-        for (int i=3;i<10;i++){
+        for (int i=3;i<4;i++){
             setText(table, i, 0, "999");
-            setText(table, i, 1, "РЩ - Технологичное оборудование №1");
-            setText(table, i, 2, "0.22/.4");
-            setText(table, i, 3, "ППВ 3х2,5");
-            setText(table, i, 4, "1000");
-            setText(table, i, 5, "999");
-            setText(table, i, 6, "999");
-            setText(table, i, 7, "999");
+            setText(table, i, 1, "Priza de pământ pentru legarea neutrului transformatorului PT 613,614 ");
+            setText(table, i, 2, "100");
+            setText(table, i, 3, "120");
+            setText(table, i, 4, "3.8");
+            setText(table, i, 5, "0.9");
+            setText(table, i, 6, "3.4");
+            setText(table, i, 7, "4.0");
 
 
-            setText(table, i+12
-                    , 0, "999");
-            setText(table, i+12
-                    , 1, "РЩ - оборудование №1");
-            setText(table, i+12
-                    , 2, "0.22");
-            setText(table, i+12
-                    , 3, "avvg 3х2,5");
-            setText(table, i+12
-                    , 4, "1000");
-            setText(table, i+12
-                    , 5, "999");
-            setText(table, i+12
-                    , 6, "999");
-            setText(table, i+12
-                    , 7, "999");
+
 
         }
 
