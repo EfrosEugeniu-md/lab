@@ -9,8 +9,8 @@ import org.openxmlformats.schemas.wordprocessingml.x2006.main.*;
 
 import java.math.BigInteger;
 
-import static org.example.pv_obrabotka_word_doc.z_common_elements.TablElrments.formatCell;
-import static org.example.pv_obrabotka_word_doc.z_common_elements.TablElrments.setText;
+import static org.example.pv_obrabotka_word_doc.pv09_9_common_elements.TablElrments.formatCell;
+import static org.example.pv_obrabotka_word_doc.pv09_9_common_elements.TablElrments.setText;
 
 public class PV02_5_PostroiteliTabl {
 

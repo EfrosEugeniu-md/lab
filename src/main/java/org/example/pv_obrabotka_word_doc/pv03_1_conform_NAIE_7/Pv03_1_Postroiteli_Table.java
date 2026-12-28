@@ -6,7 +6,7 @@ import org.openxmlformats.schemas.wordprocessingml.x2006.main.*;
 
 import java.math.BigInteger;
 
-import static org.example.pv_obrabotka_word_doc.z_common_elements.TablElrments.*;
+import static org.example.pv_obrabotka_word_doc.pv09_9_common_elements.TablElrments.*;
 
 public class Pv03_1_Postroiteli_Table {
 

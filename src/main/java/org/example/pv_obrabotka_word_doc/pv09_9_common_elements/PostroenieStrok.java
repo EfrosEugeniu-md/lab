@@ -1,4 +1,4 @@
-package org.example.pv_obrabotka_word_doc.z_common_elements;
+package org.example.pv_obrabotka_word_doc.pv09_9_common_elements;
 
 import org.apache.poi.xwpf.usermodel.*;
 import org.example.y_objects_creater_list_objects.a_osnovnie_danie.OsnovnieDanie;

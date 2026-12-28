@@ -7,7 +7,7 @@ import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
 import java.util.Locale;
 
-import static org.example.pv_obrabotka_word_doc.z_common_elements.PostroenieStrok.*;
+import static org.example.pv_obrabotka_word_doc.pv09_9_common_elements.PostroenieStrok.*;
 
 public class TitulinaeaStranita {
 

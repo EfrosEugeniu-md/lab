@@ -2,13 +2,13 @@ package org.example.pv_obrabotka_word_doc.pv02_5_rezist_solului;
 
 import org.apache.poi.xwpf.usermodel.ParagraphAlignment;
 import org.apache.poi.xwpf.usermodel.XWPFDocument;
-import org.example.pv_obrabotka_word_doc.z_common_elements.PodpisiTable;
-import org.example.pv_obrabotka_word_doc.z_common_elements.PostroenieStrok;
-import org.example.pv_obrabotka_word_doc.z_common_elements.PostroiteliTableSOsnovnimiDanami;
-import org.example.pv_obrabotka_word_doc.z_common_elements.PriborsTable;
+import org.example.pv_obrabotka_word_doc.pv09_9_common_elements.PodpisiTable;
+import org.example.pv_obrabotka_word_doc.pv09_9_common_elements.PostroenieStrok;
+import org.example.pv_obrabotka_word_doc.pv09_9_common_elements.PostroiteliTableSOsnovnimiDanami;
+import org.example.pv_obrabotka_word_doc.pv09_9_common_elements.PriborsTable;
 import org.example.y_objects_creater_list_objects.a_osnovnie_danie.OsnovnieDanie;
 
-import static org.example.pv_obrabotka_word_doc.z_common_elements.PostroenieStrok.sozdanie_stroki_v_document;
+import static org.example.pv_obrabotka_word_doc.pv09_9_common_elements.PostroenieStrok.sozdanie_stroki_v_document;
 
 
 public class PV02_5__rezist_solului {

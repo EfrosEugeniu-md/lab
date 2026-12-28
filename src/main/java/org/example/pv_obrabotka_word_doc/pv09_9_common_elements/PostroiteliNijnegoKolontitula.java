@@ -1,4 +1,4 @@
-package org.example.pv_obrabotka_word_doc.z_common_elements;
+package org.example.pv_obrabotka_word_doc.pv09_9_common_elements;
 
 
 
