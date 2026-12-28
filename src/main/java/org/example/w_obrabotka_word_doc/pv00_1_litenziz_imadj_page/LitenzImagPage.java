@@ -1,4 +1,4 @@
-package org.example.w_obrabotka_word_doc.b_litenziz_imadj_page;
+package org.example.w_obrabotka_word_doc.pv00_1_litenziz_imadj_page;
 
 import org.apache.poi.util.Units;
 import org.apache.poi.xwpf.usermodel.*;

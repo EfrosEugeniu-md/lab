@@ -1,4 +1,4 @@
-package org.example.w_obrabotka_word_doc.a_titulnaea_stranita;
+package org.example.w_obrabotka_word_doc.pv00_0_titulnaea_stranita;
 
 import org.apache.poi.xwpf.usermodel.*;
 import org.example.y_objects_creater_list_objects.a_osnovnie_danie.OsnovnieDanie;

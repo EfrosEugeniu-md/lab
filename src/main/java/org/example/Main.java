@@ -1,7 +1,7 @@
 package org.example;
 
 import org.apache.poi.xwpf.usermodel.*;
-import org.example.w_obrabotka_word_doc.b_litenziz_imadj_page.LitenzImagPage;
+import org.example.w_obrabotka_word_doc.pv00_1_litenziz_imadj_page.LitenzImagPage;
 import org.example.w_obrabotka_word_doc.pv01_1_izolatiei_echipamentelor.PV01_1_izolatiei_echipamentelor;
 import org.example.w_obrabotka_word_doc.pv01_2_izolatiei_cablurile.PV01_2_izolatiei_cablurile;
 import org.example.w_obrabotka_word_doc.pv02_1_prizei_de_pamant.PV02_1__prizei_de_pamant;
@@ -10,7 +10,7 @@ import org.example.w_obrabotka_word_doc.pv02_4_impotriva_trasnetului.PV02_4_impo
 import org.example.w_obrabotka_word_doc.pv02_5_rezist_solului.PV02_5__rezist_solului;
 import org.example.w_obrabotka_word_doc.pv03_2_conform_NAIE_6.Pv03_2_conform_NAIE_6;
 import org.example.w_obrabotka_word_doc.z_common_elements.PostroiteliDoc;
-import org.example.w_obrabotka_word_doc.a_titulnaea_stranita.TitulinaeaStranita;
+import org.example.w_obrabotka_word_doc.pv00_0_titulnaea_stranita.TitulinaeaStranita;
 import org.example.w_obrabotka_word_doc.pv03_1_conform_NAIE_7.Pv03_1_conform_NAIE_7;
 import org.example.w_obrabotka_word_doc.x_postroenie_shem.PostroiteliShem;
 import org.example.x_obrabotca_danih.c_kontur_zazemlenia.KonturZazemleniaObrabotanii;
