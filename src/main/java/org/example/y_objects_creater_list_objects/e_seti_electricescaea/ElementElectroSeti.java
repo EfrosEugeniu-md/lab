@@ -22,6 +22,7 @@ public class ElementElectroSeti {
     private Double avtomatNominaliniiTok;
     private String avtomatTokSrabativaniaOrABCD;
     private Double avtomatSoprativleniaFazaNolOrIkz;
+    private String avtomatTypRascepitelea;
 
 
     private List<ElementElectroSeti> children = new ArrayList<>();
@@ -135,6 +136,15 @@ public class ElementElectroSeti {
         this.kabeliDlina = kabeliDlina;
     }
 
+
+    public String getAvtomatTypRascepitelea() {
+        return avtomatTypRascepitelea;
+    }
+
+    public void setAvtomatTypRascepitelea(String avtomatTypRascepitelea) {
+        this.avtomatTypRascepitelea = avtomatTypRascepitelea;
+    }
+
     public List<ElementElectroSeti> getChildren() {
         return children;
     }
@@ -173,6 +183,7 @@ public class ElementElectroSeti {
         int PROTECTION_TOK_NOMINALINII =            9;
         int PROTECTION_TOK_SRABATIVANIA = 10;
         int PROTECTION_R_FAZA_NULL = 11;
+        int PROTECTION_TYP_RASCEPITELEA = 13;
 
     }
 }

@@ -49,7 +49,8 @@ public class ElectroSeti {
              String avtomatTipulDeclansatorului,
              Double avtomatNominaliniiTok,
              String avtomatTokSrabativaniaOrABCD,
-             Double avtomatSoprativleniaFazaNolOrIkz
+             Double avtomatSoprativleniaFazaNolOrIkz,
+             String avtomatTipUzoAutFu
     ) {
 
     }

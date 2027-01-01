@@ -161,6 +161,7 @@ public class ElementElectroSetiBuilder implements ElementElectroSeti.NomerStolbs
         node.setAvtomatNominaliniiTok(getDouble(row, PROTECTION_TOK_NOMINALINII));
         node.setAvtomatTokSrabativaniaOrABCD(get(row, PROTECTION_TOK_SRABATIVANIA));
         node.setAvtomatSoprativleniaFazaNolOrIkz(getDouble(row, PROTECTION_R_FAZA_NULL));
+        node.setAvtomatTypRascepitelea(get(row, PROTECTION_TYP_RASCEPITELEA));
 
 
         return node;

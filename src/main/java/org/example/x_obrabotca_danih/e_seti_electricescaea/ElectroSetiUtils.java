@@ -40,7 +40,8 @@ public class ElectroSetiUtils implements ElementElectroSeti.NomerStolbsaVSParame
                paneli.getAvtomatTipulDeclansatorului(),
                paneli.getAvtomatNominaliniiTok(),
                paneli.getAvtomatTokSrabativaniaOrABCD(),
-               paneli.getAvtomatSoprativleniaFazaNolOrIkz()
+               paneli.getAvtomatSoprativleniaFazaNolOrIkz(),
+               paneli.getAvtomatTypRascepitelea()
        );
         return new ElectroSeti.Linia(kabeli,avtomat,paneli.getName());
     }
