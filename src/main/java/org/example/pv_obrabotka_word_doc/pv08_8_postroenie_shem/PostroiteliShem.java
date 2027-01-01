@@ -9,6 +9,8 @@ import org.apache.poi.common.usermodel.PictureType;
 import org.apache.poi.openxml4j.exceptions.InvalidFormatException;
 import org.apache.poi.util.Units;
 import org.apache.poi.xwpf.usermodel.*;
+import org.example.x_obrabotca_danih.e_seti_electricescaea.ElectroSeti;
+import org.example.y_objects_creater_list_objects.a_osnovnie_danie.OsnovnieDanie;
 
 import java.io.ByteArrayInputStream;
 import java.io.ByteArrayOutputStream;
@@ -52,6 +54,7 @@ public class PostroiteliShem {
     private static final float PNG_SCALE = 4.0f;
 
 
+
     // =====================================================
     // 2. FEEDER MODEL
     // =====================================================
@@ -82,98 +85,22 @@ public class PostroiteliShem {
         }
     }
 
-    public static void zapolnenie_shem(XWPFDocument doc) throws IOException, InvalidFormatException {
-        createFeeders(doc,10);
-        createFeeders(doc,9);
-        createFeeders(doc,8);
-        createFeeders(doc,7);
-        createFeeders(doc,6);
-    }
-    public static void createFeeders(XWPFDocument doc, int count) throws IOException, InvalidFormatException {
+    public static void zapolnenie_shem(XWPFDocument doc, OsnovnieDanie osnovnieDanie, ElectroSeti electroSeti) throws IOException, InvalidFormatException {
 
-        List<PostroiteliShem.Feeder> feeders = new ArrayList<>();
-
-        for (int i = 0; i < count; i++) {
-
-            feeders.add(new PostroiteliShem.Feeder(
-                    "QF1 32A",
-                    "ВВГнг 3x2.5",
-                    "25 м"
-            ));
+        for(ElectroSeti.Scit feeders: electroSeti.scitList){
+            PostroiteliShem.insertDiagram(
+                    doc,
+                    feeders
+            );
         }
-// Вставка схемы в существующий документ
-        PostroiteliShem.insertDiagram(
-                doc,
-                feeders
-        );
-        return ;
     }
-    public void ggggg(XWPFDocument doc) throws IOException, InvalidFormatException {
-        List<PostroiteliShem.Feeder> feeders =
-                List.of(
-
-                        new PostroiteliShem.Feeder(
-                                "QF1 32A",
-                                "ВВГнг 3x2.5",
-                                "25 м"
-                        ), new PostroiteliShem.Feeder(
-                                "QF1 32A",
-                                "ВВГнг 3x2.5",
-                                "25 м"
-                        ), new PostroiteliShem.Feeder(
-                                "QF1 32A",
-                                "ВВГнг 3x2.5",
-                                "25 м"
-                        ), new PostroiteliShem.Feeder(
-                                "QF1 32A",
-                                "ВВГнг 3x2.5",
-                                "25 м"
-                        ), new PostroiteliShem.Feeder(
-                                "QF1 32A",
-                                "ВВГнг 3x2.5",
-                                "25 м"
-                        ), new PostroiteliShem.Feeder(
-                                "QF1 32A",
-                                "ВВГнг 3x2.5",
-                                "25 м"
-                        ), new PostroiteliShem.Feeder(
-                                "QF1 32A",
-                                "ВВГнг 3x2.5",
-                                "25 м"
-                        ), new PostroiteliShem.Feeder(
-                                "QF1 32A",
-                                "ВВГнг 3x2.5",
-                                "25 м"
-                        ), new PostroiteliShem.Feeder(
-                                "QF1 32A",
-                                "ВВГнг 3x2.5",
-                                "25 м"
-                        ),
-                        new PostroiteliShem.Feeder(
-                                "QF1 32A",
-                                "ВВГнг 3x2.5",
-                                "25 м"
-                        )
-
-
-                );
-
-// Вставка схемы в существующий документ
-        PostroiteliShem.insertDiagram(
-                doc,
-                feeders
-        );
-    }
-
-
-
     // =====================================================
     // 3. INSERT DIAGRAM INTO WORD
     // =====================================================
 
     public static void insertDiagram(
             XWPFDocument document,
-            List<Feeder> feeders
+            ElectroSeti.Scit feeders
     ) throws IOException, InvalidFormatException {
 
         if (document == null) {
@@ -181,15 +108,15 @@ public class PostroiteliShem {
                     "Word document is required");
         }
 
-        if (feeders == null || feeders.isEmpty()) {
+        if (feeders == null || feeders.liniaList().isEmpty()) {
             throw new IllegalArgumentException(
                     "At least one feeder is required");
         }
 
         // Generate SVG
-        String svg = drawDiagram(feeders);
+        String svg = drawDiagram(feeders.liniaList());
 
-        int imageWidth = getImageWidth(feeders.size());
+        int imageWidth = getImageWidth(feeders.liniaList().size());
 
         // Convert SVG to high-resolution PNG
         byte[] pngBytes = convertSvgToPng(
@@ -292,7 +219,7 @@ public class PostroiteliShem {
     // =====================================================
 
     public static String drawDiagram(
-            List<Feeder> feeders
+            List<ElectroSeti.Linia> feeders
     ) {
 
         if (feeders == null || feeders.isEmpty()) {
@@ -340,7 +267,7 @@ public class PostroiteliShem {
         // Outgoing feeders
         for (int i = 0; i < count; i++) {
 
-            Feeder feeder = feeders.get(i);
+            ElectroSeti.Linia feeder = feeders.get(i);
 
             int x = MARGIN + i * FEEDER_SPACING;
 
@@ -393,7 +320,7 @@ public class PostroiteliShem {
     private static void drawFeeder(
             StringBuilder svg,
             int x,
-            Feeder feeder
+            ElectroSeti.Linia feeder
     ) {
         // Top conductor
         appendLine(svg, x, TOP_Y, x+150, TOP_Y);
@@ -416,7 +343,7 @@ public class PostroiteliShem {
         // Breaker label
         drawVerticalText(
                 svg,
-                feeder.breaker(),
+                (feeder.avtomat().avtomatMarka() + feeder.avtomat().avtomatNominaliniiTok()),
                 x - 28,
                 160,
                 LABEL_FONT_SIZE
@@ -428,18 +355,18 @@ public class PostroiteliShem {
         // Cable label
         drawVerticalText(
                 svg,
-                feeder.cable(),
+                feeder.name(),
                 x - 25,
                 BOTTOM_Y - 15,
                 LABEL_FONT_SIZE
         );
 
         // Cable length
-        if (!feeder.length().isBlank()) {
+        if (!feeder.kabeli().kabeliMarka().isBlank()) {
 
             drawVerticalText(
                     svg,
-                    feeder.length(),
+                    (feeder.kabeli().kabeliMarka() + feeder.kabeli().kabeliKolJilV() + feeder.kabeli().kabeliSecenie() ),
                     x + 27,
                     BUS_Y + 145,
                     SMALL_FONT_SIZE

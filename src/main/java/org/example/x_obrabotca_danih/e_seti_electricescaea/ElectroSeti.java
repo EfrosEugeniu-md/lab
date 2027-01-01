@@ -8,8 +8,8 @@ import static org.example.x_obrabotca_danih.e_seti_electricescaea.ElectroSetiUti
 import static org.example.x_obrabotca_danih.e_seti_electricescaea.ElectroSetiUtils.getScits;
 
 public class ElectroSeti {
-    private List<ElementElectroSeti> elementElectroSetis;
-    private List<Scit> scitList;
+    public List<ElementElectroSeti> elementElectroSetis;
+    public List<Scit> scitList;
 
 
     public ElectroSeti(ElementElectroSeti nacealo){
@@ -18,7 +18,7 @@ public class ElectroSeti {
         this.scitList = getScits(nacealo);
     }
 
-    public static record Scit(
+    public  record Scit(
              Linia vvod,
              List<Linia> liniaList,
              String name
@@ -26,7 +26,7 @@ public class ElectroSeti {
 
     }
 
-    public static record Linia(
+    public  record Linia(
              Kabeli kabeli,
              Avtomat avtomat,
              String name
@@ -34,7 +34,7 @@ public class ElectroSeti {
 
     }
 
-    public static record Kabeli(
+    public  record Kabeli(
              String kabeliMarka,
              Integer kabeliKolJilV,
              Double kabeliSecenie,

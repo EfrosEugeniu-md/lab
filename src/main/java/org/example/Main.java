@@ -113,7 +113,7 @@ public class Main {
             Pv03_2_conform_NAIE_6.zapolnenie_protokola(doc, osnovnieDanie);
             PostroiteliDoc.dobavitiRazrivStraniti(doc);
 
-            PostroiteliShem.zapolnenie_shem(doc);
+            PostroiteliShem.zapolnenie_shem(doc,osnovnieDanie,electroSeti);
 
             Path output = PostroiteliDoc.sozdatiISohranitiFail(doc, outputFolder, fileName);
 
