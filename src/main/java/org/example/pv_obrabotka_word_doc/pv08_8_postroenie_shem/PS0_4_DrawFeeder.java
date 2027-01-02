@@ -32,7 +32,7 @@ public class PS0_4_DrawFeeder {
         appendLine(svg, x, 190, x, BUS_Y);
 
         // Breaker label
-        drawVerticalText(
+        drawHorizontalText(
                 svg,
                 (feeder.avtomat().avtomatMarka() + feeder.avtomat().avtomatNominaliniiTok()),
                 x - 28,

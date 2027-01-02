@@ -36,8 +36,40 @@ public class PS0_5_DrawElements {
 
         svg.append("</text>");
     }
+    public static void drawHorizontalText(
+            StringBuilder svg,
+            String text,
+            int x,
+            int y,
+            int fontSize
+    ) {
 
+        svg.append("<text ");
 
+        svg.append("x=\"")
+                .append(x)
+                .append("\" ");
+
+        svg.append("y=\"")
+                .append(y)
+                .append("\" ");
+
+        svg.append("fill=\"#000000\" ");
+
+        svg.append("stroke=\"none\" ");
+
+        svg.append("font-family=\"Arial, sans-serif\" ");
+
+        svg.append("font-size=\"")
+                .append(fontSize)
+                .append("\" ");
+
+        svg.append("text-anchor=\"start\">");
+
+        svg.append(escapeXml(text));
+
+        svg.append("</text>");
+    }
     // =====================================================
     // 11. DRAW CABLE MARKING
     // =====================================================
