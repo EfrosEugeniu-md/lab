@@ -12,7 +12,7 @@ import org.example.pv_obrabotka_word_doc.pv03_2_conform_NAIE_6.Pv03_2_conform_NA
 import org.example.pv_obrabotka_word_doc.pv09_9_common_elements.PostroiteliDoc;
 import org.example.pv_obrabotka_word_doc.pv00_0_titulnaea_stranita.TitulinaeaStranita;
 import org.example.pv_obrabotka_word_doc.pv03_1_conform_NAIE_7.Pv03_1_conform_NAIE_7;
-import org.example.pv_obrabotka_word_doc.pv08_8_postroenie_shem.PostroiteliShem;
+import org.example.pv_obrabotka_word_doc.pv08_8_postroenie_shem.PS0_1_PostroiteliShem;
 import org.example.x_obrabotca_danih.c_kontur_zazemlenia.KonturZazemleniaObrabotanii;
 import org.example.x_obrabotca_danih.c_kontur_zazemlenia.List_KonturZazemleniaObrabotanii;
 import org.example.x_obrabotca_danih.e_seti_electricescaea.ElectroSeti;
@@ -113,7 +113,7 @@ public class Main {
             Pv03_2_conform_NAIE_6.zapolnenie_protokola(doc, osnovnieDanie);
             PostroiteliDoc.dobavitiRazrivStraniti(doc);
 
-            PostroiteliShem.zapolnenie_shem(doc,osnovnieDanie,electroSeti);
+            PS0_1_PostroiteliShem.zapolnenie_shem(doc,osnovnieDanie,electroSeti);
 
             Path output = PostroiteliDoc.sozdatiISohranitiFail(doc, outputFolder, fileName);
 
